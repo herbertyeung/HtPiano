@@ -95,6 +95,7 @@
     "Lang.RightShift": "右 Shift",
     "Lang.RightWin": "右 Windows 键",
     "Lang.SavePerformance": "保存演奏",
+    "Lang.SavePerformanceBeforeClosing": "这段录制还没保存。关闭前要保存吗？选「否」会放弃录制，选「取消」会保留窗口。",
     "Lang.SavePerformanceFailed": "未能保存演奏。",
     "Lang.SaveTake": "保存",
     "Lang.SaveTakeTip": "将这段演奏保存为按键记录",
