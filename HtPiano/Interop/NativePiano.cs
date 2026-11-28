@@ -85,7 +85,7 @@ internal sealed class NativePiano : IDisposable
                 // PianoInput can retrigger a sustained pitch before sending its effective note-off.
                 ref ulong gate = ref _noteIds[(int)note.Zone][note.MidiNote];
                 Release(ref gate);
-                Check(NativeMethods.hp_note_on(_session, (uint)note.Zone, (uint)note.MidiNote, 127, out gate),
+                Check(NativeMethods.hp_note_on(_session, (uint)note.Zone, (uint)note.MidiNote, note.Velocity, out gate),
                     "hp_note_on");
                 break;
             case NoteCommandKind.Off:

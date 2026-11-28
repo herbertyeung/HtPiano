@@ -5,11 +5,10 @@ namespace HtPiano;
 
 internal static class TakeFile
 {
-    // HTKY v1 is little-endian: rate, duration in frames, initial keyboard layout,
-    // then fixed-width (frame, opcode, zone, value) records in performance order.
+    // HTKY v2 appends a velocity byte to each v1 record; only note-on uses it.
     private const uint Signature = 0x594B5448;
-    private const ushort Version = 1;
-    private const int RecordBytes = 12;
+    private const ushort Version = 2;
+    private const int V1RecordBytes = 12;
     // Recorder quota plus its synthetic releases for all physical keys and both MIDI zones.
     private const int MaxEvents = 200_000 + 2 * (511 + 128);
 
@@ -23,8 +22,9 @@ internal static class TakeFile
     {
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         using var reader = new BinaryReader(stream);
-        if (reader.ReadUInt32() != Signature || reader.ReadUInt16() != Version ||
-            reader.ReadInt32() != AudioFormat.SampleRate)
+        if (reader.ReadUInt32() != Signature) throw InvalidFile();
+        ushort version = reader.ReadUInt16();
+        if (version is not (1 or Version) || reader.ReadInt32() != AudioFormat.SampleRate)
             throw InvalidFile();
 
         long duration = reader.ReadInt64();
@@ -50,7 +50,8 @@ internal static class TakeFile
         }
 
         int count = reader.ReadInt32();
-        if (count is < 3 or > MaxEvents || stream.Length - stream.Position != (long)count * RecordBytes)
+        int recordBytes = version == 1 ? V1RecordBytes : V1RecordBytes + 1;
+        if (count is < 3 or > MaxEvents || stream.Length - stream.Position != (long)count * recordBytes)
             throw InvalidFile();
 
         var events = new List<TakeEvent>(count);
@@ -61,11 +62,13 @@ internal static class TakeFile
             Op op = (Op)reader.ReadByte();
             byte zoneCode = reader.ReadByte();
             int value = reader.ReadInt16();
+            byte velocity = version == 1 ? (op == Op.On ? (byte)127 : (byte)0) : reader.ReadByte();
+            if (op == Op.On ? velocity is < 1 or > 127 : velocity != 0) throw InvalidFile();
             if (frame < previous || frame > duration || zoneCode > 1) throw InvalidFile();
             if (i < 2 && (frame != 0 || op != Op.Instrument || zoneCode != i)) throw InvalidFile();
 
             var zone = zoneCode == 0 ? PlayingZone.Main : PlayingZone.Right;
-            events.Add(Decode(frame, op, zone, value));
+            events.Add(Decode(frame, op, zone, value, velocity));
             previous = frame;
         }
 
@@ -76,7 +79,7 @@ internal static class TakeFile
         >= 0x02 and <= 0x0D or >= 0x10 and <= 0x1B or >= 0x1E and <= 0x29
         or >= 0x2B and <= 0x35 or 0x56;
 
-    private static TakeEvent Decode(long frame, Op op, PlayingZone zone, int value)
+    private static TakeEvent Decode(long frame, Op op, PlayingZone zone, int value, byte velocity)
     {
         switch (op)
         {
@@ -89,7 +92,7 @@ internal static class TakeFile
                     Op.AllOff => NoteCommandKind.AllNotesOff,
                     _ => NoteCommandKind.ZoneNotesOff
                 };
-                return new(frame, TakeEventKind.Note, new NoteCommand(kind, value, zone), zone);
+                return new(frame, TakeEventKind.Note, new NoteCommand(kind, value, zone, velocity), zone);
             case Op.Instrument when value is >= 0 and <= 2:
                 return new(frame, TakeEventKind.Instrument, Zone: zone, Instrument: (Instrument)value);
             case Op.Octave when ValidOctave(value):
@@ -158,10 +161,13 @@ internal static class TakeFile
             _ => throw InvalidFile()
         };
 
+        byte velocity = op == Op.On ? change.Note.Velocity : (byte)0;
+        if (op == Op.On && velocity is < 1 or > 127) throw InvalidFile();
         writer.Write(change.Frame);
         writer.Write((byte)op);
         writer.Write((byte)(change.Zone == PlayingZone.Main ? 0 : 1));
         writer.Write(checked((short)value));
+        writer.Write(velocity);
     }
 
     private static bool ValidOctave(int value) => value is >= PianoInput.MinOctave and <= PianoInput.MaxOctave;

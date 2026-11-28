@@ -12,7 +12,7 @@ internal sealed class WaveOutPlayer : IDisposable
     private readonly object _gate = new();
     private readonly AutoResetEvent _wake = new(false);
     private readonly Queue<AudioChange> _changes = new(CommandCapacity);
-    private readonly bool[] _desiredNotes = new bool[2 * NotesPerZone];
+    private readonly byte[] _desiredVelocities = new byte[2 * NotesPerZone];
     private readonly Instrument[] _instruments = new Instrument[2];
     private readonly Action<string?> _report;
     private readonly Func<NativePiano> _createMixer;
@@ -82,7 +82,7 @@ internal sealed class WaveOutPlayer : IDisposable
     {
         _requestedPlayback = playback;
         _changes.Clear();
-        Array.Clear(_desiredNotes);
+        Array.Clear(_desiredVelocities);
         _resync = true;
         _wake.Set();
     }
@@ -94,7 +94,7 @@ internal sealed class WaveOutPlayer : IDisposable
             if (_stopping || _requestedPlayback != null) return;
             if (command.Kind == NoteCommandKind.AllNotesOff)
             {
-                Array.Clear(_desiredNotes);
+                Array.Clear(_desiredVelocities);
                 _resync = true;
             }
             else if (command.Kind == NoteCommandKind.ZoneNotesOff)
@@ -103,8 +103,8 @@ internal sealed class WaveOutPlayer : IDisposable
             }
             else
             {
-                _desiredNotes[(int)command.Zone * NotesPerZone + command.MidiNote] =
-                    command.Kind == NoteCommandKind.On;
+                _desiredVelocities[(int)command.Zone * NotesPerZone + command.MidiNote] =
+                    command.Kind == NoteCommandKind.On ? command.Velocity : (byte)0;
             }
 
             Enqueue(new AudioChange(ChangeKind.Note, Note: command));
@@ -152,7 +152,7 @@ internal sealed class WaveOutPlayer : IDisposable
     }
 
     private void ClearDesiredZone(PlayingZone zone) =>
-        Array.Clear(_desiredNotes, (int)zone * NotesPerZone, NotesPerZone);
+        Array.Clear(_desiredVelocities, (int)zone * NotesPerZone, NotesPerZone);
 
     // Called with the mailbox lock held; the current desired state repairs any overflow.
     private void Enqueue(AudioChange change)
@@ -325,12 +325,12 @@ internal sealed class WaveOutPlayer : IDisposable
                         Zone: (PlayingZone)zone, Instrument: _instruments[zone]);
                 }
                 pending[count++] = new AudioChange(ChangeKind.Metronome, MetroEnabled: _metronome, Bpm: _bpm);
-                for (int note = 0; note < _desiredNotes.Length; note++)
+                for (int note = 0; note < _desiredVelocities.Length; note++)
                 {
-                    if (_desiredNotes[note])
+                    if (_desiredVelocities[note] != 0)
                     {
                         pending[count++] = new AudioChange(ChangeKind.Note, new NoteCommand(
-                            NoteCommandKind.On, note % NotesPerZone, (PlayingZone)(note / NotesPerZone)));
+                            NoteCommandKind.On, note % NotesPerZone, (PlayingZone)(note / NotesPerZone), _desiredVelocities[note]));
                     }
                 }
             }
