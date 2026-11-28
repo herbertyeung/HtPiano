@@ -1,0 +1,135 @@
+name: Windows Nightly
+
+on:
+  schedule:
+    - cron: '10 0 * * *'
+      timezone: America/Toronto
+  pull_request:
+    paths:
+      - .github/workflows/nightly-windows.yml
+      - solution/Test-WindowsPackageChanges.ps1
+      - solution/Publish-WindowsPackage.ps1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: htpiano-windows-nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare with the last published Windows package
+        id: compare
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $json = gh api --paginate "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false and .published_at != null) | select(any(.assets[]; .state == "uploaded" and (.name | test("^HtPiano-.+-win-x64[.]zip$"))) and any(.assets[]; .state == "uploaded" and .name == "SHA256SUMS.txt")) | {tag_name,published_at}'
+          if ($LASTEXITCODE -ne 0) { throw "Could not list published releases: gh exited $LASTEXITCODE." }
+          $last = $json | ForEach-Object { $_ | ConvertFrom-Json } |
+            Sort-Object published_at -Descending | Select-Object -First 1
+          $changed = $true
+          if ($last) {
+            $changed = & ./solution/Test-WindowsPackageChanges.ps1 -Baseline "refs/tags/$($last.tag_name)" -Commit $env:GITHUB_SHA
+            Write-Host "Baseline: $($last.tag_name); Windows package inputs changed: $changed."
+          } else {
+            Write-Host 'No published Windows package exists yet.'
+          }
+          "changed=$($changed.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+
+  package:
+    needs: changes
+    # A workflow PR tests packaging even when the application itself has not changed.
+    if: github.event_name == 'pull_request' || needs.changes.outputs.changed == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and verify the Windows ZIP
+        shell: pwsh
+        run: |
+          $short = $env:GITHUB_SHA.Substring(0, 12)
+          ./solution/Publish-WindowsPackage.ps1 -PackageId "nightly-$short" -Version "0.0.0-nightly.g$short" -OutputDirectory "$env:RUNNER_TEMP/htpiano-nightly"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-nightly
+          path: |
+            ${{ runner.temp }}/htpiano-nightly/*.zip
+            ${{ runner.temp }}/htpiano-nightly/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: package
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-nightly
+          path: package
+      - name: Verify and publish the prerelease
+        shell: pwsh
+        working-directory: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $short = $env:GITHUB_SHA.Substring(0, 12)
+          $tag = "nightly-$short"
+          $zip = "HtPiano-$tag-win-x64.zip"
+          $checksums = 'SHA256SUMS.txt'
+          $hash = (Get-FileHash -LiteralPath $zip).Hash.ToLowerInvariant()
+          if ((Get-Content -LiteralPath $checksums -Raw).Trim() -cne "$hash  $zip") {
+            throw 'Downloaded ZIP does not match SHA256SUMS.txt.'
+          }
+
+          # A retry may find a draft left by an interrupted upload.
+          $json = gh release view $tag --json isDraft,isPrerelease,targetCommitish 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            $existing = $json | ConvertFrom-Json
+            if (-not $existing.isPrerelease -or $existing.targetCommitish -ne $env:GITHUB_SHA) {
+              throw "Release $tag does not match this prerelease commit."
+            }
+            if (-not $existing.isDraft) {
+              Write-Host "$tag is already published."
+              exit 0
+            }
+            gh release upload $tag --clobber $zip $checksums
+          } else {
+            gh release create $tag $zip $checksums --draft --prerelease --latest=false --target $env:GITHUB_SHA `
+              --title "HtPiano Nightly ($short)" --notes "Automated Windows x64 build from main at $env:GITHUB_SHA. This is a prerelease, not a stable version."
+          }
+          if ($LASTEXITCODE -ne 0) { throw "Uploading draft $tag failed: gh exited $LASTEXITCODE." }
+
+          $json = gh release view $tag --json assets
+          if ($LASTEXITCODE -ne 0) { throw "Could not verify draft $tag." }
+          $assets = ($json | ConvertFrom-Json).assets
+          foreach ($name in @($zip, $checksums)) {
+            $asset = $assets | Where-Object name -ceq $name
+            $digest = 'sha256:' + (Get-FileHash -LiteralPath $name).Hash.ToLowerInvariant()
+            if ($asset.state -ne 'uploaded' -or $asset.digest -ne $digest) {
+              throw "Uploaded draft asset does not match: $name."
+            }
+          }
+          gh release edit $tag --draft=false --prerelease --latest=false
+          if ($LASTEXITCODE -ne 0) { throw "Publishing $tag failed: gh exited $LASTEXITCODE." }
