@@ -22,15 +22,9 @@ public partial class MainWindow
         if (_recorder != null) FinishRecording();
         if (!_takeNeedsSaving || _take is not { } take) return true;
 
-        var choice = MessageBox.Show(this, UiLanguage.Get("Lang.SavePerformanceBeforeClosing"),
-            "HtPiano", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
-
-        return choice switch
-        {
-            MessageBoxResult.Yes => TrySavePerformance(take),
-            MessageBoxResult.No => true,
-            _ => false
-        };
+        var dialog = new CloseRecordingDialog(this);
+        return dialog.ShowDialog() == true &&
+            (dialog.DiscardRequested || TrySavePerformance(take));
     }
 
     private bool TrySavePerformance(PerformanceTake take)
