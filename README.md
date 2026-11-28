@@ -14,6 +14,8 @@ HtPiano 把普通电脑键盘变成一架采样钢琴。左手可以在字母区
 2. 按住**空格**，再松开琴键，声音会延续到松开空格为止。在「演奏设置」里可以分别给两个键区选音色，也可以打开 4/4 节拍器。
 3. 数字小键盘按简谱弹：默认 `1=C`。**单按左 Ctrl 降半音，单按左 Alt 升半音**。指法不变，主键区和方向键也不跟着变调。「经典」布局只隐藏电脑键盘图，不改键位。
 
+普通电脑键盘不测压力。主键区默认轻一些，小键盘稍重；按住 **Shift** 再弹，可给新起的音加重音。录制会保留每个音的力度。旧版 v1 录制仍按原来的固定力度回放；新录制请用支持 v2 的版本打开。
+
 ### 录下这一遍
 
 点 **录制 → 弹奏 → 停止 → 播放**。要留到下次，点**保存**，得到一个 `.htkeys` 文件。它记的是按键、音高、音色和时间，不是 WAV，也不录麦克风。用**打开**载入文件，钢琴会按原来的节奏回放，包括和弦、换调后的音高和延音；节拍器的声音不会录进去。
@@ -33,6 +35,8 @@ HtPiano turns a PC keyboard into a sampled piano. Play piano with one hand and m
 1. Open `HtPiano.exe` on Windows x64. With the default layout, **Q, E and T** play C4, E4 and G4. Press them together for a C major chord. You can also click the piano keys, including the black keys. A number pad is optional.
 2. Hold **Space**, play the chord and lift your fingers. The notes ring until you release Space. Open **Performance settings** to choose a voice for each hand or turn on the 4/4 metronome.
 3. The number pad starts in C: **1, 2, 3** play C, D, E. Tap **left Ctrl** to transpose down a semitone or **left Alt** to transpose up. Only the number pad changes pitch. **Classic** hides the keyboard diagram without changing the fingering.
+
+Typing keyboards do not measure pressure. The main keys play a little softer than the number pad. Hold **Shift** for an accented attack. Recordings preserve individual note velocities; v1 takes still play at their original fixed level. Use a v2-capable player for new takes.
 
 ### Keep a take
 

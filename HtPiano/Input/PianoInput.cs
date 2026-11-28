@@ -3,7 +3,7 @@ namespace HtPiano;
 internal enum PlayingZone { Main, Right }
 internal enum NoteCommandKind { On, Off, AllNotesOff, ZoneNotesOff }
 
-internal readonly record struct NoteCommand(NoteCommandKind Kind, int MidiNote = 0, PlayingZone Zone = PlayingZone.Main);
+internal readonly record struct NoteCommand(NoteCommandKind Kind, int MidiNote = 0, PlayingZone Zone = PlayingZone.Main, byte Velocity = 127);
 
 internal enum NoteState { Idle, Held, Sustained }
 internal enum SustainMode { Hold, Toggle }
@@ -46,7 +46,7 @@ internal sealed class PianoInput(Action<NoteCommand> send)
         return _gates[main] || _gates[right] ? NoteState.Sustained : NoteState.Idle;
     }
 
-    public bool Press(InputSource source, int offset)
+    public bool Press(InputSource source, int offset, bool accent = false)
     {
         int index = ToIndex(source.Zone, offset);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(MidiNote(offset), 127);
@@ -59,7 +59,9 @@ internal sealed class PianoInput(Action<NoteCommand> send)
         if (_owners[index]++ == 0)
         {
             _gates[index] = true;
-            send(new NoteCommand(NoteCommandKind.On, MidiNote(offset), source.Zone));
+            int velocity = source.Zone == PlayingZone.Main ? 78 : 94;
+            if (accent) velocity += 20;
+            send(new NoteCommand(NoteCommandKind.On, MidiNote(offset), source.Zone, (byte)velocity));
         }
 
         if (firstFaceOwner) KeyFaceChanged?.Invoke(source.Id, true, source.Zone);

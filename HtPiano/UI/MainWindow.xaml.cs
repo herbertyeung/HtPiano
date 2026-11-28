@@ -227,7 +227,7 @@ public partial class MainWindow : Window
             handled = true;
             if (!key.Repeat)
             {
-                _piano.Press(FocusedSource, focused.Offset);
+                _piano.Press(FocusedSource, focused.Offset, AccentHeld);
                 RefreshPlayState();
             }
 
@@ -254,7 +254,7 @@ public partial class MainWindow : Window
             if (!key.Repeat)
             {
                 int soundingOffset = ResolveDiagramOffset(key.ScanCode, pitch);
-                _piano.Press(source, soundingOffset);
+                _piano.Press(source, soundingOffset, AccentHeld);
                 RefreshPlayState();
             }
         }
@@ -310,6 +310,8 @@ public partial class MainWindow : Window
             TempoSlider.IsKeyboardFocusWithin || VolumeSlider.IsKeyboardFocusWithin;
     }
 
+    private static bool AccentHeld => (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
+
     private static bool HasShortcutModifier() =>
         (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Windows)) != 0;
 
@@ -324,7 +326,7 @@ public partial class MainWindow : Window
 
         _mouseKey = key;
         key.Focus();
-        _piano.Press(MouseSource, key.Offset);
+        _piano.Press(MouseSource, key.Offset, AccentHeld);
         RefreshPlayState();
     }
 
@@ -360,7 +362,7 @@ public partial class MainWindow : Window
     {
         var source = new InputSource(InputKind.Mouse, key.ScanCode, MultiRowKeyboard.ZoneOf(key.ScanCode));
         bool changed = pressed
-            ? !_playingTake && !_closing && _piano.Press(source, ResolveDiagramOffset(key.ScanCode, key.Offset))
+            ? !_playingTake && !_closing && _piano.Press(source, ResolveDiagramOffset(key.ScanCode, key.Offset), AccentHeld)
             : _piano.Release(source);
         if (changed) RefreshPlayState();
     }
@@ -378,7 +380,7 @@ public partial class MainWindow : Window
 
     private async Task AccessibleTap(InputSource source, int offset)
     {
-        if (_playingTake || _closing || !IsActive || !_piano.Press(source, offset))
+        if (_playingTake || _closing || !IsActive || !_piano.Press(source, offset, AccentHeld))
         {
             return;
         }
