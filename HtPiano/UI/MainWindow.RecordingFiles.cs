@@ -13,21 +13,37 @@ public partial class MainWindow
 
     private void SaveTake(object sender, RoutedEventArgs args)
     {
-        if (_take == null || _playingTake || _recorder != null) return;
+        if (_take is { } take && !_playingTake && _recorder == null)
+            TrySavePerformance(take);
+    }
 
+    private bool ConfirmCloseRecording()
+    {
+        if (_recorder != null) FinishRecording();
+        if (!_takeNeedsSaving || _take is not { } take) return true;
+
+        var dialog = new CloseRecordingDialog(this);
+        return dialog.ShowDialog() == true &&
+            (dialog.DiscardRequested || TrySavePerformance(take));
+    }
+
+    private bool TrySavePerformance(PerformanceTake take)
+    {
         var dialog = new SaveFileDialog { Filter = RecordingFilter, DefaultExt = ".htkeys",
             Title = UiLanguage.Get("Lang.SavePerformance") };
-        if (dialog.ShowDialog(this) != true) return;
+        if (dialog.ShowDialog(this) != true) return false;
 
         try
         {
-            TakeFile.Save(dialog.FileName, _take);
+            TakeFile.Save(dialog.FileName, take);
             _takeNeedsSaving = false;
             SetIdleTakeStatus(new("Lang.PerformanceSaved"));
+            return true;
         }
         catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
         {
             ReportRecordingError(UiLanguage.Get("Lang.SavePerformanceFailed"), error);
+            return false;
         }
     }
 

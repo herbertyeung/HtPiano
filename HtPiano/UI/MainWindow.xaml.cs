@@ -99,8 +99,9 @@ public partial class MainWindow : Window
     protected override void OnClosing(CancelEventArgs args)
     {
         base.OnClosing(args);
-        if (args.Cancel)
+        if (args.Cancel || !ConfirmCloseRecording())
         {
+            args.Cancel = true;
             return;
         }
 

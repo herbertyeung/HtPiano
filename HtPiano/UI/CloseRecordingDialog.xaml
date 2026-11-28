@@ -1,0 +1,50 @@
+<Window x:Class="HtPiano.CloseRecordingDialog" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HtPiano" Width="400" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+        Foreground="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}"
+        Language="{DynamicResource Lang.XmlLanguage}"
+        FocusManager.FocusedElement="{Binding ElementName=SaveButton}">
+    <StackPanel>
+        <Grid Margin="18,18,18,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="28" Height="28" VerticalAlignment="Top" Margin="0,0,12,0">
+                <Canvas Width="28" Height="28">
+                    <Path Data="M14,2 L27,25 H1 Z" Fill="#FFFFCE42" Stroke="#FF8D6500"
+                          StrokeLineJoin="Round"/>
+                    <Path Data="M14,9 V16 M14,20 V21" Stroke="#FF342400"
+                          StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                </Canvas>
+            </Viewbox>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="{DynamicResource Lang.SavePerformanceBeforeClosing}" FontSize="16"
+                           Foreground="{DynamicResource {x:Static SystemColors.HotTrackBrushKey}}"
+                           TextWrapping="Wrap"/>
+                <TextBlock Text="{DynamicResource Lang.UnsavedRecordingWarning}" Margin="0,10,0,0"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+        <Border Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+                BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
+                BorderThickness="0,1,0,0" Padding="12,8">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="MinWidth" Value="76"/>
+                        <Setter Property="Padding" Value="10,3"/>
+                    </Style>
+                </StackPanel.Resources>
+                <Button x:Name="SaveButton" Content="{DynamicResource Lang.SaveTake}"
+                        IsDefault="True" Click="Save"/>
+                <Button Content="{DynamicResource Lang.DiscardTake}" Margin="8,0"
+                        Click="Discard"/>
+                <Button Content="{DynamicResource Lang.Cancel}" IsCancel="True"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>
