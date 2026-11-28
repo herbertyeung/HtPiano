@@ -17,6 +17,7 @@ $inputs = @(
     'Directory.Build.targets'
     'Directory.Packages.props'
     'global.json'
+    'solution/Publish-WindowsPackage.ps1'
     'NuGet.Config'
     '.gitattributes'
     'LICENSE'

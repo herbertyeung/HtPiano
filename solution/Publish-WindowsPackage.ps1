@@ -46,5 +46,5 @@ try {
 } finally { $zip.Dispose() }
 
 $hash = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
-"$hash  $name" | Set-Content -LiteralPath (Join-Path $destination 'SHA256SUMS.txt') -Encoding ascii
+[IO.File]::WriteAllText((Join-Path $destination 'SHA256SUMS.txt'), "$hash  $name`n", [Text.Encoding]::ASCII)
 Write-Host "Verified $name ($hash)."
