@@ -65,6 +65,12 @@ In Visual Studio 2026, open [HtPiano.slnx](solution/HtPiano.slnx), select **x64*
   .\solution\Register-TakeFiles.ps1 -Executable .\HtPiano\bin\x64\Release\net10.0-windows\HtPiano.exe
   ```
 
+## Nightly / 每日预发行版
+
+多伦多时间每天 00:10，GitHub Actions 会检查 `main` 是否有影响 Windows 包的改动；无变化就跳过。有改动时，校验过的 ZIP 和 SHA-256 文件会出现在 [Releases](../../releases)，标为预发行版。正式版仍手动发布。
+
+At 00:10 Toronto time, GitHub Actions checks `main` for changes to Windows package inputs. If there are any, a verified ZIP and SHA-256 file appear under [Releases](../../releases) as a prerelease. Stable releases are still published manually.
+
 ## 许可 / License
 
 - **客户端和头文件**：HtPiano 客户端（包括 UI 和调用代码）以及 [`htpiano.h`](sdk/PianoNative/htpiano.h) 使用 [MIT 许可证](LICENSE)，可用于商业或非商业项目。
