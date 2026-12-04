@@ -173,12 +173,25 @@ internal sealed class TakeRecorder
 }
 
 /// <summary>Audio-thread cursor. Events at the same frame keep their original arrival order.</summary>
-internal sealed class TakePlayback(PerformanceTake take)
+internal sealed class TakePlayback(PerformanceTake take, long startFrame = 0)
 {
     private int _nextEvent;
 
-    public long PositionFrames { get; private set; }
+    public long StartFrame { get; } = startFrame;
+    public long PositionFrames { get; private set; } = startFrame == take.DurationFrames ? startFrame : 0;
     public bool Finished => PositionFrames == take.DurationFrames;
+
+    public bool Prepare(NativePiano mixer, Span<short> scratch, float volume)
+    {
+        if (PositionFrames >= StartFrame) return true;
+
+        // Advance the real sampler, including releases and decayed one-shots, without playing
+        // the skipped PCM. The worker checks for new requests between chunks.
+        const int channels = AudioFormat.Channels;
+        int frames = (int)Math.Min(StartFrame - PositionFrames, scratch.Length / channels);
+        Render(mixer, scratch[..(frames * channels)], volume);
+        return PositionFrames == StartFrame;
+    }
 
     public void Render(NativePiano mixer, Span<short> stereo, float volume)
     {

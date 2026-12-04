@@ -1,11 +1,17 @@
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace HtPiano;
 
 public partial class MainWindow
 {
+    private static readonly Geometry PlayIcon = Geometry.Parse("M1,0 L12,7 1,14 Z");
+    private static readonly Geometry PauseIcon = Geometry.Parse("M1,0 H5 V14 H1 Z M8,0 H12 V14 H8 Z");
     private readonly DispatcherTimer _takeTimer = new(DispatcherPriority.Input)
     {
         Interval = TimeSpan.FromMilliseconds(16)
@@ -20,6 +26,9 @@ public partial class MainWindow
     private TakeRecorder? _recorder;
     private PerformanceTake? _take;
     private bool _playingTake;
+    private bool _pausedTake;
+    private bool _draggingPlayback;
+    private bool _settingPlaybackPosition;
     private bool _audioReady;
     private int _replayOctave;
     private int _replayKeypadSemitones;
@@ -105,22 +114,31 @@ public partial class MainWindow
         UpdateTakeControls();
     }
 
-    private void PlayTake(object sender, RoutedEventArgs args) => StartTakePlayback();
+    private void PlayTake(object sender, RoutedEventArgs args)
+    {
+        if (!_playingTake)
+        {
+            StartTakePlayback();
+            return;
+        }
+
+        _pausedTake = !_pausedTake;
+        _audio?.SetPlaybackPaused(_pausedTake);
+        UpdatePlayButton();
+        RefreshTakeText();
+    }
 
     private void StartTakePlayback()
     {
         if (!_audioReady || _take == null || _audio == null || _playingTake || _recorder != null) return;
 
         ResetPlaying();
-        Array.Clear(_replayNotes);
-        Array.Clear(_newAttacks);
-        _replayKeys.Clear();
-        _keyAttacks.Clear();
-        _repaintAfterTap = false;
-        _nextVisualEvent = 0;
+        ResetReplayVisuals(_take);
         _displayedSecond = -1;
-        _replayOctave = _take.InitialOctave;
-        _replayKeypadSemitones = _take.InitialKeypadSemitones;
+        PlaybackSlider.SmallChange = AudioFormat.SampleRate;
+        PlaybackSlider.LargeChange = 5 * AudioFormat.SampleRate;
+        PlaybackSlider.Maximum = _take.DurationFrames;
+        SetPlaybackPosition(0);
         _playingTake = true;
         if (!_classic) ComputerKeys.BeginPlayback(_take.ClassicKeys);
         UpdateReplayKeyLabels();
@@ -131,12 +149,26 @@ public partial class MainWindow
         _takeTimer.Start();
     }
 
+    private void ResetReplayVisuals(PerformanceTake take)
+    {
+        Array.Clear(_replayNotes);
+        Array.Clear(_newAttacks);
+        _replayKeys.Clear();
+        _keyAttacks.Clear();
+        _repaintAfterTap = false;
+        _nextVisualEvent = 0;
+        _replayOctave = take.InitialOctave;
+        _replayKeypadSemitones = take.InitialKeypadSemitones;
+    }
+
     private void EndPlayback()
     {
         _audio?.StopPlayback();
         ComputerKeys.EndPlayback();
         ComputerKeys.KeySignaturePitchClass = _keypadTuning.PitchClass;
         _playingTake = false;
+        _pausedTake = false;
+        _draggingPlayback = false;
         _takeTimer.Stop();
         Array.Clear(_replayNotes);
         RefreshLayout();
@@ -151,7 +183,9 @@ public partial class MainWindow
         bool idle = !_playingTake && _recorder == null;
         RecordButton.IsEnabled = _audioReady && idle;
         StopTakeButton.IsEnabled = !idle;
-        PlayTakeButton.IsEnabled = RecordButton.IsEnabled && _take != null;
+        PlayTakeButton.IsEnabled = _audioReady && _recorder == null && _take != null;
+        PlaybackSlider.Visibility = _playingTake ? Visibility.Visible : Visibility.Collapsed;
+        UpdatePlayButton();
         SaveTakeButton.IsEnabled = idle && _take != null;
         OpenTakeButton.IsEnabled = idle && _audioReady;
         LayoutPicker.IsEnabled = !_playingTake;
@@ -161,6 +195,56 @@ public partial class MainWindow
         SustainButton.IsEnabled = MetronomeToggle.IsEnabled = TempoSlider.IsEnabled = !_playingTake;
         OctaveDown.IsEnabled = !_playingTake && _piano.Octave > PianoInput.MinOctave;
         OctaveUp.IsEnabled = !_playingTake && _piano.Octave < PianoInput.MaxOctave;
+    }
+
+    private void UpdatePlayButton()
+    {
+        string label = !_playingTake ? "Lang.Play" : _pausedTake ? "Lang.Resume" : "Lang.Pause";
+        PlayTakeLabel.SetResourceReference(TextBlock.TextProperty, label);
+        PlayTakeButton.SetResourceReference(AutomationProperties.NameProperty, _playingTake ? label : "Lang.PlayLastTake");
+        PlayTakeIcon.Data = _playingTake && !_pausedTake ? PauseIcon : PlayIcon;
+    }
+
+    private void PlaybackDragStarted(object sender, DragStartedEventArgs args) =>
+        _draggingPlayback = _playingTake;
+
+    private void PlaybackDragCompleted(object sender, DragCompletedEventArgs args)
+    {
+        if (!_draggingPlayback) return;
+        _draggingPlayback = false;
+        if (args.Canceled || args.HorizontalChange == 0) UpdateTakePosition(null, EventArgs.Empty);
+        else SeekTake(PlaybackSlider.Value);
+    }
+
+    private void PlaybackSliderChanged(object sender, RoutedPropertyChangedEventArgs<double> args)
+    {
+        if (!_playingTake || _settingPlaybackPosition) return;
+        if (_draggingPlayback) UpdateElapsed(FrameFromSlider(args.NewValue, _take!.DurationFrames));
+        else SeekTake(args.NewValue);
+    }
+
+    private static long FrameFromSlider(double position, long duration) =>
+        position >= duration ? duration : (long)position;
+
+    private void SeekTake(double position)
+    {
+        if (!_playingTake || _take is not { } take || _audio == null) return;
+        long frame = FrameFromSlider(position, take.DurationFrames);
+        _audio.SeekPlayback(take, frame);
+        ResetReplayVisuals(take);
+        while (_nextVisualEvent < take.Events.Count && take.Events[_nextVisualEvent].Frame <= frame)
+            ApplyVisualEvent(take.Events[_nextVisualEvent++], showAttacks: false);
+        UpdateReplayKeyLabels();
+        DrawPlaybackBoard(layout: true);
+        ComputerKeys.ShowReplayKeys(_replayKeys, _keyAttacks);
+        UpdateElapsed(frame);
+    }
+
+    private void SetPlaybackPosition(long frame)
+    {
+        _settingPlaybackPosition = true;
+        PlaybackSlider.Value = frame;
+        _settingPlaybackPosition = false;
     }
 
     private void UpdateTakePosition(object? sender, EventArgs args)
@@ -173,7 +257,7 @@ public partial class MainWindow
 
         if (!_playingTake || _take == null || _audio == null) return;
         var (frame, finished) = _audio.PlaybackProgress();
-        if (finished)
+        if (finished && !_draggingPlayback)
         {
             EndPlayback();
             return;
@@ -195,17 +279,21 @@ public partial class MainWindow
             _keyAttacks.Clear();
             Array.Clear(_newAttacks);
         }
-        UpdateElapsed(frame);
+        if (!_draggingPlayback)
+        {
+            SetPlaybackPosition(frame);
+            UpdateElapsed(frame);
+        }
     }
 
-    private void ApplyVisualEvent(TakeEvent change)
+    private void ApplyVisualEvent(TakeEvent change, bool showAttacks = true)
     {
         if (change.Kind == TakeEventKind.KeyFace)
         {
             if (change.Down)
             {
                 _replayKeys.Add(change.ScanCode);
-                _keyAttacks.Add(change.ScanCode);
+                if (showAttacks) _keyAttacks.Add(change.ScanCode);
             }
             else _replayKeys.Remove(change.ScanCode);
             return;
@@ -236,7 +324,7 @@ public partial class MainWindow
         {
             bool on = change.Note.Kind == NoteCommandKind.On;
             _replayNotes[zone, change.Note.MidiNote] = on;
-            if (on) _newAttacks[zone, change.Note.MidiNote] = true;
+            if (on && showAttacks) _newAttacks[zone, change.Note.MidiNote] = true;
         }
     }
 
@@ -311,7 +399,8 @@ public partial class MainWindow
 
         string elapsed = FormatTime(Math.Max(0, _displayedSecond) * AudioFormat.SampleRate);
         string text = _playingTake
-            ? UiLanguage.Format("Lang.PlaybackProgress", elapsed, FormatTime(_take!.DurationFrames))
+            ? UiLanguage.Format(_pausedTake ? "Lang.PausedProgress" : "Lang.PlaybackProgress",
+                elapsed, FormatTime(_take!.DurationFrames))
             : UiLanguage.Format("Lang.RecordingProgress", elapsed);
         SetLiveText(TakeStatus, text);
     }

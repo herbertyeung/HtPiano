@@ -135,6 +135,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -162,10 +163,11 @@
                     </StackPanel>
                 </Button>
                 <Button x:Name="PlayTakeButton" Style="{StaticResource Action}" Click="PlayTake"
-                        AutomationProperties.Name="{DynamicResource Lang.PlayLastTake}">
+                        MinWidth="110" AutomationProperties.Name="{DynamicResource Lang.PlayLastTake}">
                     <StackPanel Orientation="Horizontal">
-                        <Path Style="{StaticResource TransportIcon}" Fill="{StaticResource Paper}" Data="M1,0 L12,7 1,14 Z"/>
-                        <TextBlock Text="{DynamicResource Lang.Play}"/>
+                        <Path x:Name="PlayTakeIcon" Style="{StaticResource TransportIcon}" Fill="{StaticResource Paper}"
+                              Data="M1,0 L12,7 1,14 Z"/>
+                        <TextBlock x:Name="PlayTakeLabel" Text="{DynamicResource Lang.Play}"/>
                     </StackPanel>
                 </Button>
                 <Button x:Name="SaveTakeButton" Style="{StaticResource Action}" Click="SaveTake" Margin="12,0,6,0"
@@ -185,6 +187,12 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
+            <Slider x:Name="PlaybackSlider" Grid.Row="2" Grid.Column="1" Margin="0,4,0,0"
+                    Style="{StaticResource StudioFader}" Visibility="Collapsed" IsMoveToPointEnabled="True"
+                    ValueChanged="PlaybackSliderChanged"
+                    Thumb.DragStarted="PlaybackDragStarted" Thumb.DragCompleted="PlaybackDragCompleted"
+                    AutomationProperties.Name="{DynamicResource Lang.PlaybackPosition}"
+                    ToolTip="{DynamicResource Lang.PlaybackPosition}"/>
         </Grid>
 
         <Grid x:Name="PlayView" Grid.Row="1">
