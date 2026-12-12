@@ -34,7 +34,7 @@ public partial class MainWindow
 
     private void RecordTake(object sender, RoutedEventArgs args)
     {
-        if (!_session.IsIdle || !_audioReady || !ConfirmUnsavedTake(closing: false, out bool discard)) return;
+        if (PracticeLayout || !_session.IsIdle || !_audioReady || !ConfirmUnsavedTake(closing: false, out bool discard)) return;
         // The audio worker may have failed while the save dialog was open.
         if (!_audioReady) return;
         ResetPlaying();
@@ -49,7 +49,7 @@ public partial class MainWindow
     private void StopTake(object sender, RoutedEventArgs args)
     {
         if (_session.IsRecording) FinishRecording();
-        else if (_session.IsPlaying) EndPlayback();
+        else if (HasTimeline) EndPlayback();
     }
 
     private void RecordingLimitReached()
@@ -78,45 +78,58 @@ public partial class MainWindow
 
     private void PlayTake(object sender, RoutedEventArgs args)
     {
-        if (!_session.IsPlaying)
-        {
-            StartTakePlayback();
-            return;
-        }
+        if (HasTimeline) TogglePlaybackPause();
+        else StartTakePlayback();
+    }
 
+    private void TogglePlaybackPause()
+    {
         bool paused = _session.TogglePause();
-        _audio?.SetPlaybackPaused(paused);
+        if (_session.IsPlaying) _audio?.SetPlaybackPaused(paused);
+        else UpdatePracticePosition();
         UpdatePlayButton();
         RefreshTakeText();
     }
 
     private void StartTakePlayback()
     {
-        if (!_audioReady || _audio == null || !_session.IsIdle || _session.Current == null) return;
+        if (!_audioReady || _audio == null || !_session.IsIdle || _session.Current is not { } take) return;
 
         ResetPlaying();
         SetPlaybackPosition(0);
-        if (_session.StartPlayback() is not { } take) return;
-        _replay = new ReplayState(take);
-        _repaintAfterTap = false;
         _displayedSecond = -1;
         PlaybackSlider.SmallChange = AudioFormat.SampleRate;
         PlaybackSlider.LargeChange = 5 * AudioFormat.SampleRate;
         PlaybackSlider.Maximum = take.DurationFrames;
-        if (!_classic) ComputerKeys.BeginPlayback(take.ClassicKeys);
-        UpdateReplayKeyLabels(_replay);
-        _audio.StartPlayback(take);
+        if (PracticeLayout)
+        {
+            StartPractice(take);
+        }
+        else
+        {
+            _session.StartPlayback();
+            _replay = new ReplayState(take);
+            _repaintAfterTap = false;
+            if (!_classic) ComputerKeys.BeginPlayback(take.ClassicKeys);
+            UpdateReplayKeyLabels(_replay);
+            _audio.StartPlayback(take);
+            DrawPlaybackBoard(_replay, layout: true);
+            UpdateElapsed(0);
+        }
         UpdateTakeControls();
-        DrawPlaybackBoard(_replay, layout: true);
-        UpdateElapsed(0);
         _takeTimer.Start();
     }
 
     private void EndPlayback()
     {
-        _audio?.StopPlayback();
-        ComputerKeys.EndPlayback();
-        ComputerKeys.KeySignaturePitchClass = _keypadTuning.PitchClass;
+        if (_session.IsPracticing)
+            EndPractice();
+        else
+        {
+            _audio?.StopPlayback();
+            ComputerKeys.EndPlayback();
+            ComputerKeys.KeySignaturePitchClass = _keypadTuning.PitchClass;
+        }
         _session.StopPlayback();
         _replay = null;
         _draggingPlayback = false;
@@ -131,10 +144,13 @@ public partial class MainWindow
     {
         bool idle = _session.IsIdle;
         bool playing = _session.IsPlaying;
-        RecordButton.IsEnabled = _audioReady && idle;
+        PracticeMode.IsEnabled = !_session.IsRecording;
+        RecordButton.IsEnabled = _audioReady && idle && !PracticeLayout;
+        RecordButton.Visibility = PracticeLayout ? Visibility.Collapsed : Visibility.Visible;
+        OpenTakeButton.SetResourceReference(ToolTipProperty, PracticeLayout ? "Lang.PracticeOpen" : "Lang.OpenTakeTip");
         StopTakeButton.IsEnabled = !idle;
         PlayTakeButton.IsEnabled = _audioReady && !_session.IsRecording && _session.Current != null;
-        PlaybackSlider.Visibility = playing ? Visibility.Visible : Visibility.Collapsed;
+        PlaybackSlider.Visibility = HasTimeline ? Visibility.Visible : Visibility.Collapsed;
         UpdatePlayButton();
         SaveTakeButton.IsEnabled = idle && _session.Current != null;
         OpenTakeButton.IsEnabled = idle && _audioReady;
@@ -149,14 +165,15 @@ public partial class MainWindow
 
     private void UpdatePlayButton()
     {
-        string label = !_session.IsPlaying ? "Lang.Play" : _session.IsPaused ? "Lang.Resume" : "Lang.Pause";
+        string label = HasTimeline ? (_session.IsPaused ? "Lang.Resume" : "Lang.Pause")
+            : PracticeLayout ? "Lang.StartPractice" : "Lang.Play";
         PlayTakeLabel.SetResourceReference(TextBlock.TextProperty, label);
-        PlayTakeButton.SetResourceReference(AutomationProperties.NameProperty, _session.IsPlaying ? label : "Lang.PlayLastTake");
-        PlayTakeIcon.Data = _session.IsPlaying && !_session.IsPaused ? PauseIcon : PlayIcon;
+        PlayTakeButton.SetResourceReference(AutomationProperties.NameProperty, HasTimeline || PracticeLayout ? label : "Lang.PlayLastTake");
+        PlayTakeIcon.Data = HasTimeline && !_session.IsPaused ? PauseIcon : PlayIcon;
     }
 
     private void PlaybackDragStarted(object sender, DragStartedEventArgs args) =>
-        _draggingPlayback = _session.IsPlaying;
+        _draggingPlayback = HasTimeline;
 
     private void PlaybackDragCompleted(object sender, DragCompletedEventArgs args)
     {
@@ -168,7 +185,7 @@ public partial class MainWindow
 
     private void PlaybackSliderChanged(object sender, RoutedPropertyChangedEventArgs<double> args)
     {
-        if (!_session.IsPlaying || _settingPlaybackPosition) return;
+        if (!HasTimeline || _settingPlaybackPosition) return;
         if (_draggingPlayback) UpdateElapsed(FrameFromSlider(args.NewValue, _session.Current!.DurationFrames));
         else SeekTake(args.NewValue);
     }
@@ -178,8 +195,16 @@ public partial class MainWindow
 
     private void SeekTake(double position)
     {
-        if (_replay == null || _session.Current is not { } take || _audio == null) return;
+        if (_session.Current is not { } take) return;
         long frame = FrameFromSlider(position, take.DurationFrames);
+        if (_session.IsPracticing)
+        {
+            ResetPlaying();
+            _session.SeekPractice(frame);
+            UpdatePracticePosition();
+            return;
+        }
+        if (_replay == null || _audio == null) return;
         _audio.SeekPlayback(frame);
         _replay.Seek(frame);
         UpdateReplayKeyLabels(_replay);
@@ -197,6 +222,11 @@ public partial class MainWindow
 
     private void UpdateTakePosition(object? sender, EventArgs args)
     {
+        if (_session.IsPracticing)
+        {
+            UpdatePracticePosition();
+            return;
+        }
         if (_session.IsRecording)
         {
             UpdateElapsed(_session.RecordingFrame);
@@ -299,7 +329,7 @@ public partial class MainWindow
     private void SetIdleTakeStatus(UiMessage status)
     {
         _idleTakeStatus = status;
-        SetLiveText(TakeStatus, status.Display);
+        RefreshTakeText();
     }
 
     private void RefreshTakeText()
@@ -311,6 +341,15 @@ public partial class MainWindow
         }
 
         string elapsed = FormatTime(Math.Max(0, _displayedSecond) * AudioFormat.SampleRate);
+        if (_session.IsPracticing)
+        {
+            string status = _displayedSecond < 0 && !_session.IsPaused
+                ? UiLanguage.Format("Lang.PracticeCount", -_displayedSecond)
+                : UiLanguage.Format(_session.IsPaused ? "Lang.PausedProgress" : "Lang.PracticeProgress",
+                    elapsed, FormatTime(_session.Current!.DurationFrames));
+            SetLiveText(TakeStatus, status);
+            return;
+        }
         string text = _session.IsPlaying
             ? UiLanguage.Format(_seeking ? "Lang.SeekingProgress" : _session.IsPaused ? "Lang.PausedProgress" : "Lang.PlaybackProgress",
                 elapsed, FormatTime(_session.Current!.DurationFrames))

@@ -64,7 +64,7 @@ public partial class MainWindow
         {
             Filter = RecordingFilter,
             DefaultExt = ".htkeys",
-            Title = UiLanguage.Get("Lang.OpenPerformance")
+            Title = UiLanguage.Get(PracticeLayout ? "Lang.PracticeOpen" : "Lang.OpenPerformance")
         };
         if (dialog.ShowDialog(this) == true) OpenRecording(dialog.FileName);
     }

@@ -13,6 +13,8 @@ internal sealed class ComputerKeyboard : Grid
     private static readonly Brush Pressed = Freeze(Color.FromRgb(124, 214, 175));
     private static readonly Brush PressedInk = Freeze(Color.FromRgb(16, 29, 26));
     private readonly List<KeyFace> _keys = [];
+    private readonly List<Grid> _keyGrids = [];
+    private readonly List<FrameworkElement> _extraControls = [];
     private readonly ComboBox _keySignature = new();
     private KeyFace? _capturedKey;
     private List<KeyFace>? _classicReplayKeys;
@@ -130,12 +132,15 @@ internal sealed class ComputerKeyboard : Grid
         // This space sits directly to the left of the number-pad key selector.
         var shortcuts = new TextBlock
         {
-            FontSize = 11, Margin = new Thickness(KeyMargin, 5, KeyMargin, 0),
-            VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap
+            FontSize = 11,
+            Margin = new Thickness(KeyMargin, 5, KeyMargin, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            TextWrapping = TextWrapping.Wrap
         };
         shortcuts.SetResourceReference(TextBlock.TextProperty, "Lang.KeypadShortcuts");
         shortcuts.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
         zone.Children.Add(shortcuts);
+        _extraControls.Add(shortcuts);
     }
 
     private void AddNumberPad(StackPanel zone)
@@ -150,7 +155,8 @@ internal sealed class ComputerKeyboard : Grid
         var row = new DockPanel { Margin = new Thickness(KeyMargin, 5, KeyMargin, 0) };
         var label = new TextBlock
         {
-            Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center
+            Margin = new Thickness(0, 0, 6, 0),
+            VerticalAlignment = VerticalAlignment.Center
         };
         label.SetResourceReference(TextBlock.TextProperty, "Lang.KeypadSignature");
         label.SetResourceReference(StyleProperty, "Caption");
@@ -169,11 +175,13 @@ internal sealed class ComputerKeyboard : Grid
         };
         row.Children.Add(_keySignature);
         zone.Children.Add(row);
+        _extraControls.Add(row);
     }
 
-    private static Grid CreateKeyGrid(int rows, int columns)
+    private Grid CreateKeyGrid(int rows, int columns)
     {
         var grid = new Grid();
+        _keyGrids.Add(grid);
         for (int row = 0; row < rows; row++)
         {
             grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(KeyHeight + 2 * KeyMargin) });
@@ -183,6 +191,44 @@ internal sealed class ComputerKeyboard : Grid
             grid.ColumnDefinitions.Add(new ColumnDefinition());
         }
         return grid;
+    }
+
+    public void SetPracticeLayout(bool practice)
+    {
+        // Leave every playable row in its original column. Only the pad starts with notes.
+        foreach (Grid grid in _keyGrids)
+        {
+            bool hideTop = practice && grid.ColumnDefinitions.Count != MultiRowKeyboard.PadColumnCount;
+            for (int row = 0; row < grid.RowDefinitions.Count; row++)
+                grid.RowDefinitions[row].Height = new GridLength(hideTop && row == 0 ? 0 : practice ? 34 : KeyHeight + 2 * KeyMargin);
+            foreach (UIElement child in grid.Children)
+                if (GetRow(child) == 0) child.Visibility = hideTop ? Visibility.Collapsed : Visibility.Visible;
+        }
+        foreach (FrameworkElement control in _extraControls)
+            control.Visibility = practice ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    public void GetPracticeLanes(Dictionary<int, (double X, string Label)> lanes)
+    {
+        lanes.Clear();
+        foreach (KeyFace key in _keys)
+        {
+            var center = key.Face.TranslatePoint(new Point(key.Face.ActualWidth / 2, 0), this);
+            lanes[key.Key.ScanCode] = (center.X, key.DisplayName);
+        }
+    }
+
+    public void ShowTargets(IReadOnlyDictionary<int, Brush> targets)
+    {
+        foreach (KeyFace key in _keys)
+        {
+            targets.TryGetValue(key.Key.ScanCode, out Brush? target);
+            if (ReferenceEquals(key.Target, target)) continue;
+            key.Target = target;
+            if (target != null) key.Face.BorderBrush = target;
+            else key.Face.SetResourceReference(Border.BorderBrushProperty, "Line");
+            key.Face.BorderThickness = new Thickness(target == null ? 1 : 2);
+        }
     }
 
     private static void Place(Grid grid, Border face, int row, int column, int width = 1, int height = 1)
@@ -198,7 +244,9 @@ internal sealed class ComputerKeyboard : Grid
     {
         var label = new TextBlock
         {
-            Text = name, FontSize = 10, VerticalAlignment = VerticalAlignment.Center,
+            Text = name,
+            FontSize = 10,
+            VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center
         };
         label.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
@@ -206,7 +254,9 @@ internal sealed class ComputerKeyboard : Grid
         label.SetResourceReference(AutomationProperties.HelpTextProperty, descriptionResource);
         var face = new Border
         {
-            Child = label, CornerRadius = new CornerRadius(4), Margin = new Thickness(KeyMargin),
+            Child = label,
+            CornerRadius = new CornerRadius(4),
+            Margin = new Thickness(KeyMargin),
             BorderThickness = new Thickness(1)
         };
         face.SetResourceReference(ToolTipProperty, descriptionResource);
@@ -285,22 +335,33 @@ internal sealed class ComputerKeyboard : Grid
         foreach (UIElement zone in Children) zone.Visibility = Visibility.Visible;
     }
 
-    public void UpdateNotes(int octave, Func<int, string> noteLabel, int keypadSemitones)
+    public void UpdateNotes(int octave, Func<int, string> noteLabel, int keypadSemitones,
+        IReadOnlyList<int>? practiceBindings = null)
     {
         string hint = UiLanguage.Format("Lang.KeypadTuningHint", noteLabel(keypadSemitones));
         _keySignature.ToolTip = hint;
         AutomationProperties.SetHelpText(_keySignature, hint);
         foreach (KeyFace key in _classicReplayKeys ?? _keys)
         {
-            int offset = key.Key.Offset;
+            int offset = MultiRowKeyboard.ClassicOffset(practiceBindings, key.Key.ScanCode) ?? key.Key.Offset;
             int fromLowest = offset - PianoInput.LowestOffset;
             int pitchClass = fromLowest % 12;
             const string registers = "₀₁₂₃₄₅₆₇₈₉";
             int register = octave + PianoInput.LowestOffset / 12 + fromLowest / 12;
             string number = pitchClass switch
             {
-                0 => "1", 1 => "♯1", 2 => "2", 3 => "♯2", 4 => "3", 5 => "4",
-                6 => "♯4", 7 => "5", 8 => "♯5", 9 => "6", 10 => "♯6", _ => "7"
+                0 => "1",
+                1 => "♯1",
+                2 => "2",
+                3 => "♯2",
+                4 => "3",
+                5 => "4",
+                6 => "♯4",
+                7 => "5",
+                8 => "♯5",
+                9 => "6",
+                10 => "♯6",
+                _ => "7"
             };
             key.Degree.Text = number + registers[register];
             int soundingOffset = _classicReplayKeys == null
@@ -370,6 +431,7 @@ internal sealed class ComputerKeyboard : Grid
         public TextBlock KeyLabel { get; }
         public TextBlock Degree { get; }
         public bool Pressed { get; set; }
+        public Brush? Target { get; set; }
 
         public KeyFace(PerformanceKey key)
         {
@@ -389,8 +451,10 @@ internal sealed class ComputerKeyboard : Grid
             Button.SetResourceReference(AutomationProperties.ItemStatusProperty, "Lang.KeyUp");
             Face = new Border
             {
-                CornerRadius = new CornerRadius(4), BorderThickness = new Thickness(1),
-                Margin = new Thickness(KeyMargin), Child = Button
+                CornerRadius = new CornerRadius(4),
+                BorderThickness = new Thickness(1),
+                Margin = new Thickness(KeyMargin),
+                Child = Button
             };
             Face.SetResourceReference(Border.BackgroundProperty, "Surface");
             Face.SetResourceReference(Border.BorderBrushProperty, "Line");

@@ -18,6 +18,38 @@
             <SolidColorBrush x:Key="Line" Color="#385147"/>
             <SolidColorBrush x:Key="Paper" Color="#F4F2E8"/>
             <SolidColorBrush x:Key="Muted" Color="#B3C6B9"/>
+            <SolidColorBrush x:Key="LeftHand" Color="#7CD6AF"/>
+            <SolidColorBrush x:Key="RightHand" Color="#88C8FF"/>
+            <Style x:Key="ModeSwitch" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Face" CornerRadius="5" BorderThickness="2" Padding="10,6"
+                                    MinWidth="68" BorderBrush="Transparent" Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Face" Property="Background" Value="{StaticResource Line}"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Face" Property="Background" Value="{StaticResource Paper}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Face" Property="Opacity" Value="0.55"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <SolidColorBrush x:Key="Accent" Color="#F1C979"/>
             <SolidColorBrush x:Key="Focus" Color="#007B67"/>
             <Style x:Key="TransportIcon" TargetType="Path">
@@ -71,17 +103,19 @@
                 </Setter>
             </Style>
             <Style TargetType="local:PianoKey">
+                <Setter Property="BorderThickness" Value="1,1,1,4"/>
+                <Setter Property="Padding" Value="1,0,1,12"/>
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="local:PianoKey">
                             <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="0,0,6,6"
-                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1,1,1,4">
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                                 <Grid>
                                     <Border x:Name="FocusRing" Margin="3" BorderThickness="2" CornerRadius="0,0,4,4"/>
                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                                                      Margin="1,0,1,12"/>
+                                                      Margin="{TemplateBinding Padding}"/>
                                 </Grid>
                             </Border>
                             <ControlTemplate.Triggers>
@@ -141,7 +175,20 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.RowSpan="2" Text="HtPiano" FontSize="36" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <Viewbox Grid.RowSpan="2" HorizontalAlignment="Left" StretchDirection="DownOnly" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="HtPiano" FontSize="36" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Border Margin="20,0,0,0" Padding="3" CornerRadius="8" VerticalAlignment="Center"
+                            BorderBrush="{StaticResource Line}" BorderThickness="1" Background="{StaticResource Panel}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="PerformMode" Style="{StaticResource ModeSwitch}" IsChecked="True"
+                                         Content="{DynamicResource Lang.PerformMode}"/>
+                            <RadioButton x:Name="PracticeMode" Style="{StaticResource ModeSwitch}"
+                                         Content="{DynamicResource Lang.PracticeMode}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Viewbox>
             <TextBlock Grid.Column="1" x:Name="TakeStatus" Text="{DynamicResource Lang.NoRecording}" FontSize="12"
                            Foreground="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                        MaxWidth="{Binding ActualWidth, ElementName=TransportButtons}"/>
@@ -327,21 +374,68 @@
                 </StackPanel>
             </Border>
 
-            <DockPanel Grid.Row="1">
-                <Border x:Name="ComputerPanel" DockPanel.Dock="Top" Background="{StaticResource Panel}"
+            <Border x:Name="PracticeTools" Visibility="Collapsed" Margin="0,0,0,10" CornerRadius="10"
+                    Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="12,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="12*"/>
+                        <ColumnDefinition Width="7*"/>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Margin="0,0,18,0">
+                        <TextBlock Text="{DynamicResource Lang.PracticeLeft}" FontWeight="SemiBold"
+                                   Foreground="{StaticResource LeftHand}" VerticalAlignment="Center" Margin="3,0,12,0"/>
+                        <ComboBox x:Name="PracticeMainInstrument" Style="{StaticResource StudioPicker}" Width="160"
+                                  AutomationProperties.Name="{DynamicResource Lang.MainInstrumentName}"
+                                  ItemsSource="{Binding ItemsSource, ElementName=MainInstrument}"
+                                  SelectedIndex="{Binding SelectedIndex, ElementName=MainInstrument, Mode=TwoWay}"/>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Text, ElementName=VolumeValue}" Width="44"
+                                   VerticalAlignment="Center" Foreground="{StaticResource Muted}" TextAlignment="Right"/>
+                        <TextBlock Text="{DynamicResource Lang.SettingsVolume}" Foreground="{StaticResource Muted}"
+                                   VerticalAlignment="Center" FontSize="12" Margin="18,0,8,0"/>
+                        <Slider x:Name="PracticeVolume" Style="{StaticResource StudioFader}" Maximum="100" Margin="0,0,4,0"
+                                Value="{Binding Value, ElementName=VolumeSlider, Mode=TwoWay}" IsMoveToPointEnabled="True"
+                                AutomationProperties.Name="{DynamicResource Lang.VolumeName}"/>
+                    </DockPanel>
+                    <DockPanel Grid.Column="1" Margin="9,0,0,0">
+                        <TextBlock Text="{DynamicResource Lang.PracticeRight}" FontWeight="SemiBold"
+                                   Foreground="{StaticResource RightHand}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <ComboBox x:Name="PracticeRightInstrument" Style="{StaticResource StudioPicker}"
+                                  AutomationProperties.Name="{DynamicResource Lang.RightInstrumentName}"
+                                  ItemsSource="{Binding ItemsSource, ElementName=RightInstrument}"
+                                  SelectedIndex="{Binding SelectedIndex, ElementName=RightInstrument, Mode=TwoWay}"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="GuideRow" Height="0"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition x:Name="PianoRow" Height="*"/>
+                </Grid.RowDefinitions>
+                <Border x:Name="GuidePanel" Visibility="Collapsed" Background="{StaticResource Panel}" CornerRadius="10"
+                        Padding="12,5,12,4" Margin="0,0,0,6" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                    <Grid>
+                        <local:PracticeWaterfall x:Name="Waterfall" ClipToBounds="True"
+                                                 AutomationProperties.Name="{DynamicResource Lang.PracticeMode}"/>
+                        <TextBlock x:Name="GuideHint" Text="{DynamicResource Lang.PracticeEmpty}" TextWrapping="Wrap"
+                                   Foreground="{StaticResource Paper}" FontSize="16" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="1" x:Name="ComputerPanel" Background="{StaticResource Panel}"
                         BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10"
                         Padding="12,8,12,9" Margin="0,0,0,12">
                     <local:ComputerKeyboard x:Name="ComputerKeys" />
                 </Border>
 
-                <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}"
+                <Border Grid.Row="2" Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}"
                         BorderThickness="1" CornerRadius="12" Padding="14,9,14,14">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <DockPanel Margin="1,0,1,9">
+                        <DockPanel x:Name="PianoCaption" Margin="1,0,1,9">
                             <TextBlock x:Name="RangeLabel" Text="C4 – C5" DockPanel.Dock="Right"
                                        FontSize="12" Foreground="{StaticResource Accent}"/>
                             <TextBlock Text="{DynamicResource Lang.PianoKeyboard}" DockPanel.Dock="Left" Style="{StaticResource Caption}"/>
@@ -353,7 +447,7 @@
                         </Border>
                     </Grid>
                 </Border>
-            </DockPanel>
+            </Grid>
         </Grid>
 
         <DockPanel Grid.Row="2" Margin="0,10,0,0">
