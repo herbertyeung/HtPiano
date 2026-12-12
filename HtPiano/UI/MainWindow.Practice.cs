@@ -10,20 +10,29 @@ public partial class MainWindow
     private IReadOnlyList<int>? PracticeBindings => _session.IsPracticing ? _session.Current?.ClassicKeys : null;
     private PracticeGuide? _guide;
     private (int Octave, int Semitones) _beforePractice;
-    private double _performanceMinHeight;
+    private WindowLayout _performanceWindow;
+    private WindowLayout? _practiceWindow;
     private long? _lastPracticeFrame;
 
     private void ChangeMode(object sender, RoutedEventArgs args)
     {
         if (HasTimeline) EndPlayback();
         ResetPlaying();
+        // Practice can use the full height for the guide. Keep the two performance
+        // layouts intact, including the compact keyboard's content-based sizing.
+        WindowLayout next;
         if (PracticeLayout)
         {
-            SetClassicLayout(false);
-            _performanceMinHeight = MinHeight;
-            MinHeight = Math.Max(700, MinHeight);
+            _performanceWindow = new WindowLayout(this);
+            next = _practiceWindow ?? (_classic ? _multiRowLayout : _performanceWindow);
+            next.MinHeight = Math.Max(700, next.MinHeight);
+            next.Bounds.Height = Math.Max(next.MinHeight, next.Bounds.Height);
         }
-        else MinHeight = _performanceMinHeight;
+        else
+        {
+            _practiceWindow = new WindowLayout(this);
+            next = _performanceWindow;
+        }
 
         SettingsPanel.Visibility = PracticeLayout ? Visibility.Collapsed : Visibility.Visible;
         PracticeTools.Visibility = GuidePanel.Visibility = PracticeLayout ? Visibility.Visible : Visibility.Collapsed;
@@ -33,7 +42,6 @@ public partial class MainWindow
         foreach (PianoKey key in _keys) key.SetPracticeLayout(PracticeLayout);
         ComputerKeys.SetPracticeLayout(PracticeLayout);
         if (PracticeLayout) ShowPracticeReady();
-        else SetClassicLayout(LayoutPicker.SelectedIndex == 1);
 
         UpdateTakeControls();
         RefreshTakeText();
@@ -41,6 +49,7 @@ public partial class MainWindow
         RefreshPlayState();
         ApplyMetronome();
         UpdateFooter();
+        RestoreWindowLayout(next);
     }
 
     private void ShowPracticeReady()

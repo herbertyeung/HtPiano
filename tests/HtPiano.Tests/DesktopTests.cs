@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace HtPiano.Tests;
 
@@ -62,6 +63,7 @@ internal static class DesktopTests
                 try
                 {
                     await ExerciseControls(window);
+                    await ExerciseWindowLayouts(window);
                     int playbackAttacks = notes.Count;
                     TestAssert.True(playbackAttacks >= 2, "The sampler did not report both recorded notes.");
                     await ExercisePractice(window);
@@ -114,6 +116,85 @@ internal static class DesktopTests
         Click(window.StopTakeButton);
         TestAssert.True(window.PlayTakeButton.IsEnabled);
         TestAssert.Equal(UiLanguage.Get("Lang.PreviousTakeKept"), window.TakeStatus.Text);
+    }
+
+    private static async Task ExerciseWindowLayouts(MainWindow window)
+    {
+        static (double Width, double Height, double Keys) Measure(MainWindow window) =>
+            (window.ActualWidth, window.ActualHeight, window.Board.ActualHeight);
+
+        void CheckLayout((double Width, double Height, double Keys) expected)
+        {
+            var actual = Measure(window);
+            TestAssert.True(Math.Abs(actual.Width - expected.Width) <= 2 &&
+                Math.Abs(actual.Height - expected.Height) <= 2 && Math.Abs(actual.Keys - expected.Keys) <= 2,
+                $"Expected window width, height and piano height {expected}, got {actual}.");
+        }
+
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var original = Measure(window);
+        await EnterPractice(window);
+        window.Width = 1280;
+        window.Height = 1160;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var tallPractice = Measure(window);
+        ReturnToPerformance(window, 0);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(original);
+
+        Click(window.SettingsButton);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var collapsed = Measure(window);
+        await EnterPractice(window);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(tallPractice);
+        ReturnToPerformance(window, 0);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(collapsed);
+        Click(window.SettingsButton);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(original);
+
+        window.LayoutPicker.SelectedIndex = 1;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var compact = Measure(window);
+        await EnterPractice(window);
+        window.WindowState = WindowState.Maximized;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        ReturnToPerformance(window, 1);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        TestAssert.Equal(WindowState.Normal, window.WindowState);
+        CheckLayout(compact);
+        window.LayoutPicker.SelectedIndex = 0;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(original);
+
+        await EnterPractice(window);
+        TestAssert.Equal(WindowState.Maximized, window.WindowState);
+        window.WindowState = WindowState.Normal;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(tallPractice);
+        ReturnToPerformance(window, 0);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(original);
+
+        // A performance window can itself be tall before practice starts.
+        window.Width = 1280;
+        window.Height = 1160;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        var tallPerformance = Measure(window);
+        TestAssert.True(window.Board.ActualHeight <= window.Board.ActualWidth * .2,
+            $"Tall piano dimensions: {window.Board.ActualWidth} x {window.Board.ActualHeight}");
+        await EnterPractice(window);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(tallPractice);
+        ReturnToPerformance(window, 0);
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(tallPerformance);
+        window.Width = original.Width;
+        window.Height = original.Height;
+        await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+        CheckLayout(original);
     }
 
     private static async Task ExercisePractice(MainWindow window)
@@ -176,8 +257,7 @@ internal static class DesktopTests
 
     private static async Task EnterPractice(MainWindow window)
     {
-        TestAssert.True(window.PracticeMode.IsEnabled);
-        window.PracticeMode.IsChecked = true;
+        SelectMode(window.PracticeMode);
         await Until(() => window.Waterfall.IsVisible && window.Waterfall.ActualHeight > 0);
         TestAssert.True(!window.RecordButton.IsEnabled);
         TestAssert.Equal(UiLanguage.Get("Lang.StartPractice"), window.PlayTakeLabel.Text);
@@ -185,13 +265,22 @@ internal static class DesktopTests
 
     private static void ReturnToPerformance(MainWindow window, int layout)
     {
-        TestAssert.True(window.PerformMode.IsEnabled);
-        window.PerformMode.IsChecked = true;
+        SelectMode(window.PerformMode);
         TestAssert.True(!window.Waterfall.IsVisible && !window.StopTakeButton.IsEnabled);
         TestAssert.True(window.RecordButton.IsEnabled && window.PlayTakeButton.IsEnabled);
         TestAssert.Equal(UiLanguage.Get("Lang.Play"), window.PlayTakeLabel.Text);
         TestAssert.Equal(layout, window.LayoutPicker.SelectedIndex);
         TestAssert.Equal(layout == 0, window.ComputerPanel.IsVisible);
+    }
+
+    private static void SelectMode(RadioButton mode)
+    {
+        // A click focuses the button before selecting it. IsChecked alone misses the focus trigger.
+        TestAssert.True(mode.IsEnabled && mode.Focus() && mode.IsKeyboardFocused, mode.Name);
+        mode.UpdateLayout();
+        var face = (Border)mode.Template.FindName("Face", mode);
+        TestAssert.Equal(mode.FindResource("Accent"), face.BorderBrush, mode.Name);
+        mode.IsChecked = true;
     }
 
     private static void Click(Button button)

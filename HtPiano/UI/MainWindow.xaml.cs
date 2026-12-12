@@ -26,9 +26,7 @@ public partial class MainWindow : Window
     private PianoKey? _mouseKey;
     private nint _windowHandle;
     private bool _classic;
-    private Rect _multiRowBounds;
-    private WindowState _multiRowState;
-    private double _multiRowMinHeight;
+    private WindowLayout _multiRowLayout;
     private double _hiddenSettingsHeight;
     private bool _closing;
     private readonly int[] _zoneGenerations = new int[2];
@@ -44,6 +42,7 @@ public partial class MainWindow : Window
         _piano.KeyFaceChanged += _session.KeyFace;
         _session.RecordingLimitReached += RecordingLimitReached;
         InitializeComponent();
+        Viewport.SizeChanged += (_, _) => FitPerformanceLayout();
         InitializeLanguagePicker();
         PerformMode.Checked += ChangeMode;
         PracticeMode.Checked += ChangeMode;
@@ -546,11 +545,12 @@ public partial class MainWindow : Window
         Height = Math.Max(MinHeight, normalHeight + delta);
         if (_classic)
         {
-            _multiRowMinHeight += delta;
-            _multiRowBounds.Height += delta;
+            _multiRowLayout.MinHeight += delta;
+            _multiRowLayout.Bounds.Height += delta;
             // The compact window fits its content, including when manually resized beforehand.
             SizeToContent = SizeToContent.Height;
         }
+        FitPerformanceLayout();
     }
 
     private void OnLayoutSelected(object sender, SelectionChangedEventArgs args)
@@ -559,36 +559,73 @@ public partial class MainWindow : Window
         SetClassicLayout(LayoutPicker.SelectedIndex == 1);
     }
 
+    private struct WindowLayout(MainWindow window)
+    {
+        public Rect Bounds = window.WindowState == WindowState.Normal
+            ? new Rect(window.Left, window.Top, window.ActualWidth, window.ActualHeight) : window.RestoreBounds;
+        public double MinHeight = window.MinHeight;
+        public readonly WindowState State = window.WindowState;
+        public readonly SizeToContent Sizing = window.SizeToContent;
+        public readonly double BoardHeight = window.Board.Height;
+    }
+
+    private void RestoreWindowLayout(WindowLayout layout)
+    {
+        SizeToContent = SizeToContent.Manual;
+        if (WindowState != layout.State) WindowState = WindowState.Normal;
+        MinHeight = layout.MinHeight;
+        if (double.IsNaN(layout.BoardHeight)) Board.ClearValue(HeightProperty);
+        else Board.Height = layout.BoardHeight;
+        Left = layout.Bounds.Left;
+        Top = layout.Bounds.Top;
+        Width = layout.Bounds.Width;
+        Height = layout.Bounds.Height;
+        SizeToContent = layout.Sizing;
+        WindowState = layout.State;
+        FitPerformanceLayout();
+    }
+
+    private void FitPerformanceLayout()
+    {
+        if (PracticeLayout || _classic)
+        {
+            Root.ClearValue(MaxHeightProperty);
+            Root.ClearValue(LayoutTransformProperty);
+            return;
+        }
+
+        // In a tall window enlarge the whole instrument together. The margin is outside the transform.
+        double width = Viewport.ActualWidth - Root.Margin.Left - Root.Margin.Right;
+        double height = Viewport.ActualHeight - Root.Margin.Top - Root.Margin.Bottom;
+        double minWidth = MinWidth - Root.Margin.Left - Root.Margin.Right;
+        double preferredHeight = MinHeight + 32;
+        double scale = Math.Max(1, Math.Min(width / minWidth, height / preferredHeight));
+        Root.MaxHeight = preferredHeight;
+        if (Root.LayoutTransform.Value.M11 != scale)
+            Root.LayoutTransform = scale == 1 ? Transform.Identity : new ScaleTransform(scale, scale);
+    }
+
     private void SetClassicLayout(bool classic)
     {
         if (_classic == classic) return;
         _classic = classic;
         if (_classic)
         {
-            _multiRowState = WindowState;
-            _multiRowBounds = WindowState == WindowState.Normal
-                ? new Rect(Left, Top, ActualWidth, ActualHeight) : RestoreBounds;
-            _multiRowMinHeight = MinHeight;
+            _multiRowLayout = new WindowLayout(this);
 
             // Preserve the normal key proportions without reserving room for the diagram.
             double keyAspect = Math.Clamp(Board.ActualHeight / Math.Max(1, Board.ActualWidth), 0.10, 0.16);
-            double horizontalChrome = ActualWidth - Board.ActualWidth;
+            double horizontalChrome = ActualWidth - Board.ActualWidth * Root.LayoutTransform.Value.M11;
             WindowState = WindowState.Normal;
-            Width = Math.Min(900, _multiRowBounds.Width);
+            Width = Math.Min(900, _multiRowLayout.Bounds.Width);
             Board.Height = Math.Clamp((Width - horizontalChrome) * keyAspect, 96, 135);
             MinHeight = SettingsBody.Visibility == Visibility.Visible ? 400 : 400 - _hiddenSettingsHeight;
+            FitPerformanceLayout();
             SizeToContent = SizeToContent.Height;
         }
         else
         {
-            SizeToContent = SizeToContent.Manual;
-            Board.ClearValue(HeightProperty);
-            MinHeight = _multiRowMinHeight;
-            Left = _multiRowBounds.Left;
-            Top = _multiRowBounds.Top;
-            Width = _multiRowBounds.Width;
-            Height = _multiRowBounds.Height;
-            WindowState = _multiRowState;
+            RestoreWindowLayout(_multiRowLayout);
         }
 
         RefreshLayout();
@@ -605,7 +642,7 @@ public partial class MainWindow : Window
     private void RefreshLayout()
     {
         if (_session.IsPlaying) return;
-        ComputerPanel.Visibility = _classic ? Visibility.Collapsed : Visibility.Visible;
+        ComputerPanel.Visibility = _classic && !PracticeLayout ? Visibility.Collapsed : Visibility.Visible;
         ComputerKeys.UpdateNotes(_piano.Octave, NoteLabel, _keypadTuning.Semitones, PracticeBindings);
         _visibleTop = VisiblePianoTop();
         foreach (PianoKey key in _keys)
