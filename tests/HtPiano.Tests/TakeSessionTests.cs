@@ -1,0 +1,114 @@
+namespace HtPiano.Tests;
+
+internal static class TakeSessionTests
+{
+    internal static void Run()
+    {
+        PlaybackAndRecordingAreExclusive();
+        ProtectUnsavedTake();
+        TimestampEventsFromInput();
+        StopOnceAtCapacity();
+    }
+
+    private static bool Record(TakeSession session, bool discardUnsaved = false) =>
+        session.TryStartRecording(Instrument.YamahaC5, Instrument.Marimba, 4, 0, discardUnsaved);
+
+    private static void PlaybackAndRecordingAreExclusive()
+    {
+        var session = new TakeSession(() => 0);
+        TestAssert.True(session.StartPlayback() == null);
+        TestAssert.True(Record(session));
+        TestAssert.True(!Record(session));
+        session.StopPlayback();
+        TestAssert.True(session.IsRecording);
+        session.Note(new NoteCommand(NoteCommandKind.On, 60), 0);
+        PerformanceTake take = session.FinishRecording()!;
+
+        TestAssert.Equal(take, session.StartPlayback());
+        TestAssert.Equal(TransportState.Playing, session.State);
+        TestAssert.True(session.TogglePause());
+        TestAssert.True(session.IsPlaying && session.IsPaused);
+        TestAssert.True(!Record(session, discardUnsaved: true));
+        TestAssert.True(!session.TryLoad(take, discardUnsaved: true));
+        TestAssert.True(!session.TogglePause());
+        TestAssert.Equal(TransportState.Playing, session.State);
+        session.TogglePause();
+        session.StopPlayback();
+        TestAssert.True(session.IsIdle && !session.IsPaused && session.NeedsSaving);
+    }
+
+    private static void ProtectUnsavedTake()
+    {
+        var session = new TakeSession(() => 0);
+        TestAssert.True(Record(session));
+        session.Note(new NoteCommand(NoteCommandKind.On, 60), 0);
+        PerformanceTake first = session.FinishRecording()!;
+        TestAssert.True(!Record(session));
+        TestAssert.True(!session.TryLoad(first));
+        TestAssert.True(Record(session, discardUnsaved: true));
+        session.SetKeypadTuning(3);
+        TestAssert.True(session.FinishRecording() == null);
+        TestAssert.Equal(first, session.Current);
+        TestAssert.True(session.NeedsSaving);
+
+        session.MarkSaved(first);
+        TestAssert.True(Record(session));
+        session.Note(new NoteCommand(NoteCommandKind.On, 64), 0);
+        PerformanceTake second = session.FinishRecording()!;
+        session.MarkSaved(first);
+        TestAssert.True(session.NeedsSaving);
+        TestAssert.True(!session.TryLoad(first));
+        TestAssert.Equal(second, session.Current);
+        TestAssert.True(session.TryLoad(first, discardUnsaved: true));
+        TestAssert.Equal(first, session.Current);
+        TestAssert.True(Record(session));
+        TestAssert.True(session.FinishRecording() == null);
+        TestAssert.Equal(first, session.Current);
+        TestAssert.True(!session.NeedsSaving);
+    }
+
+    private static void TimestampEventsFromInput()
+    {
+        long frame = 1_000;
+        var session = new TakeSession(() => frame++);
+        TestAssert.True(Record(session));
+        frame = 1_240;
+        session.Note(new NoteCommand(NoteCommandKind.On, 60), 1_120);
+        session.KeyFace(0x10, true, PlayingZone.Main);
+        frame = 1_480;
+        session.SelectInstrument(PlayingZone.Right, Instrument.Harpsichord, 1_360);
+        session.SetOctave(5, -2);
+        frame = 1_960;
+        TestAssert.Equal(960L, session.RecordingFrame);
+        frame = 2_000;
+        PerformanceTake take = session.FinishRecording()!;
+        TestAssert.Equal(120L, take.Events[2].Frame);
+        TestAssert.Equal(240L, take.Events[3].Frame);
+        TestAssert.Equal(360L, take.Events[4].Frame);
+        TestAssert.Equal(480L, take.Events[5].Frame);
+        TestAssert.Equal(480L, take.Events[6].Frame);
+        TestAssert.Equal(-2, take.Events[6].Semitones);
+        TestAssert.Equal(1_000L, take.Events[^1].Frame);
+    }
+
+    private static void StopOnceAtCapacity()
+    {
+        var session = new TakeSession(() => 0);
+        int notifications = 0;
+        session.RecordingLimitReached += () =>
+        {
+            TestAssert.True(session.IsIdle && session.NeedsSaving);
+            notifications++;
+        };
+        TestAssert.True(Record(session));
+        session.Note(new NoteCommand(NoteCommandKind.On, 60), 0);
+        // Leave one slot for an octave change that also adjusts the keypad tuning.
+        for (int i = 3; i < TakeRecorder.EventLimit - 1; i++) session.SetKeypadTuning(i % 2);
+        session.SetOctave(5, -2);
+        session.Note(new NoteCommand(NoteCommandKind.Off, 60), 1);
+        TestAssert.Equal(1, notifications);
+        PerformanceTake take = session.Current!;
+        TestAssert.Equal(TakeEventKind.Octave, take.Events[^2].Kind);
+        TestAssert.Equal(NoteCommandKind.Off, take.Events[^1].Note.Kind);
+    }
+}

@@ -20,6 +20,8 @@ HtPiano 把普通电脑键盘变成一架采样钢琴。左手可以在字母区
 
 点 **录制 → 弹奏 → 停止 → 播放**。要留到下次，点**保存**，得到一个 `.htkeys` 文件。它记的是按键、音高、音色和时间，不是 WAV，也不录麦克风。用**打开**载入文件，钢琴会按原来的节奏回放，包括和弦、换调后的音高和延音；节拍器的声音不会录进去。
 
+回放时可以暂停或拖动进度条。重新录制、打开文件或退出前，程序会询问是否保存当前录制。新的一遍如果没弹出音符，上一段仍会保留。音频输出失败时，检查设备和音色库后可以点「重试音频输出」。
+
 ### 运行与编译
 
 运行现成的程序需要 Windows x64、[.NET 10 桌面运行时][dotnet] 和 [Visual C++ v14 x64 运行库][vcredist]。请保留整个程序目录，不要只复制 EXE。
@@ -41,6 +43,8 @@ Typing keyboards do not measure pressure. The main keys play a little softer tha
 ### Keep a take
 
 Click **Record**, play, then click **Stop** and **Play**. **Save** writes a `.htkeys` file; **Open** plays it immediately. A take stores timed key presses and musical events, not audio. Chords, instrument changes, transposed notes and sustain are preserved. The metronome click is left out.
+
+Pause playback or drag the slider to a different part of the take. HtPiano asks about unsaved work before recording again, opening a file or closing the window. An empty recording keeps the previous take. If audio fails, check the output device and sound bank, then click **Retry audio**.
 
 ### Run or build
 
@@ -64,6 +68,17 @@ In Visual Studio 2026, open [HtPiano.slnx](solution/HtPiano.slnx), select **x64*
   ```powershell
   .\solution\Register-TakeFiles.ps1 -Executable .\HtPiano\bin\x64\Release\net10.0-windows\HtPiano.exe
   ```
+
+## Tests / 测试
+
+完成上述 Release 构建后，运行离线测试。加上 `--desktop` 还会用隐藏的 WPF 窗口和默认音频设备检查重试、暂停与定位，程序音量设为零。
+
+After the Release build, run the offline tests. Add `--desktop` to also test retry, pause and seek in a hidden WPF window using the default audio device at zero app volume.
+
+```powershell
+dotnet run --project tests/HtPiano.Tests -c Release -p:Platform=x64 --no-build
+dotnet run --project tests/HtPiano.Tests -c Release -p:Platform=x64 --no-build -- --desktop
+```
 
 ## Nightly / 每日预发行版
 

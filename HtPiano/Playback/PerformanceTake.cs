@@ -4,8 +4,11 @@ internal enum TakeEventKind { Note, Instrument, Octave, KeyFace, KeypadTuning }
 
 internal readonly record struct TakeEvent(
     long Frame, TakeEventKind Kind, NoteCommand Note = default,
-    PlayingZone Zone = PlayingZone.Main, Instrument Instrument = Instrument.YamahaC5, int Octave = 4,
-    int ScanCode = 0, bool Down = false, int Semitones = 0);
+    PlayingZone TargetZone = PlayingZone.Main, Instrument Instrument = Instrument.YamahaC5, int Octave = 4,
+    int ScanCode = 0, bool Down = false, int Semitones = 0)
+{
+    public PlayingZone Zone => Kind == TakeEventKind.Note ? Note.Zone : TargetZone;
+}
 
 internal sealed class PerformanceTake
 {
@@ -30,10 +33,10 @@ internal sealed class PerformanceTake
 /// <summary>Owned by the UI thread; timestamps are elapsed audio frames, not wall-clock times.</summary>
 internal sealed class TakeRecorder
 {
-    private const int EventLimit = 200_000;
+    internal const int EventLimit = 200_000;
     private const int MidiNotes = 128;
     // Leave room for the short minimum note gate and the sampler's 200 ms release.
-    private const int ReleaseTailFrames = AudioFormat.SampleRate / 4;
+    internal const int ReleaseTailFrames = AudioFormat.SampleRate / 4;
     private readonly List<TakeEvent> _events = [];
     private readonly bool[] _sounding = new bool[2 * MidiNotes];
     private readonly Instrument[] _instruments;
@@ -54,8 +57,8 @@ internal sealed class TakeRecorder
         _keypadSemitones = _initialKeypadSemitones = keypadSemitones;
         _classicKeys = classicKeys == null ? null : Array.AsReadOnly((int[])classicKeys.Clone());
         _instruments = [initialMain, initialRight];
-        _events.Add(new TakeEvent(0, TakeEventKind.Instrument, Zone: PlayingZone.Main, Instrument: initialMain));
-        _events.Add(new TakeEvent(0, TakeEventKind.Instrument, Zone: PlayingZone.Right, Instrument: initialRight));
+        _events.Add(new TakeEvent(0, TakeEventKind.Instrument, TargetZone: PlayingZone.Main, Instrument: initialMain));
+        _events.Add(new TakeEvent(0, TakeEventKind.Instrument, TargetZone: PlayingZone.Right, Instrument: initialRight));
     }
 
     public bool IsFull => _events.Count >= EventLimit;
@@ -81,7 +84,7 @@ internal sealed class TakeRecorder
             _sounding[index] = on;
         }
 
-        _events.Add(new TakeEvent(frame, TakeEventKind.Note, command, command.Zone));
+        _events.Add(new TakeEvent(frame, TakeEventKind.Note, command));
     }
 
     public void SelectInstrument(long frame, PlayingZone zone, Instrument instrument)
@@ -90,7 +93,7 @@ internal sealed class TakeRecorder
         if (_instruments[(int)zone] == instrument) return;
         _instruments[(int)zone] = instrument;
         CutZone(frame, zone);
-        _events.Add(new TakeEvent(frame, TakeEventKind.Instrument, Zone: zone, Instrument: instrument));
+        _events.Add(new TakeEvent(frame, TakeEventKind.Instrument, TargetZone: zone, Instrument: instrument));
     }
 
     public void KeyFace(long frame, int scanCode, bool down, PlayingZone zone)
@@ -102,7 +105,7 @@ internal sealed class TakeRecorder
         bool changed = down ? _pressedFaces.Add(key) : _pressedFaces.Remove(key);
         if (changed)
         {
-            _events.Add(new TakeEvent(frame, TakeEventKind.KeyFace, Zone: zone, ScanCode: scanCode, Down: down));
+            _events.Add(new TakeEvent(frame, TakeEventKind.KeyFace, TargetZone: zone, ScanCode: scanCode, Down: down));
         }
     }
 
@@ -127,7 +130,7 @@ internal sealed class TakeRecorder
         if (!_hasNotes) return null;
 
         foreach (var (scan, zone) in _pressedFaces)
-            _events.Add(new TakeEvent(frame, TakeEventKind.KeyFace, Zone: zone, ScanCode: scan, Down: false));
+            _events.Add(new TakeEvent(frame, TakeEventKind.KeyFace, TargetZone: zone, ScanCode: scan, Down: false));
 
         // Even a full take needs synthetic key-ups when the player stops with keys or pedal down.
         for (int index = 0; index < _sounding.Length; index++)
@@ -135,7 +138,7 @@ internal sealed class TakeRecorder
             if (!_sounding[index]) continue;
             var zone = (PlayingZone)(index / MidiNotes);
             var off = new NoteCommand(NoteCommandKind.Off, index % MidiNotes, zone);
-            _events.Add(new TakeEvent(frame, TakeEventKind.Note, off, zone));
+            _events.Add(new TakeEvent(frame, TakeEventKind.Note, off));
             _tailEndFrames[(int)zone] = checked(frame + ReleaseTailFrames);
         }
         long end = Math.Max(frame, Math.Max(_tailEndFrames[0], _tailEndFrames[1]));
@@ -161,14 +164,64 @@ internal sealed class TakeRecorder
     private void CheckFrame(long frame)
     {
         RequireMonotonicFrame(frame);
-        if (IsFull) throw new InvalidOperationException(UiLanguage.Get("Lang.Recording.CapacityError"));
+        if (IsFull) throw new InvalidOperationException("Finish the current recording before adding more events.");
         _lastFrame = frame;
     }
 
     private void RequireMonotonicFrame(long frame)
     {
-        if (_sealed) throw new InvalidOperationException(UiLanguage.Get("Lang.Recording.AlreadyFinished"));
+        if (_sealed) throw new InvalidOperationException("The recording has already finished.");
         ArgumentOutOfRangeException.ThrowIfLessThan(frame, _lastFrame);
+    }
+}
+
+// Both seek and the keyboard view must agree on which pitches a command clears.
+// One bit per MIDI pitch keeps checkpoints independent of later changes.
+internal struct PlaybackVoices
+{
+    private struct Zone
+    {
+        public Instrument Instrument;
+        public UInt128 Sounding;
+        public UInt128 Attacks;
+    }
+
+    private Zone _main, _right;
+    public readonly Instrument MainInstrument => _main.Instrument;
+    public readonly Instrument RightInstrument => _right.Instrument;
+    public readonly bool IsSilent => (_main.Sounding | _right.Sounding) == 0;
+    public readonly bool IsSounding(int midi) => ((_main.Sounding | _right.Sounding) & (UInt128.One << midi)) != 0;
+    public readonly bool WasAttacked(int midi) => ((_main.Attacks | _right.Attacks) & (UInt128.One << midi)) != 0;
+    public void ClearAttacks() => _main.Attacks = _right.Attacks = 0;
+
+    public void Apply(TakeEvent change, bool showAttacks = false)
+    {
+        ref Zone zone = ref (change.Zone == PlayingZone.Main ? ref _main : ref _right);
+        if (change.Kind == TakeEventKind.Instrument)
+        {
+            if (zone.Instrument != change.Instrument) zone = new Zone { Instrument = change.Instrument };
+            return;
+        }
+        if (change.Kind != TakeEventKind.Note) return;
+
+        UInt128 pitch = UInt128.One << change.Note.MidiNote;
+        switch (change.Note.Kind)
+        {
+            case NoteCommandKind.On:
+                zone.Sounding |= pitch;
+                if (showAttacks) zone.Attacks |= pitch;
+                break;
+            case NoteCommandKind.Off:
+                zone.Sounding &= ~pitch;
+                break;
+            case NoteCommandKind.ZoneNotesOff:
+                zone.Sounding = zone.Attacks = 0;
+                break;
+            case NoteCommandKind.AllNotesOff:
+                _main.Sounding = _right.Sounding = 0;
+                ClearAttacks();
+                break;
+        }
     }
 }
 
@@ -177,6 +230,7 @@ internal sealed class TakePlayback(PerformanceTake take, long startFrame = 0)
 {
     private int _nextEvent;
 
+    public PerformanceTake Take => take;
     public long StartFrame { get; } = startFrame;
     public long PositionFrames { get; private set; } = startFrame == take.DurationFrames ? startFrame : 0;
     public bool Finished => PositionFrames == take.DurationFrames;
@@ -184,6 +238,8 @@ internal sealed class TakePlayback(PerformanceTake take, long startFrame = 0)
     public bool Prepare(NativePiano mixer, Span<short> scratch, float volume)
     {
         if (PositionFrames >= StartFrame) return true;
+        if (PositionFrames == 0 && StartFrame > TakeRecorder.ReleaseTailFrames)
+            SkipSilentPrefix(mixer);
 
         // Advance the real sampler, including releases and decayed one-shots, without playing
         // the skipped PCM. The worker checks for new requests between chunks.
@@ -193,11 +249,41 @@ internal sealed class TakePlayback(PerformanceTake take, long startFrame = 0)
         return PositionFrames == StartFrame;
     }
 
+    private void SkipSilentPrefix(NativePiano mixer)
+    {
+        // Both zones must be quiet for the full release tail. Keep a short silent lead-in
+        // for gain smoothing, then render every attack and release up to the target.
+        const int leadIn = AudioFormat.SampleRate / 20;
+        PlaybackVoices voices = default, resume = default;
+        long previous = 0;
+        for (int i = 0; i <= take.Events.Count; i++)
+        {
+            bool atTarget = i == take.Events.Count || take.Events[i].Frame >= StartFrame;
+            TakeEvent change = atTarget ? default : take.Events[i];
+            if (!atTarget && change.Kind is not (TakeEventKind.Note or TakeEventKind.Instrument)) continue;
+            long frame = atTarget ? StartFrame : change.Frame;
+            if (frame - previous >= TakeRecorder.ReleaseTailFrames + leadIn && voices.IsSilent)
+            {
+                _nextEvent = i;
+                PositionFrames = frame - leadIn;
+                resume = voices;
+            }
+            if (atTarget) break;
+
+            previous = frame;
+            voices.Apply(change);
+        }
+
+        if (PositionFrames == 0) return;
+        mixer.SelectInstrument(PlayingZone.Main, resume.MainInstrument);
+        mixer.SelectInstrument(PlayingZone.Right, resume.RightInstrument);
+    }
+
     public void Render(NativePiano mixer, Span<short> stereo, float volume)
     {
         const int channels = AudioFormat.Channels;
         if (stereo.Length % channels != 0)
-            throw new ArgumentException(UiLanguage.Get("Lang.Audio.IncompleteStereoFrame"), nameof(stereo));
+            throw new ArgumentException("Supply a whole number of stereo frames.", nameof(stereo));
 
         while (_nextEvent < take.Events.Count)
         {

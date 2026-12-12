@@ -22,7 +22,7 @@
                 </Canvas>
             </Viewbox>
             <StackPanel Grid.Column="1">
-                <TextBlock Text="{DynamicResource Lang.SavePerformanceBeforeClosing}" FontSize="16"
+                <TextBlock x:Name="Prompt" Text="{DynamicResource Lang.SavePerformanceBeforeClosing}" FontSize="16"
                            Foreground="{DynamicResource {x:Static SystemColors.HotTrackBrushKey}}"
                            TextWrapping="Wrap"/>
                 <TextBlock Text="{DynamicResource Lang.UnsavedRecordingWarning}" Margin="0,10,0,0"

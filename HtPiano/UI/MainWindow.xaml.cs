@@ -33,14 +33,16 @@ public partial class MainWindow : Window
     private bool _closing;
     private readonly int[] _zoneGenerations = new int[2];
     private bool _metronomeOn;
-    private string? _audioError;
+    private Exception? _audioError;
+    private bool _audioReady;
 
     internal MainWindow(Func<NativePiano> createMixer, string? startupRecording)
     {
         _startupRecording = startupRecording;
         _createMixer = createMixer;
         _piano = new PianoInput(SendPlayedNote);
-        _piano.KeyFaceChanged += RecordKeyFace;
+        _piano.KeyFaceChanged += _session.KeyFace;
+        _session.RecordingLimitReached += RecordingLimitReached;
         InitializeComponent();
         InitializeLanguagePicker();
         LayoutPicker.SelectedIndex = 0;
@@ -52,9 +54,9 @@ public partial class MainWindow : Window
         ComputerKeys.InvokeNote += InvokeDiagramKey;
         ComputerKeys.KeySignatureChanged += pitchClass =>
         {
-            if (_playingTake) return;
+            if (_session.IsPlaying) return;
             _keypadTuning.Select(pitchClass);
-            RecordKeypadTuning();
+            _session.SetKeypadTuning(_keypadTuning.Semitones);
             RefreshLayout();
         };
         PreviewMouseDown += (_, _) => _pendingKeySignatureTap = 0;
@@ -90,7 +92,7 @@ public partial class MainWindow : Window
     protected override void OnDeactivated(EventArgs args)
     {
         base.OnDeactivated(args);
-        if (!_closing && !_playingTake)
+        if (!_closing && !_session.IsPlaying)
         {
             ResetPlaying();
         }
@@ -107,7 +109,6 @@ public partial class MainWindow : Window
 
         _closing = true;
         _takeTimer.Stop();
-        _recorder = null;
         _audio?.StopPlayback();
         ComponentDispatcher.ThreadFilterMessage -= FilterKey;
         ResetPlaying();
@@ -117,21 +118,36 @@ public partial class MainWindow : Window
     private void Start(object sender, RoutedEventArgs args)
     {
         Loaded -= Start;
+        StartAudio();
+    }
+
+    private void RetryAudio(object sender, RoutedEventArgs args)
+    {
+        if (_closing || _audioError == null) return;
+        ResetPlaying();
+        _audioError = null;
+        UpdateFooter();
+        StartAudio();
+    }
+
+    private void StartAudio()
+    {
         try
         {
             _audio = new WaveOutPlayer((float)VolumeSlider.Value / 100,
                 error => Dispatcher.BeginInvoke(() => ShowAudioStatus(error)), _createMixer);
-            _audio.SelectInstrument(PlayingZone.Main, (Instrument)MainInstrument.SelectedIndex);
-            _audio.SelectInstrument(PlayingZone.Right, (Instrument)RightInstrument.SelectedIndex);
+            long frame = AudioFormat.InputFrame();
+            _audio.SelectInstrument(PlayingZone.Main, (Instrument)MainInstrument.SelectedIndex, frame);
+            _audio.SelectInstrument(PlayingZone.Right, (Instrument)RightInstrument.SelectedIndex, frame);
             ApplyMetronome();
         }
         catch (Exception error)
         {
-            ShowAudioStatus(error.Message);
+            ShowAudioStatus(error);
         }
     }
 
-    private void ShowAudioStatus(string? error)
+    private void ShowAudioStatus(Exception? error)
     {
         if (_closing)
         {
@@ -142,8 +158,10 @@ public partial class MainWindow : Window
         _audioReady = error == null;
         if (!_audioReady)
         {
-            if (_recorder != null) FinishRecording();
-            if (_playingTake) EndPlayback();
+            _audio?.Dispose();
+            _audio = null;
+            if (_session.IsRecording) FinishRecording();
+            if (_session.IsPlaying) EndPlayback();
         }
         UpdateTakeControls();
         UpdateFooter();
@@ -171,7 +189,7 @@ public partial class MainWindow : Window
 
     private void FilterKey(ref MSG message, ref bool handled)
     {
-        if (handled || _playingTake || message.hwnd != _windowHandle || !IsActive || !PhysicalKey.TryRead(message, out PhysicalKey key))
+        if (handled || _session.IsPlaying || message.hwnd != _windowHandle || !IsActive || !PhysicalKey.TryRead(message, out PhysicalKey key))
         {
             return;
         }
@@ -319,7 +337,7 @@ public partial class MainWindow : Window
     {
         var key = (PianoKey)sender;
         args.Handled = true;
-        if (_playingTake || _closing || _mouseKey != null || !key.CaptureMouse())
+        if (_session.IsPlaying || _closing || _mouseKey != null || !key.CaptureMouse())
         {
             return;
         }
@@ -362,7 +380,7 @@ public partial class MainWindow : Window
     {
         var source = new InputSource(InputKind.Mouse, key.ScanCode, MultiRowKeyboard.ZoneOf(key.ScanCode));
         bool changed = pressed
-            ? !_playingTake && !_closing && _piano.Press(source, ResolveDiagramOffset(key.ScanCode, key.Offset), AccentHeld)
+            ? !_session.IsPlaying && !_closing && _piano.Press(source, ResolveDiagramOffset(key.ScanCode, key.Offset), AccentHeld)
             : _piano.Release(source);
         if (changed) RefreshPlayState();
     }
@@ -380,7 +398,7 @@ public partial class MainWindow : Window
 
     private async Task AccessibleTap(InputSource source, int offset)
     {
-        if (_playingTake || _closing || !IsActive || !_piano.Press(source, offset, AccentHeld))
+        if (_session.IsPlaying || _closing || !IsActive || !_piano.Press(source, offset, AccentHeld))
         {
             return;
         }
@@ -413,9 +431,9 @@ public partial class MainWindow : Window
         ComputerKeys.ReleasePointer(zone);
         _piano.ResetZone(zone);
         var instrument = (Instrument)picker.SelectedIndex;
-        _recorder?.SelectInstrument(RecordingFrame, zone, instrument);
-        CheckRecordingCapacity();
-        _audio?.SelectInstrument(zone, instrument);
+        long frame = AudioFormat.InputFrame();
+        _audio?.SelectInstrument(zone, instrument, frame);
+        _session.SelectInstrument(zone, instrument, frame);
 
         RefreshPlayState();
     }
@@ -447,10 +465,8 @@ public partial class MainWindow : Window
     private void SetOctave(int adjustment)
     {
         _piano.SetOctave(_piano.Octave + adjustment);
-        _recorder?.SetOctave(RecordingFrame, _piano.Octave);
-        CheckRecordingCapacity();
         _keypadTuning.FitOctave(_piano.Octave);
-        RecordKeypadTuning();
+        _session.SetOctave(_piano.Octave, _keypadTuning.Semitones);
         ClearLocalInput();
         RefreshLayout();
         RefreshPlayState();
@@ -554,7 +570,7 @@ public partial class MainWindow : Window
 
     private void RefreshLayout()
     {
-        if (_playingTake) return;
+        if (_session.IsPlaying) return;
         ComputerPanel.Visibility = _classic ? Visibility.Collapsed : Visibility.Visible;
         ComputerKeys.UpdateNotes(_piano.Octave, NoteLabel, _keypadTuning.Semitones);
         _visibleTop = VisiblePianoTop();
@@ -593,7 +609,7 @@ public partial class MainWindow : Window
 
     private void RefreshPlayState()
     {
-        if (_playingTake) return;
+        if (_session.IsPlaying) return;
         if (_visibleTop != VisiblePianoTop()) RefreshLayout();
         ComputerKeys.UpdatePressed(_piano);
         var active = new List<string>();
@@ -619,7 +635,8 @@ public partial class MainWindow : Window
         string hint = UiLanguage.Get("Lang.PlayHint");
         string text = _audioError != null ? UiLanguage.Get("Lang.NoSound")
             : hint;
-        Footer.ToolTip = _audioError;
+        Footer.ToolTip = _audioError == null ? null : UiError.Audio(_audioError);
+        RetryAudioButton.Visibility = _audioError == null ? Visibility.Collapsed : Visibility.Visible;
         SetLiveText(Footer, text);
         Footer.Foreground = (Brush)FindResource(_audioError != null ? "Accent" : "Muted");
     }
@@ -647,12 +664,12 @@ public partial class MainWindow : Window
         SetLiveText(TempoValue, UiLanguage.Format("Lang.TempoValue", (int)Math.Round(TempoSlider.Value)));
         VolumeValue.Text = UiLanguage.Format("Lang.VolumeValue", VolumeSlider.Value);
         RefreshTakeText();
-        if (_playingTake)
+        if (_replay != null)
         {
             UpdatePedalText();
-            UpdateReplayKeyLabels();
+            UpdateReplayKeyLabels(_replay);
             bool pendingRepaint = _repaintAfterTap;
-            DrawPlaybackBoard(layout: true);
+            DrawPlaybackBoard(_replay, layout: true);
             _repaintAfterTap |= pendingRepaint;
         }
         else

@@ -7,36 +7,46 @@ namespace HtPiano;
 public partial class MainWindow
 {
     private string? _startupRecording;
-    private bool _takeNeedsSaving;
 
     private static string RecordingFilter => UiLanguage.Get("Lang.RecordingFileType").Replace('|', ' ') + " (*.htkeys)|*.htkeys";
 
     private void SaveTake(object sender, RoutedEventArgs args)
     {
-        if (_take is { } take && !_playingTake && _recorder == null)
+        if (_session.IsIdle && _session.Current is { } take)
             TrySavePerformance(take);
     }
 
     private bool ConfirmCloseRecording()
     {
-        if (_recorder != null) FinishRecording();
-        if (!_takeNeedsSaving || _take is not { } take) return true;
+        if (_session.IsRecording) FinishRecording();
+        return ConfirmUnsavedTake(closing: true, out _);
+    }
 
-        var dialog = new CloseRecordingDialog(this);
-        return dialog.ShowDialog() == true &&
-            (dialog.DiscardRequested || TrySavePerformance(take));
+    private bool ConfirmUnsavedTake(bool closing, out bool discard)
+    {
+        discard = false;
+        if (!_session.NeedsSaving || _session.Current is not { } take) return true;
+
+        var dialog = new CloseRecordingDialog(this, closing);
+        if (dialog.ShowDialog() != true) return false;
+        discard = dialog.DiscardRequested;
+        return discard || TrySavePerformance(take);
     }
 
     private bool TrySavePerformance(PerformanceTake take)
     {
-        var dialog = new SaveFileDialog { Filter = RecordingFilter, DefaultExt = ".htkeys",
-            Title = UiLanguage.Get("Lang.SavePerformance") };
+        var dialog = new SaveFileDialog
+        {
+            Filter = RecordingFilter,
+            DefaultExt = ".htkeys",
+            Title = UiLanguage.Get("Lang.SavePerformance")
+        };
         if (dialog.ShowDialog(this) != true) return false;
 
         try
         {
             TakeFile.Save(dialog.FileName, take);
-            _takeNeedsSaving = false;
+            _session.MarkSaved(take);
             SetIdleTakeStatus(new("Lang.PerformanceSaved"));
             return true;
         }
@@ -49,14 +59,20 @@ public partial class MainWindow
 
     private void OpenTake(object sender, RoutedEventArgs args)
     {
-        if (!_audioReady || _playingTake || _recorder != null) return;
-        var dialog = new OpenFileDialog { Filter = RecordingFilter, DefaultExt = ".htkeys",
-            Title = UiLanguage.Get("Lang.OpenPerformance") };
+        if (!_audioReady || !_session.IsIdle) return;
+        var dialog = new OpenFileDialog
+        {
+            Filter = RecordingFilter,
+            DefaultExt = ".htkeys",
+            Title = UiLanguage.Get("Lang.OpenPerformance")
+        };
         if (dialog.ShowDialog(this) == true) OpenRecording(dialog.FileName);
     }
 
     private void OpenRecording(string path)
     {
+        // Saving may replace the very file selected in the open dialog.
+        if (!ConfirmUnsavedTake(closing: false, out bool discard) || !_audioReady) return;
         PerformanceTake loaded;
         try
         {
@@ -68,16 +84,10 @@ public partial class MainWindow
             return;
         }
 
-        if (_takeNeedsSaving && MessageBox.Show(this, UiLanguage.Get("Lang.ReplaceUnsavedPerformance"),
-                "HtPiano", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
-            return;
-
-        _take = loaded;
-        _takeNeedsSaving = false;
-        StartTakePlayback();
+        if (_session.TryLoad(loaded, discard)) StartTakePlayback();
     }
 
     private void ReportRecordingError(string message, Exception error) =>
-        MessageBox.Show(this, message + Environment.NewLine + error.Message, "HtPiano",
+        MessageBox.Show(this, message + Environment.NewLine + UiError.Recording(error), "HtPiano",
             MessageBoxButton.OK, MessageBoxImage.Warning);
 }
