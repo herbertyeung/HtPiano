@@ -2,7 +2,7 @@ namespace HtPiano;
 
 internal enum AudioFailure
 {
-    AbiMismatch, NativeCall, EventDelivery,
+    AbiMismatch, NativeCall, EventDelivery, IncompleteStereoFrame,
     OpenDevice, PrepareBuffer, PlayBuffer, StopDevice, ReturnBuffer, CloseDevice
 }
 

@@ -11,6 +11,8 @@ internal static class PlaybackTests
         TransportRejectsStaleCompletions();
         WorkerReportsFailureOnce();
         using var mixer = new NativePiano(Path.Combine(AppContext.BaseDirectory, "instruments.htbank"));
+        var error = TestAssert.Throws<AudioException>(() => mixer.Render(new short[1], 0));
+        TestAssert.Equal(AudioFailure.IncompleteStereoFrame, error.Failure);
         LiveBurstMatchesRecording(mixer);
         SeekPreservesPcm(mixer);
         LongSeekSkipsReleasedVoices(mixer);

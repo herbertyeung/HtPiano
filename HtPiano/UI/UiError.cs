@@ -11,6 +11,7 @@ internal static class UiError
     {
         if (error is not AudioException audio) return error.Message;
         if (audio.Failure == AudioFailure.EventDelivery) return UiLanguage.Get("Lang.Audio.EventDeliveryFailed");
+        if (audio.Failure == AudioFailure.IncompleteStereoFrame) return UiLanguage.Get("Lang.Audio.IncompleteStereoFrame");
         if (audio.Status is not long status) return error.Message;
 
         return audio.Failure switch

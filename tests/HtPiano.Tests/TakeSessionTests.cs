@@ -102,13 +102,16 @@ internal static class TakeSessionTests
         };
         TestAssert.True(Record(session));
         session.Note(new NoteCommand(NoteCommandKind.On, 60), 0);
-        // Leave one slot for an octave change that also adjusts the keypad tuning.
+        // The octave fills the last slot, so the keypad tuning change is dropped.
         for (int i = 3; i < TakeRecorder.EventLimit - 1; i++) session.SetKeypadTuning(i % 2);
         session.SetOctave(5, -2);
+        TestAssert.Equal(1, notifications);
         session.Note(new NoteCommand(NoteCommandKind.Off, 60), 1);
         TestAssert.Equal(1, notifications);
         PerformanceTake take = session.Current!;
+        TestAssert.Equal(TakeRecorder.EventLimit + 1, take.Events.Count);
         TestAssert.Equal(TakeEventKind.Octave, take.Events[^2].Kind);
-        TestAssert.Equal(NoteCommandKind.Off, take.Events[^1].Note.Kind);
+        // Finish released the held note at frame zero, before the late key-up.
+        TestAssert.Equal(new TakeEvent(0, TakeEventKind.Note, new NoteCommand(NoteCommandKind.Off, 60)), take.Events[^1]);
     }
 }

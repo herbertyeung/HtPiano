@@ -121,7 +121,7 @@ internal sealed class NativePiano : IDisposable
         if (_callbackFailure is { } error)
             throw new AudioException(AudioFailure.EventDelivery, inner: error);
         if (stereo.Length % 2 != 0)
-            throw new ArgumentException("Supply a whole number of stereo frames.", nameof(stereo));
+            throw new AudioException(AudioFailure.IncompleteStereoFrame);
         if (stereo.IsEmpty) return;
 
         Check(NativeMethods.hp_render_i16(_session, ref MemoryMarshal.GetReference(stereo),

@@ -14,6 +14,8 @@ internal static class DesktopTests
         UiLanguage.Initialize();
         var chinese = UiLanguage.Available.Single(pack => pack.Id == "zh-CN");
         TestAssert.Equal("重试音频输出", chinese.Strings["Lang.RetryAudio"]);
+        TestAssert.Equal(UiLanguage.Get("Lang.Audio.IncompleteStereoFrame"),
+            UiError.Audio(new AudioException(AudioFailure.IncompleteStereoFrame)));
         var recorder = new TakeRecorder(Instrument.YamahaC5, Instrument.Marimba, 4);
         recorder.Note(12_000, new NoteCommand(NoteCommandKind.On, 60));
         recorder.Note(72_000, new NoteCommand(NoteCommandKind.Off, 60));
