@@ -26,9 +26,7 @@ public partial class MainWindow : Window
     private PianoKey? _mouseKey;
     private nint _windowHandle;
     private bool _classic;
-    private Rect _multiRowBounds;
-    private WindowState _multiRowState;
-    private double _multiRowMinHeight;
+    private WindowLayout _multiRowLayout;
     private double _hiddenSettingsHeight;
     private bool _closing;
     private readonly int[] _zoneGenerations = new int[2];
@@ -44,32 +42,40 @@ public partial class MainWindow : Window
         _piano.KeyFaceChanged += _session.KeyFace;
         _session.RecordingLimitReached += RecordingLimitReached;
         InitializeComponent();
+        Viewport.SizeChanged += (_, _) => FitPerformanceLayout();
         InitializeLanguagePicker();
+        PerformMode.Checked += ChangeMode;
+        PracticeMode.Checked += ChangeMode;
+        PracticeMainInstrument.DropDownClosed += ReleaseMouseFocus;
+        PracticeRightInstrument.DropDownClosed += ReleaseMouseFocus;
+        // Mouse adjustments must give navigation keys back to the player. Tab still focuses the controls.
+        foreach (Control control in new Control[] { PlaybackSlider, PracticeVolume, PerformMode, PracticeMode })
+            control.AddHandler(Mouse.MouseUpEvent, new MouseButtonEventHandler(ReleaseMouseFocus), true);
         LayoutPicker.SelectedIndex = 0;
         LayoutPicker.SelectionChanged += OnLayoutSelected;
-        LayoutPicker.DropDownClosed += ReleasePickerMouseFocus;
+        LayoutPicker.DropDownClosed += ReleaseMouseFocus;
 
         BuildKeys();
         ComputerKeys.PointerNote += PlayDiagramPointer;
         ComputerKeys.InvokeNote += InvokeDiagramKey;
         ComputerKeys.KeySignatureChanged += pitchClass =>
         {
-            if (_session.IsPlaying) return;
+            if (_session.IsPlaying || PracticeLayout) return;
             _keypadTuning.Select(pitchClass);
             _session.SetKeypadTuning(_keypadTuning.Semitones);
             RefreshLayout();
         };
-        PreviewMouseDown += (_, _) => _pendingKeySignatureTap = 0;
+        PreviewMouseDown += (_, _) =>
+        {
+            _pendingKeySignatureTap = 0;
+            SyncPracticeInput();
+        };
         PreviewMouseWheel += (_, _) => _pendingKeySignatureTap = 0;
         foreach (ComboBox picker in new[] { MainInstrument, RightInstrument })
         {
             SetInstrumentNames(picker);
             picker.SelectionChanged += InstrumentChanged;
-            picker.DropDownClosed += (_, _) =>
-            {
-                if (InputManager.Current.MostRecentInputDevice is MouseDevice && picker.IsKeyboardFocusWithin)
-                    Keyboard.ClearFocus();
-            };
+            picker.DropDownClosed += ReleaseMouseFocus;
         }
         TempoSlider.ValueChanged += (_, _) => ApplyMetronome();
         _takeTimer.Tick += UpdateTakePosition;
@@ -95,6 +101,7 @@ public partial class MainWindow : Window
         if (!_closing && !_session.IsPlaying)
         {
             ResetPlaying();
+            if (_session.IsPracticing && !_session.IsPaused) TogglePlaybackPause();
         }
     }
 
@@ -161,7 +168,7 @@ public partial class MainWindow : Window
             _audio?.Dispose();
             _audio = null;
             if (_session.IsRecording) FinishRecording();
-            if (_session.IsPlaying) EndPlayback();
+            if (HasTimeline) EndPlayback();
         }
         UpdateTakeControls();
         UpdateFooter();
@@ -206,6 +213,16 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key.VirtualKey == Space && (PerformMode.IsKeyboardFocusWithin || PracticeMode.IsKeyboardFocusWithin))
+        {
+            if (!key.Down)
+            {
+                _piano.SustainUp();
+                RefreshPlayState();
+            }
+            return;
+        }
+
         if (key.Down && WantsControlNavigation(key.VirtualKey))
         {
             return;
@@ -232,6 +249,7 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key.Down && !key.Repeat) SyncPracticeInput();
         bool playsFocusedKey = key.VirtualKey == Enter && key.ScanCode != MultiRowKeyboard.PadEnterScanCode;
         if (playsFocusedKey && !key.Down && _piano.Release(FocusedSource))
         {
@@ -254,7 +272,7 @@ public partial class MainWindow : Window
 
         PlayingZone zone = MultiRowKeyboard.ZoneOf(key.ScanCode);
         var source = new InputSource(InputKind.Keyboard, key.ScanCode, zone);
-        int? offset = MultiRowKeyboard.FindOffset(key.ScanCode);
+        int? offset = MultiRowKeyboard.FindOffset(key.ScanCode) ?? MultiRowKeyboard.ClassicOffset(PracticeBindings, key.ScanCode);
         if (!key.Down)
         {
             if (_piano.Release(source))
@@ -279,14 +297,14 @@ public partial class MainWindow : Window
     }
 
     private int ResolveDiagramOffset(int scanCode, int naturalOffset) =>
-        MultiRowKeyboard.ResolveOffset(scanCode, naturalOffset, _keypadTuning.Semitones);
+        MultiRowKeyboard.ClassicOffset(PracticeBindings, scanCode) ??
+            MultiRowKeyboard.ResolveOffset(scanCode, naturalOffset, _keypadTuning.Semitones);
 
     private bool HandleKeySignatureTap(PhysicalKey key)
     {
         const int leftCtrl = 0x1D;
         const int leftAlt = 0x38;
-        if (LanguagePicker.IsDropDownOpen || LayoutPicker.IsDropDownOpen || MainInstrument.IsDropDownOpen || RightInstrument.IsDropDownOpen ||
-            ComputerKeys.KeySignatureDropDownOpen)
+        if (PracticeLayout || PickerOpen)
         {
             _pendingKeySignatureTap = 0;
             return false;
@@ -320,12 +338,19 @@ public partial class MainWindow : Window
         return true;
     }
 
+    private bool PickerOpen => LanguagePicker.IsDropDownOpen || LayoutPicker.IsDropDownOpen ||
+        MainInstrument.IsDropDownOpen || RightInstrument.IsDropDownOpen || ComputerKeys.KeySignatureDropDownOpen ||
+        PracticeMainInstrument.IsDropDownOpen || PracticeRightInstrument.IsDropDownOpen;
+
     private bool WantsControlNavigation(int virtualKey)
     {
-        if (LanguagePicker.IsDropDownOpen || LayoutPicker.IsDropDownOpen || MainInstrument.IsDropDownOpen || RightInstrument.IsDropDownOpen || ComputerKeys.KeySignatureDropDownOpen) return true;
+        if (PickerOpen) return true;
         if (virtualKey is not (>= 0x21 and <= 0x28)) return false; // Page, Home, End and arrow keys.
-        return ComputerKeys.KeySignatureHasFocus || MainInstrument.IsKeyboardFocusWithin || RightInstrument.IsKeyboardFocusWithin ||
-            TempoSlider.IsKeyboardFocusWithin || VolumeSlider.IsKeyboardFocusWithin;
+        return PerformMode.IsKeyboardFocusWithin || PracticeMode.IsKeyboardFocusWithin ||
+            ComputerKeys.KeySignatureHasFocus || MainInstrument.IsKeyboardFocusWithin || RightInstrument.IsKeyboardFocusWithin ||
+            TempoSlider.IsKeyboardFocusWithin || VolumeSlider.IsKeyboardFocusWithin || PracticeVolume.IsKeyboardFocusWithin ||
+            PracticeMainInstrument.IsKeyboardFocusWithin || PracticeRightInstrument.IsKeyboardFocusWithin ||
+            PlaybackSlider.IsKeyboardFocusWithin;
     }
 
     private static bool AccentHeld => (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
@@ -376,7 +401,7 @@ public partial class MainWindow : Window
         RefreshPlayState();
     }
 
-    private void PlayDiagramPointer(PerformanceKey key, bool pressed)
+    internal void PlayDiagramPointer(PerformanceKey key, bool pressed)
     {
         var source = new InputSource(InputKind.Mouse, key.ScanCode, MultiRowKeyboard.ZoneOf(key.ScanCode));
         bool changed = pressed
@@ -387,14 +412,18 @@ public partial class MainWindow : Window
 
     private async void InvokeKey(object sender, RoutedEventArgs args)
     {
+        SyncPracticeInput();
         int offset = ((PianoKey)sender).Offset;
         // Diagram accessibility sources use positive scan codes; screen piano identities are negative.
         await AccessibleTap(new InputSource(InputKind.Accessibility, offset - PianoInput.HighestOffset - 1), offset);
     }
 
-    private async void InvokeDiagramKey(PerformanceKey key) =>
+    private async void InvokeDiagramKey(PerformanceKey key)
+    {
+        SyncPracticeInput();
         await AccessibleTap(new InputSource(InputKind.Accessibility, key.ScanCode,
             MultiRowKeyboard.ZoneOf(key.ScanCode)), ResolveDiagramOffset(key.ScanCode, key.Offset));
+    }
 
     private async Task AccessibleTap(InputSource source, int offset)
     {
@@ -456,7 +485,7 @@ public partial class MainWindow : Window
     {
         int bpm = (int)Math.Round(TempoSlider.Value);
         SetLiveText(TempoValue, UiLanguage.Format("Lang.TempoValue", bpm));
-        _audio?.ConfigureMetronome(_metronomeOn, bpm);
+        _audio?.ConfigureMetronome(_metronomeOn && !PracticeLayout, bpm);
     }
 
     private void LowerOctave(object sender, RoutedEventArgs args) => SetOctave(-1);
@@ -516,45 +545,87 @@ public partial class MainWindow : Window
         Height = Math.Max(MinHeight, normalHeight + delta);
         if (_classic)
         {
-            _multiRowMinHeight += delta;
-            _multiRowBounds.Height += delta;
+            _multiRowLayout.MinHeight += delta;
+            _multiRowLayout.Bounds.Height += delta;
             // The compact window fits its content, including when manually resized beforehand.
             SizeToContent = SizeToContent.Height;
         }
+        FitPerformanceLayout();
     }
 
     private void OnLayoutSelected(object sender, SelectionChangedEventArgs args)
     {
-        if (LayoutPicker.SelectedIndex < 0) return;
-        bool classic = LayoutPicker.SelectedIndex == 1;
+        if (LayoutPicker.SelectedIndex < 0 || PracticeLayout) return;
+        SetClassicLayout(LayoutPicker.SelectedIndex == 1);
+    }
+
+    private struct WindowLayout(MainWindow window)
+    {
+        public Rect Bounds = window.WindowState == WindowState.Normal
+            ? new Rect(window.Left, window.Top, window.ActualWidth, window.ActualHeight) : window.RestoreBounds;
+        public double MinHeight = window.MinHeight;
+        public readonly WindowState State = window.WindowState;
+        public readonly SizeToContent Sizing = window.SizeToContent;
+        public readonly double BoardHeight = window.Board.Height;
+    }
+
+    private void RestoreWindowLayout(WindowLayout layout)
+    {
+        SizeToContent = SizeToContent.Manual;
+        if (WindowState != layout.State) WindowState = WindowState.Normal;
+        MinHeight = layout.MinHeight;
+        if (double.IsNaN(layout.BoardHeight)) Board.ClearValue(HeightProperty);
+        else Board.Height = layout.BoardHeight;
+        Left = layout.Bounds.Left;
+        Top = layout.Bounds.Top;
+        Width = layout.Bounds.Width;
+        Height = layout.Bounds.Height;
+        SizeToContent = layout.Sizing;
+        WindowState = layout.State;
+        FitPerformanceLayout();
+    }
+
+    private void FitPerformanceLayout()
+    {
+        if (PracticeLayout || _classic)
+        {
+            Root.ClearValue(MaxHeightProperty);
+            Root.ClearValue(LayoutTransformProperty);
+            return;
+        }
+
+        // In a tall window enlarge the whole instrument together. The margin is outside the transform.
+        double width = Viewport.ActualWidth - Root.Margin.Left - Root.Margin.Right;
+        double height = Viewport.ActualHeight - Root.Margin.Top - Root.Margin.Bottom;
+        double minWidth = MinWidth - Root.Margin.Left - Root.Margin.Right;
+        double preferredHeight = MinHeight + 32;
+        double scale = Math.Max(1, Math.Min(width / minWidth, height / preferredHeight));
+        Root.MaxHeight = preferredHeight;
+        if (Root.LayoutTransform.Value.M11 != scale)
+            Root.LayoutTransform = scale == 1 ? Transform.Identity : new ScaleTransform(scale, scale);
+    }
+
+    private void SetClassicLayout(bool classic)
+    {
         if (_classic == classic) return;
         _classic = classic;
         if (_classic)
         {
-            _multiRowState = WindowState;
-            _multiRowBounds = WindowState == WindowState.Normal
-                ? new Rect(Left, Top, ActualWidth, ActualHeight) : RestoreBounds;
-            _multiRowMinHeight = MinHeight;
+            _multiRowLayout = new WindowLayout(this);
 
             // Preserve the normal key proportions without reserving room for the diagram.
             double keyAspect = Math.Clamp(Board.ActualHeight / Math.Max(1, Board.ActualWidth), 0.10, 0.16);
-            double horizontalChrome = ActualWidth - Board.ActualWidth;
+            double horizontalChrome = ActualWidth - Board.ActualWidth * Root.LayoutTransform.Value.M11;
             WindowState = WindowState.Normal;
-            Width = Math.Min(900, _multiRowBounds.Width);
+            Width = Math.Min(900, _multiRowLayout.Bounds.Width);
             Board.Height = Math.Clamp((Width - horizontalChrome) * keyAspect, 96, 135);
             MinHeight = SettingsBody.Visibility == Visibility.Visible ? 400 : 400 - _hiddenSettingsHeight;
+            FitPerformanceLayout();
             SizeToContent = SizeToContent.Height;
         }
         else
         {
-            SizeToContent = SizeToContent.Manual;
-            Board.ClearValue(HeightProperty);
-            MinHeight = _multiRowMinHeight;
-            Left = _multiRowBounds.Left;
-            Top = _multiRowBounds.Top;
-            Width = _multiRowBounds.Width;
-            Height = _multiRowBounds.Height;
-            WindowState = _multiRowState;
+            RestoreWindowLayout(_multiRowLayout);
         }
 
         RefreshLayout();
@@ -566,13 +637,13 @@ public partial class MainWindow : Window
         return MidiLabel(midi);
     }
 
-    private static string MidiLabel(int midi) => $"{NoteNames[midi % 12]}{midi / 12 - 1}";
+    internal static string MidiLabel(int midi) => $"{NoteNames[midi % 12]}{midi / 12 - 1}";
 
     private void RefreshLayout()
     {
         if (_session.IsPlaying) return;
-        ComputerPanel.Visibility = _classic ? Visibility.Collapsed : Visibility.Visible;
-        ComputerKeys.UpdateNotes(_piano.Octave, NoteLabel, _keypadTuning.Semitones);
+        ComputerPanel.Visibility = _classic && !PracticeLayout ? Visibility.Collapsed : Visibility.Visible;
+        ComputerKeys.UpdateNotes(_piano.Octave, NoteLabel, _keypadTuning.Semitones, PracticeBindings);
         _visibleTop = VisiblePianoTop();
         foreach (PianoKey key in _keys)
         {
@@ -632,7 +703,7 @@ public partial class MainWindow : Window
 
     private void UpdateFooter()
     {
-        string hint = UiLanguage.Get("Lang.PlayHint");
+        string hint = UiLanguage.Get(PracticeLayout ? "Lang.PracticeHint" : "Lang.PlayHint");
         string text = _audioError != null ? UiLanguage.Get("Lang.NoSound")
             : hint;
         Footer.ToolTip = _audioError == null ? null : UiError.Audio(_audioError);

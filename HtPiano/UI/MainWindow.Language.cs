@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -9,12 +10,12 @@ public partial class MainWindow
     {
         LanguagePicker.ItemsSource = UiLanguage.Available;
         LanguagePicker.SelectedItem = UiLanguage.Current;
-        LanguagePicker.DropDownClosed += ReleasePickerMouseFocus;
+        LanguagePicker.DropDownClosed += ReleaseMouseFocus;
     }
 
-    private static void ReleasePickerMouseFocus(object? sender, EventArgs args)
+    private static void ReleaseMouseFocus(object? sender, EventArgs args)
     {
-        if (sender is ComboBox { IsKeyboardFocusWithin: true } &&
+        if (sender is UIElement { IsKeyboardFocusWithin: true } &&
             InputManager.Current.MostRecentInputDevice is MouseDevice)
             Keyboard.ClearFocus();
     }

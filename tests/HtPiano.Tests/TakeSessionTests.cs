@@ -5,6 +5,8 @@ internal static class TakeSessionTests
     internal static void Run()
     {
         PlaybackAndRecordingAreExclusive();
+        PracticeUsesInputClock();
+        PracticeIsExclusive();
         ProtectUnsavedTake();
         TimestampEventsFromInput();
         StopOnceAtCapacity();
@@ -35,6 +37,74 @@ internal static class TakeSessionTests
         session.TogglePause();
         session.StopPlayback();
         TestAssert.True(session.IsIdle && !session.IsPaused && session.NeedsSaving);
+    }
+
+    private static void PracticeUsesInputClock()
+    {
+        const long second = AudioFormat.SampleRate;
+        long frame = 100;
+        var session = new TakeSession(() => frame);
+        TestAssert.True(Record(session));
+        session.Note(new NoteCommand(NoteCommandKind.On, 60), frame);
+        session.Note(new NoteCommand(NoteCommandKind.Off, 60), frame + second);
+        frame += 3 * second;
+        PerformanceTake take = session.FinishRecording()!;
+
+        TestAssert.Equal(take, session.StartPractice());
+        TestAssert.Equal(-2 * second, session.PracticeFrame);
+        frame += second;
+        TestAssert.True(session.TogglePause());
+        frame += 10 * second;
+        TestAssert.Equal(-second, session.PracticeFrame);
+        TestAssert.True(!session.TogglePause());
+        frame += second;
+        TestAssert.Equal(0L, session.PracticeFrame);
+
+        session.SeekPractice(second);
+        frame += 100;
+        TestAssert.Equal(second + 100, session.PracticeFrame);
+        TestAssert.True(session.TogglePause());
+        session.SeekPractice(2 * second);
+        frame += 200;
+        TestAssert.Equal(2 * second, session.PracticeFrame);
+        TestAssert.True(!session.TogglePause());
+        frame += 1;
+        TestAssert.Equal(2 * second + 1, session.PracticeFrame);
+        frame += second;
+        TestAssert.Equal(take.DurationFrames, session.PracticeFrame);
+        session.SeekPractice(-1);
+        TestAssert.Equal(0L, session.PracticeFrame);
+        session.SeekPractice(long.MaxValue);
+        TestAssert.Equal(take.DurationFrames, session.PracticeFrame);
+
+        session.StopPlayback();
+        TestAssert.Equal(0L, session.PracticeFrame);
+        TestAssert.Equal(take, session.StartPractice());
+        TestAssert.Equal(-2 * second, session.PracticeFrame);
+    }
+
+    private static void PracticeIsExclusive()
+    {
+        var session = new TakeSession(() => 0);
+        TestAssert.True(session.StartPractice() == null);
+        TestAssert.True(Record(session));
+        session.Note(new NoteCommand(NoteCommandKind.On, 60), 0);
+        PerformanceTake take = session.FinishRecording()!;
+        TestAssert.Equal(take, session.StartPractice());
+        TestAssert.True(session.IsPracticing && !session.IsIdle && !session.IsPlaying);
+        TestAssert.True(session.StartPlayback() == null);
+        TestAssert.True(session.TogglePause());
+        TestAssert.True(session.IsPracticing && session.IsPaused && !session.IsPlaying);
+        TestAssert.True(session.StartPractice() == null);
+        TestAssert.True(!Record(session, discardUnsaved: true));
+        TestAssert.True(!session.TryLoad(take, discardUnsaved: true));
+        session.StopPlayback();
+        TestAssert.True(session.IsIdle && !session.IsPaused && session.NeedsSaving);
+        TestAssert.Equal(take, session.StartPlayback());
+        TestAssert.True(session.StartPractice() == null);
+        session.StopPlayback();
+        TestAssert.True(Record(session, discardUnsaved: true));
+        TestAssert.True(session.StartPractice() == null);
     }
 
     private static void ProtectUnsavedTake()

@@ -1,6 +1,6 @@
 namespace HtPiano;
 
-internal enum TransportState { Idle, Recording, Playing, Paused }
+internal enum TransportState { Idle, Recording, Playing, Paused, Practicing, PracticePaused }
 
 /// <summary>Owned by the input thread. Only completed takes are shared with the audio worker.</summary>
 internal sealed class TakeSession(Func<long>? inputFrame = null)
@@ -8,12 +8,14 @@ internal sealed class TakeSession(Func<long>? inputFrame = null)
     private readonly Func<long> _inputFrame = inputFrame ?? AudioFormat.InputFrame;
     private TakeRecorder? _recorder;
     private long _startFrame;
+    private long _practicePosition;
 
     public TransportState State { get; private set; }
     public bool IsIdle => State == TransportState.Idle;
     public bool IsRecording => State == TransportState.Recording;
     public bool IsPlaying => State is TransportState.Playing or TransportState.Paused;
-    public bool IsPaused => State == TransportState.Paused;
+    public bool IsPracticing => State is TransportState.Practicing or TransportState.PracticePaused;
+    public bool IsPaused => State is TransportState.Paused or TransportState.PracticePaused;
     public long RecordingFrame => IsRecording ? _inputFrame() - _startFrame : 0;
     public PerformanceTake? Current { get; private set; }
     public bool NeedsSaving { get; private set; }
@@ -109,14 +111,49 @@ internal sealed class TakeSession(Func<long>? inputFrame = null)
         return Current;
     }
 
+    // Practice only advances the guide. The audio worker stays available for live input.
+    public PerformanceTake? StartPractice()
+    {
+        if (!IsIdle || Current == null) return null;
+        _practicePosition = -2L * AudioFormat.SampleRate;
+        _startFrame = _inputFrame();
+        State = TransportState.Practicing;
+        return Current;
+    }
+
+    public long PracticeFrame
+    {
+        get
+        {
+            if (!IsPracticing) return 0;
+            if (IsPaused) return _practicePosition;
+            long elapsed = _inputFrame() - _startFrame;
+            long end = Current!.DurationFrames;
+            return _practicePosition >= end - elapsed ? end : _practicePosition + elapsed;
+        }
+    }
+
+    public void SeekPractice(long frame)
+    {
+        if (!IsPracticing) return;
+        _practicePosition = Math.Clamp(frame, 0, Current!.DurationFrames);
+        if (!IsPaused) _startFrame = _inputFrame();
+    }
+
     public bool TogglePause()
     {
-        if (IsPlaying) State = IsPaused ? TransportState.Playing : TransportState.Paused;
+        if (IsPracticing)
+        {
+            if (IsPaused) _startFrame = _inputFrame();
+            else _practicePosition = PracticeFrame;
+            State = IsPaused ? TransportState.Practicing : TransportState.PracticePaused;
+        }
+        else if (IsPlaying) State = IsPaused ? TransportState.Playing : TransportState.Paused;
         return IsPaused;
     }
 
     public void StopPlayback()
     {
-        if (IsPlaying) State = TransportState.Idle;
+        if (IsPlaying || IsPracticing) State = TransportState.Idle;
     }
 }

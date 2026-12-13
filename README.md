@@ -22,6 +22,12 @@ HtPiano 把普通电脑键盘变成一架采样钢琴。左手可以在字母区
 
 回放时可以暂停或拖动进度条。重新录制、打开文件或退出前，程序会询问是否保存当前录制。新的一遍如果没弹出音符，上一段仍会保留。音频输出失败时，检查设备和音色库后可以点「重试音频输出」。
 
+### 跟着自己的录制练习
+
+在「演奏」里录好一段，切到 **教学 → 开始跟弹**。也可以在教学模式下点 **打开**，直接跟着已有的 `.htkeys` 练习。两秒准备后，绿色提示对应左手主键区，蓝色提示对应右手的方向键、导航键和数字小键盘。音符下沿碰到金线时按下标出的键，尾端到线时松开。用鼠标录下的钢琴键会显示音名。
+
+跟弹时只听到自己弹的音。左右手音色可随时更换，录制里的八度和小键盘调性会自动跟随进度。可以暂停、拖动进度条重复练习。停止后会恢复原来的八度和调性，切回「演奏」会恢复原来的布局。
+
 ### 运行与编译
 
 运行现成的程序需要 Windows x64、[.NET 10 桌面运行时][dotnet] 和 [Visual C++ v14 x64 运行库][vcredist]。请保留整个程序目录，不要只复制 EXE。
@@ -45,6 +51,12 @@ Typing keyboards do not measure pressure. The main keys play a little softer tha
 Click **Record**, play, then click **Stop** and **Play**. **Save** writes a `.htkeys` file; **Open** plays it immediately. A take stores timed key presses and musical events, not audio. Chords, instrument changes, transposed notes and sustain are preserved. The metronome click is left out.
 
 Pause playback or drag the slider to a different part of the take. HtPiano asks about unsaved work before recording again, opening a file or closing the window. An empty recording keeps the previous take. If audio fails, check the output device and sound bank, then click **Retry audio**.
+
+### Practice a take
+
+Record in **Perform** mode, then choose **Practice → Start**. You can also open an existing `.htkeys` file in Practice mode. After the two-second count-in, follow the green bars for the main keys and blue bars for the navigation keys, arrows and number pad. Press the labeled key when the bar reaches the gold line. Release it when the tail reaches the line. Notes recorded on the on-screen piano show their pitch names.
+
+Only your live playing sounds during practice. Choose either hand's instrument at any time. Octave and number pad tuning follow the take, including when you pause and seek. Stopping restores your tuning. Returning to Perform restores your previous layout.
 
 ### Run or build
 

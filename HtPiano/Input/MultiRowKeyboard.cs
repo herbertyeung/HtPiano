@@ -86,6 +86,14 @@ internal static class MultiRowKeyboard
 
     public static int? FindOffset(int scanCode) =>
         Offsets.TryGetValue(scanCode, out int offset) ? offset : null;
+
+    public static int? ClassicOffset(IReadOnlyList<int>? bindings, int scanCode)
+    {
+        if (bindings == null) return null;
+        for (int i = 0; i < bindings.Count; i++)
+            if (bindings[i] == scanCode) return i;
+        return null;
+    }
 }
 
 internal sealed class KeypadTuning
@@ -95,6 +103,12 @@ internal sealed class KeypadTuning
 
     public int Semitones { get; private set; }
     public int PitchClass => (Semitones + 12) % 12;
+
+    public void Restore(int semitones, int octave)
+    {
+        Semitones = Math.Clamp(semitones, MinSemitones, MaxSemitones);
+        FitOctave(octave);
+    }
 
     public void Select(int pitchClass)
     {

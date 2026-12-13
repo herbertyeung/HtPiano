@@ -74,6 +74,7 @@ internal sealed class PianoKey : Button
     private readonly TextBlock _binding = new() { FontSize = 11, Opacity = 0.86 };
     private NoteState? _displayedState;
     private bool _replaying;
+    private Brush? _target;
 
     public int Offset { get; }
     public bool IsBlack => PianoBoard.IsBlack(Offset);
@@ -106,6 +107,22 @@ internal sealed class PianoKey : Button
 
     public void UpdateState(NoteState state) => UpdateState(state, replaying: false);
 
+    public void SetPracticeLayout(bool practice)
+    {
+        _state.Visibility = practice ? Visibility.Collapsed : Visibility.Visible;
+        if (practice) Padding = new Thickness(0, 0, 0, IsBlack ? 5 : 1);
+        else ClearValue(PaddingProperty);
+    }
+
+    public void ShowTarget(Brush? target)
+    {
+        if (ReferenceEquals(_target, target)) return;
+        _target = target;
+        BorderBrush = target ?? (IsBlack ? DarkEdge : LightEdge);
+        if (target == null) ClearValue(BorderThicknessProperty);
+        else BorderThickness = new Thickness(2, 2, 2, 4);
+    }
+
     public bool ShowPlaybackState(bool sounding) =>
         UpdateState(sounding ? NoteState.Held : NoteState.Idle, replaying: sounding);
 
@@ -119,10 +136,12 @@ internal sealed class PianoKey : Button
             replaying ? "Lang.BoardReplay" : state == NoteState.Held ? "Lang.BoardHeld" : "Lang.BoardPedal");
         Background = state switch { NoteState.Held => Held, NoteState.Sustained => Sustained, _ => IsBlack ? Black : White };
         Foreground = state == NoteState.Idle && IsBlack ? White : ScreenInk;
-        BorderBrush = IsBlack ? DarkEdge : LightEdge;
+        BorderBrush = _target ?? (IsBlack ? DarkEdge : LightEdge);
         SetResourceReference(AutomationProperties.ItemStatusProperty, replaying ? "Lang.BoardSounding" : state switch
         {
-            NoteState.Held => "Lang.KeyDown", NoteState.Sustained => "Lang.BoardKeySustained", _ => "Lang.BoardOff"
+            NoteState.Held => "Lang.KeyDown",
+            NoteState.Sustained => "Lang.BoardKeySustained",
+            _ => "Lang.BoardOff"
         });
         return true;
     }

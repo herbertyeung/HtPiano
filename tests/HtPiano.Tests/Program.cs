@@ -6,7 +6,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         Action[] suites = [PianoInputTests.Run, TakeFileTests.Run, TakeSessionTests.Run,
-            AudioCommandQueueTests.Run, ReplayStateTests.Run, PlaybackTests.Run];
+            AudioCommandQueueTests.Run, ReplayStateTests.Run, PracticeGuideTests.Run, PlaybackTests.Run];
         if (args is ["--desktop"]) suites = [.. suites, DesktopTests.Run];
         int failures = 0;
         foreach (var run in suites)
