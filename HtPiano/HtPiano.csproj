@@ -10,6 +10,7 @@
     <RootNamespace>HtPiano</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="HtPiano.Tests" />
     <None Include="../LICENSE;../ATTRIBUTION.md" Link="%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Resource Include="Assets/Piano.ico" />

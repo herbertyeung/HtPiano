@@ -1,12 +1,14 @@
 using System.Windows;
+using System.Windows.Controls;
 
 namespace HtPiano;
 
 internal partial class CloseRecordingDialog : Window
 {
-    internal CloseRecordingDialog(Window owner)
+    internal CloseRecordingDialog(Window owner, bool closing)
     {
         InitializeComponent();
+        if (!closing) Prompt.SetResourceReference(TextBlock.TextProperty, "Lang.SavePerformanceBeforeReplacing");
         Owner = owner;
     }
 

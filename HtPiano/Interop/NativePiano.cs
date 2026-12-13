@@ -119,9 +119,9 @@ internal sealed class NativePiano : IDisposable
     public void Render(Span<short> stereo, float volume)
     {
         if (_callbackFailure is { } error)
-            throw new InvalidOperationException(UiLanguage.Get("Lang.Audio.EventDeliveryFailed"), error);
+            throw new AudioException(AudioFailure.EventDelivery, inner: error);
         if (stereo.Length % 2 != 0)
-            throw new ArgumentException(UiLanguage.Get("Lang.Audio.IncompleteStereoFrame"), nameof(stereo));
+            throw new AudioException(AudioFailure.IncompleteStereoFrame);
         if (stereo.IsEmpty) return;
 
         Check(NativeMethods.hp_render_i16(_session, ref MemoryMarshal.GetReference(stereo),
@@ -199,6 +199,6 @@ internal sealed class NativePiano : IDisposable
     private static void Check(int status, string operation)
     {
         if (status != 0)
-            throw new InvalidOperationException(UiLanguage.Format("Lang.Audio.NativeFailure", operation, status));
+            throw new AudioException(AudioFailure.NativeCall, status, operation);
     }
 }

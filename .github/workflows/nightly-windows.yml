@@ -7,6 +7,18 @@ on:
   pull_request:
     paths:
       - .github/workflows/nightly-windows.yml
+      - HtPiano/**
+      - sdk/PianoNative/**
+      - tests/HtPiano.Tests/**
+      - Directory.Build.props
+      - Directory.Build.targets
+      - Directory.Packages.props
+      - global.json
+      - NuGet.Config
+      - .gitattributes
+      - LICENSE
+      - ATTRIBUTION.md
+      - solution/HtPiano.slnx
       - solution/Test-WindowsPackageChanges.ps1
       - solution/Publish-WindowsPackage.ps1
 
@@ -49,7 +61,7 @@ jobs:
 
   package:
     needs: changes
-    # A workflow PR tests packaging even when the application itself has not changed.
+    # Exercise the tests and packaging on PRs even if the published app inputs are unchanged.
     if: github.event_name == 'pull_request' || needs.changes.outputs.changed == 'true'
     runs-on: windows-2025
     timeout-minutes: 20
@@ -60,6 +72,8 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.x'
+      - name: Run offline regression tests
+        run: dotnet run --project tests/HtPiano.Tests -c Release -p:Platform=x64
       - name: Build and verify the Windows ZIP
         shell: pwsh
         run: |

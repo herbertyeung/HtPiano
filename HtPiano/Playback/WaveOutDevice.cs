@@ -10,7 +10,7 @@ internal sealed class WaveOutDevice : IDisposable
     private const uint HeaderDone = 0x00000001;
     private static readonly uint HeaderSize = (uint)Marshal.SizeOf<WaveHeader>();
     private static readonly int FlagsOffset = Marshal.OffsetOf<WaveHeader>(nameof(WaveHeader.Flags)).ToInt32();
-    private readonly Action<string?> _report;
+    private readonly Action<Exception?> _report;
     private readonly SafeWaitHandle _eventHandle;
     private bool _eventRetained;
     private nint _device;
@@ -18,7 +18,7 @@ internal sealed class WaveOutDevice : IDisposable
     public EventWaitHandle Completed { get; } = new(false, EventResetMode.ManualReset);
     public Buffer[] Buffers { get; }
 
-    public WaveOutDevice(int bufferCount, int sampleCount, Action<string?> report, int sampleRate, ushort channels)
+    public WaveOutDevice(int bufferCount, int sampleCount, Action<Exception?> report, int sampleRate, ushort channels)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(sampleRate);
         ArgumentOutOfRangeException.ThrowIfZero(channels);
@@ -41,13 +41,13 @@ internal sealed class WaveOutDevice : IDisposable
         {
             _eventHandle.DangerousAddRef(ref _eventRetained);
             Check(waveOutOpen(out nint device, WaveMapper, ref format,
-                _eventHandle.DangerousGetHandle(), 0, CallbackEvent), "Lang.Audio.WinMM.Open");
+                _eventHandle.DangerousGetHandle(), 0, CallbackEvent), AudioFailure.OpenDevice);
             _device = device;
             for (int index = 0; index < Buffers.Length; index++)
             {
                 var buffer = new Buffer(sampleCount);
                 Buffers[index] = buffer;
-                Check(waveOutPrepareHeader(_device, buffer.Header, HeaderSize), "Lang.Audio.WinMM.PrepareBuffer");
+                Check(waveOutPrepareHeader(_device, buffer.Header, HeaderSize), AudioFailure.PrepareBuffer);
                 buffer.Prepared = true;
             }
         }
@@ -58,24 +58,24 @@ internal sealed class WaveOutDevice : IDisposable
         }
     }
 
-    public void Flush() => Check(waveOutReset(_device), "Lang.Audio.WinMM.Stop");
+    public void Flush() => Check(waveOutReset(_device), AudioFailure.StopDevice);
 
     public void Write(Buffer buffer, short[] samples)
     {
         Marshal.Copy(samples, 0, buffer.Samples, samples.Length);
-        Check(waveOutWrite(_device, buffer.Header, HeaderSize), "Lang.Audio.WinMM.Play");
+        Check(waveOutWrite(_device, buffer.Header, HeaderSize), AudioFailure.PlayBuffer);
         buffer.Submitted = true;
     }
 
     public void Dispose()
     {
-        string? failure = null;
+        AudioException? failure = null;
         if (_device != 0)
         {
             uint reset = waveOutReset(_device);
             if (reset != 0)
             {
-                failure = UiLanguage.Format("Lang.Audio.WinMM.Stop", reset);
+                failure = new AudioException(AudioFailure.StopDevice, reset);
             }
 
             foreach (Buffer? buffer in Buffers)
@@ -92,7 +92,7 @@ internal sealed class WaveOutDevice : IDisposable
                 }
                 else
                 {
-                    failure ??= UiLanguage.Format("Lang.Audio.WinMM.ReturnBuffer", unprepare);
+                    failure ??= new AudioException(AudioFailure.ReturnBuffer, unprepare);
                 }
             }
 
@@ -103,7 +103,7 @@ internal sealed class WaveOutDevice : IDisposable
             }
             else
             {
-                failure ??= UiLanguage.Format("Lang.Audio.WinMM.Close", close);
+                failure ??= new AudioException(AudioFailure.CloseDevice, close);
             }
         }
 
@@ -130,11 +130,11 @@ internal sealed class WaveOutDevice : IDisposable
         }
     }
 
-    private static void Check(uint status, string errorKey)
+    private static void Check(uint status, AudioFailure failure)
     {
         if (status != 0)
         {
-            throw new InvalidOperationException(UiLanguage.Format(errorKey, status));
+            throw new AudioException(failure, status);
         }
     }
 

@@ -27,7 +27,7 @@ internal static class NativeMethods
     {
         uint version = hp_abi_version();
         if (version != 1 || Marshal.SizeOf<PianoEvent>() != 48)
-            throw new InvalidOperationException(UiLanguage.Format("Lang.Audio.AbiMismatch", version));
+            throw new AudioException(AudioFailure.AbiMismatch, version);
     }
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]

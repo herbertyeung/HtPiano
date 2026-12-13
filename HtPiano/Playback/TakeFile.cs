@@ -10,7 +10,7 @@ internal static class TakeFile
     private const ushort Version = 2;
     private const int V1RecordBytes = 12;
     // Recorder quota plus its synthetic releases for all physical keys and both MIDI zones.
-    private const int MaxEvents = 200_000 + 2 * (511 + 128);
+    private const int MaxEvents = TakeRecorder.EventLimit + 2 * (511 + 128);
 
     private enum Op : byte
     {
@@ -92,13 +92,13 @@ internal static class TakeFile
                     Op.AllOff => NoteCommandKind.AllNotesOff,
                     _ => NoteCommandKind.ZoneNotesOff
                 };
-                return new(frame, TakeEventKind.Note, new NoteCommand(kind, value, zone, velocity), zone);
+                return new(frame, TakeEventKind.Note, new NoteCommand(kind, value, zone, velocity));
             case Op.Instrument when value is >= 0 and <= 2:
-                return new(frame, TakeEventKind.Instrument, Zone: zone, Instrument: (Instrument)value);
+                return new(frame, TakeEventKind.Instrument, TargetZone: zone, Instrument: (Instrument)value);
             case Op.Octave when ValidOctave(value):
                 return new(frame, TakeEventKind.Octave, Octave: value);
             case Op.KeyDown or Op.KeyUp when value is >= 1 and <= 511:
-                return new(frame, TakeEventKind.KeyFace, Zone: zone, ScanCode: value, Down: op == Op.KeyDown);
+                return new(frame, TakeEventKind.KeyFace, TargetZone: zone, ScanCode: value, Down: op == Op.KeyDown);
             case Op.Tuning when ValidTuning(value):
                 return new(frame, TakeEventKind.KeypadTuning, Semitones: value);
             default:
@@ -173,5 +173,5 @@ internal static class TakeFile
     private static bool ValidOctave(int value) => value is >= PianoInput.MinOctave and <= PianoInput.MaxOctave;
     private static bool ValidTuning(int value) => value is >= KeypadTuning.MinSemitones and <= KeypadTuning.MaxSemitones;
 
-    private static InvalidDataException InvalidFile() => new(UiLanguage.Get("Lang.Recording.InvalidFile"));
+    private static InvalidDataException InvalidFile() => new("Invalid or unsupported performance file.");
 }
