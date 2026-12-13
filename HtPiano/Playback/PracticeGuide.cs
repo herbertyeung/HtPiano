@@ -183,7 +183,7 @@ internal sealed class PracticeGuide
 
     private static int? ResolveOffset(IReadOnlyList<int>? classicKeys, int scanCode, int semitones)
     {
-        if (classicKeys != null) return MultiRowKeyboard.ClassicOffset(classicKeys, scanCode);
+        if (MultiRowKeyboard.ClassicOffset(classicKeys, scanCode) is int customOffset) return customOffset;
 
         return MultiRowKeyboard.FindOffset(scanCode) is int offset
             ? MultiRowKeyboard.ResolveOffset(scanCode, offset, semitones) : null;

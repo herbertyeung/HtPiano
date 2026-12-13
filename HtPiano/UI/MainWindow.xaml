@@ -26,6 +26,7 @@
                 <Setter Property="Foreground" Value="{StaticResource Muted}"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
                 <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="RadioButton">
@@ -393,7 +394,8 @@
                         <TextBlock Text="{DynamicResource Lang.SettingsVolume}" Foreground="{StaticResource Muted}"
                                    VerticalAlignment="Center" FontSize="12" Margin="18,0,8,0"/>
                         <Slider x:Name="PracticeVolume" Style="{StaticResource StudioFader}" Maximum="100" Margin="0,0,4,0"
-                                Value="{Binding Value, ElementName=VolumeSlider, Mode=TwoWay}" IsMoveToPointEnabled="True"
+                                Value="{Binding Value, ElementName=VolumeSlider, Mode=TwoWay}"
+                                SmallChange="1" LargeChange="10" IsMoveToPointEnabled="True"
                                 AutomationProperties.Name="{DynamicResource Lang.VolumeName}"/>
                     </DockPanel>
                     <DockPanel Grid.Column="1" Margin="9,0,0,0">

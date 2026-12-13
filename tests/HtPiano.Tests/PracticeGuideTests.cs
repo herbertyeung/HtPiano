@@ -173,10 +173,14 @@ internal static class PracticeGuideTests
         var recorder = new TakeRecorder(Instrument.Harpsichord, Instrument.Marimba, 4, 3, keys);
         recorder.Note(1, new NoteCommand(NoteCommandKind.On, 61));
         recorder.KeyFace(1, 0x10, true, PlayingZone.Main);
+        recorder.Note(1, new NoteCommand(NoteCommandKind.On, 63, PlayingZone.Right));
+        recorder.KeyFace(1, 0x4F, true, PlayingZone.Right);
         var guide = new PracticeGuide(recorder.Finish(2)!);
         List<PracticeCue> cues = [];
         guide.Query(0, 2, cues);
-        TestAssert.Equal(new PracticeCue(1, 2, PlayingZone.Main, 0x10, 61), cues.Single());
+        TestAssert.Equal(2, cues.Count);
+        TestAssert.Equal(new PracticeCue(1, 2, PlayingZone.Main, 0x10, 61), cues[0]);
+        TestAssert.Equal(new PracticeCue(1, 2, PlayingZone.Right, 0x4F, 63), cues[1]);
     }
 
     private static void PreservePianoOnlyNotes()

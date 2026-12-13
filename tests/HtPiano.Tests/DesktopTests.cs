@@ -208,6 +208,8 @@ internal static class DesktopTests
         TestAssert.True(!window.RecordButton.IsEnabled);
         TestAssert.True(window.PracticeMainInstrument.IsVisible && window.PracticeMainInstrument.IsEnabled);
         TestAssert.True(window.PracticeRightInstrument.IsVisible && window.PracticeRightInstrument.IsEnabled);
+        TestAssert.Equal(window.VolumeSlider.SmallChange, window.PracticeVolume.SmallChange);
+        TestAssert.Equal(window.VolumeSlider.LargeChange, window.PracticeVolume.LargeChange);
         window.PracticeMainInstrument.SelectedIndex = (int)Instrument.Harpsichord;
         window.PracticeRightInstrument.SelectedIndex = (int)Instrument.Marimba;
         TestAssert.Equal((int)Instrument.Harpsichord, window.MainInstrument.SelectedIndex);
@@ -277,6 +279,7 @@ internal static class DesktopTests
     {
         // A click focuses the button before selecting it. IsChecked alone misses the focus trigger.
         TestAssert.True(mode.IsEnabled && mode.Focus() && mode.IsKeyboardFocused, mode.Name);
+        TestAssert.True(mode.FocusVisualStyle == null, mode.Name);
         mode.UpdateLayout();
         var face = (Border)mode.Template.FindName("Face", mode);
         TestAssert.Equal(mode.FindResource("Accent"), face.BorderBrush, mode.Name);
