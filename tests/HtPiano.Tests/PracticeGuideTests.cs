@@ -90,19 +90,24 @@ internal static class PracticeGuideTests
             var recorder = new TakeRecorder(main, right, 4);
             recorder.Note(1, new NoteCommand(NoteCommandKind.On, 60));
             recorder.KeyFace(1, 0x10, true, PlayingZone.Main);
+            recorder.SelectInstrument(50, PlayingZone.Main, Instrument.Marimba);
             recorder.KeyFace(100, 0x10, false, PlayingZone.Main);
             recorder.Note(100, new NoteCommand(NoteCommandKind.Off, 60));
-            recorder.SelectInstrument(120, PlayingZone.Right, Instrument.Marimba);
             recorder.Note(150, new NoteCommand(NoteCommandKind.On, 60, PlayingZone.Right));
             recorder.KeyFace(150, 0x4F, true, PlayingZone.Right);
+            recorder.SelectInstrument(170, PlayingZone.Right, Instrument.Marimba);
+            recorder.KeyFace(190, 0x4F, false, PlayingZone.Right);
+            recorder.Note(190, new NoteCommand(NoteCommandKind.Off, 60, PlayingZone.Right));
             var result = new List<PracticeCue>();
             new PracticeGuide(recorder.Finish(200)!).Query(0, 200, result);
             return result;
         }
 
-        var same = Capture(Instrument.Marimba, Instrument.Marimba);
-        TestAssert.Equal(2, same.Count);
-        TestAssert.True(same.SequenceEqual(Capture(Instrument.Harpsichord, Instrument.YamahaC5)));
+        PracticeCue[] expected = [
+            new(1, 100, PlayingZone.Main, 0x10, 60),
+            new(150, 190, PlayingZone.Right, 0x4F, 60)];
+        TestAssert.True(expected.SequenceEqual(Capture(Instrument.Marimba, Instrument.Marimba)));
+        TestAssert.True(expected.SequenceEqual(Capture(Instrument.Harpsichord, Instrument.YamahaC5)));
     }
 
     private static void ResolvePitchesAtPressTime()
