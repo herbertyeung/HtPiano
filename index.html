@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BnqGqD_w.js"></script>
+  <script type="module" crossorigin src="./assets/index-BjhOcqsU.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-G08EXSZO.css">
 </head>
 <body>
@@ -233,16 +233,18 @@
   </section>
   <input id="file" type="file" accept=".htkeys" hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.4.2<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.4.4<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
     </div>
-    <small data-text="触屏演奏与鲲鹏巡游"></small>
+    <small data-text="音符光效与鲲鹏巡游"></small>
     <ul>
+      <li data-text="音符随琴键等比缩放，松键后继续上升，在靠近顶部时渐隐。"></li>
+      <li data-text="鲲鹏会斜游、升降，也会游向远处。可在背景菜单中召唤或关闭。"></li>
       <li data-text="琴键保持固定比例。拖动迷你键盘移动音域，双指缩放。"></li>
       <li data-text="在演奏设置里切换双排键盘，或打开 .htkeys 跟弹。"></li>
-      <li data-text="鲲鹏展开层叠羽翼，缓缓游过云海。演奏时更常出现，也可在背景菜单中召唤或关闭。"></li>
+
       <li data-text="选择 1=C 切换十二个调，电脑键位与琴键标记同步更新。"></li>
       <li data-text="按住 ` 降半音，按住 &#92; 升半音。也可点 ♭ 或 ♯ 改变下一个音。"></li>
       <li data-text="新增 4/4 节拍器，可调速度为 40–240 BPM。"></li>
@@ -290,7 +292,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.4.2 · <span data-text="关于与版本说明"></span>
+      HtPiano Web v0.4.4 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
