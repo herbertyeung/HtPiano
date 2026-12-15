@@ -1,6 +1,6 @@
 # HtPiano
 
-[中文](#中文) · [English](#english)
+[中文](#中文) · [English](#english) · [☕ 请我喝杯咖啡 / Buy Me a Coffee](https://buymeacoffee.com/herbertyang)
 
 ![HtPiano：电脑键盘与钢琴键盘 / Computer keys and piano keys](docs/keyboard.png)
 
