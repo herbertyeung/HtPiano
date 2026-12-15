@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b15">
+  <title data-text="HtPiano · 演奏"></title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-n2XcXfxt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Du6-cWsB.css">
+</head>
+<body>
+  <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
+  <div id="legend" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="https://github.com/herbertyeung/HtPiano" target="_blank" rel="noopener noreferrer"
+       data-tip="在新标签页打开 HtPiano 的 GitHub 仓库" data-label="在新标签页打开 HtPiano 的 GitHub 仓库">
+      <svg viewBox="0 0 40 36" width="38" height="36" aria-hidden="true">
+        <path d="M3 12 34 2l3 3L3 15z" fill="#f8d38b"/>
+        <path d="M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z" fill="#89e3d0"/>
+      </svg>HtPiano<small aria-hidden="true">GitHub ↗</small>
+    </a>
+    <div class="voices">
+      <label><i></i><small data-text="左手"></small><select id="left" data-label="左手音色"></select><b data-icon="down"></b></label>
+      <span class="divide"></span>
+      <label><i></i><small data-text="右手"></small><select id="right" data-label="右手音色"></select><b data-icon="down"></b></label>
+    </div>
+    <div class="tools">
+      <button id="sheet" data-tip="打开乐谱" data-label="乐谱" aria-controls="score"><b data-icon="score"></b><span data-text="乐谱"></span></button>
+      <button data-panel="background" data-icon="picture" data-tip="更换背景"></button>
+      <button id="mute" data-icon="sound" data-tip="静音"></button>
+      <input id="volume" type="range" value="80" data-label="音量">
+      <span class="divide"></span>
+      <button data-panel="options" data-icon="sliders" data-tip="视角与画质"></button>
+      <button id="full" data-icon="full" data-tip="全屏"></button>
+      <button id="language" title="Switch to English" lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <button id="try" disabled data-tip="点一下，或同时按 Q、E、T">
+      <span><kbd>Q</kbd><kbd>E</kbd><kbd>T</kbd></span>
+      <span id="hint" data-text="正在准备钢琴…"></span>
+    </button>
+    <button id="dismiss" data-icon="close" data-tip="收起试弹提示"></button>
+    <div id="playing" hidden><strong></strong><span></span><small></small></div>
+  </main>
+  <aside id="background" hidden>
+    <h2><span data-text="演奏背景"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <div class="scenes">
+      <button data-scene="0" aria-pressed="true" data-text="极光"></button>
+      <button data-scene="1" data-text="暮山"></button>
+      <button data-scene="2" data-text="静夜"></button>
+      <button data-scene="3" hidden data-text="我的图片"></button>
+    </div>
+    <button id="picture" data-text="选择本地图片"></button>
+    <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" id="photo" hidden>
+    <label><span data-text="背景亮度"></span><input id="light" type="range" min="0" max="130" value="100"></label>
+    <small id="photoError" role="status"></small>
+  </aside>
+  <input id="scoreFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.avif,.xml,.musicxml,.mxl" multiple hidden>
+  <section id="score" data-label="乐谱" hidden>
+    <div class="scoreBar">
+      <button id="replace" data-icon="folder" data-tip="更换乐谱"></button>
+      <span id="scoreTitle" data-mirror></span>
+      <div id="pages">
+        <button id="prev" data-icon="prev" data-tip="上一页 (F7)"></button>
+        <span id="pageNumber"></span>
+        <button id="next" data-icon="next" data-tip="下一页 (F8)"></button>
+      </div>
+      <button id="smaller" data-icon="minus" data-tip="缩小"></button>
+      <button id="zoomScore" data-tip="恢复原始缩放"></button>
+      <button id="larger" data-icon="plus" data-tip="放大"></button>
+      <button id="fit" data-icon="expand" data-tip="整页显示"></button>
+      <button id="night" data-icon="night" aria-pressed="false" data-tip="夜间读谱"></button>
+      <button id="scroll" aria-pressed="false" data-tip="自动滚谱 (F9)"><b data-icon="play"></b><span data-text="滚谱"></span></button>
+      <select id="scrollSpeed" data-label="自动滚谱速度">
+        <option value="10" data-text="慢速"></option><option value="22" selected data-text="中速"></option><option value="46" data-text="快速"></option>
+      </select>
+      <button id="hideScore" data-icon="down" data-tip="收起乐谱"></button>
+      <button id="closeScore" data-icon="close" data-tip="关闭乐谱"></button>
+    </div>
+    <div id="paper"></div>
+  </section>
+  <div id="scoreMessage" role="status" hidden></div>
+  <aside id="options" hidden>
+    <h2><span data-text="视角与画质"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <label><span data-text="俯视角度"></span><input id="angle" type="range" min="30" max="75" value="49"></label>
+    <label><span data-text="镜头缩放"></span><input id="zoom" type="range" min="75" max="106" value="100"></label>
+    <label><span data-text="透视"></span><input id="perspective" type="range" min="6" max="31" value="19"></label>
+    <label><span data-text="琴键标记"></span><input id="labels" type="checkbox" checked></label>
+    <label><span data-text="画质"></span><select id="quality"><option value="0" data-text="自动调整"></option><option value=".75" data-text="节能"></option><option value="1" data-text="标准"></option><option value="1.5" data-text="精细"></option></select></label>
+    <label><span data-text="渲染器"></span><select id="engine"><option value="gpu" data-text="WebGPU 优先"></option><option value="gl">WebGL 2</option></select></label>
+    <label><span data-text="性能监控"></span><input id="monitorToggle" type="checkbox"></label>
+    <button id="reset" data-text="恢复默认视角"></button>
+    <button id="showHint" data-text="显示试弹提示"></button>
+  </aside>
+  <section id="monitor" hidden data-label="性能监控">
+    <div><i></i><span id="api" data-text="启动中"></span><strong id="fps"></strong>
+      <button id="monitorClose" data-icon="close" data-tip="关闭"></button>
+    </div>
+    <small id="detail" hidden><span id="frameTime"></span><span data-text="帧"></span><span id="scale"></span></small>
+    <small id="audio" data-text="载入音库"></small>
+  </section>
+  <aside id="display" hidden>
+    <h2><span data-text="显示模式"></span><kbd>F2</kbd><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <div class="modes">
+      <button data-mode="normal" aria-pressed="true" data-text="普通"></button>
+      <button data-mode="immersive" aria-pressed="false" data-text="沉浸"></button>
+      <button data-mode="clean" aria-pressed="false" data-text="纯净"></button>
+    </div>
+    <small data-text="移动鼠标显示控件，Esc 返回普通模式"></small>
+    <label><span data-text="实时音乐信息"></span><input id="info" type="checkbox" checked></label>
+    <div id="infoOptions">
+      <label><span data-text="音符标记"></span>
+        <select id="notation"><option value="pitch" data-text="音名"></option><option value="number" data-text="简谱"></option></select>
+      </label>
+      <label><span data-text="和弦组成音"></span><input id="members" type="checkbox" checked></label>
+      <label><span data-text="频率"></span><input id="hz" type="checkbox"></label>
+    </div>
+  </aside>
+  <aside id="effects" hidden>
+    <h2><span data-text="演奏光效"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <label><span data-text="音符与粒子"></span><input id="on" type="checkbox" checked></label>
+    <label><span data-text="音符方向"></span><select id="flow"><option value="up" data-text="随手上升"></option><option value="down" data-text="瀑布下落"></option></select></label>
+    <label><span data-text="局部辉光"></span><input id="bloom" type="checkbox" checked></label>
+    <label><span data-text="亮度"></span><input id="intensity" type="range" min="10" max="180" value="100"></label>
+    <label><span data-text="粒子数量"></span><input id="density" type="range" min="0" max="48" value="22"></label>
+    <label><span data-text="左手颜色"></span><input type="color" value="#46ffd1" id="mint"></label>
+    <label><span data-text="右手颜色"></span><input type="color" value="#62a9ff" id="blue"></label>
+  </aside>
+  <aside id="mapping" hidden>
+    <h2><span data-text="电脑键位"></span><small id="keyHint" data-text="Shift 重音 · 空格延音"></small>
+      <label id="numbered"><input id="degrees" type="checkbox"><span data-text="简谱"></span></label>
+      <button data-close data-icon="close" data-tip="关闭"></button>
+    </h2>
+    <div id="classic" hidden></div>
+    <div id="board"></div>
+  </aside>
+  <section id="timeline" hidden data-label="录制进度">
+    <span id="takeName" data-mirror role="status"></span>
+    <input id="position" type="range" value="0" min="0" max="1" step="1" data-label="播放进度" hidden>
+    <span id="elapsed"></span>
+  </section>
+  <input id="file" type="file" accept=".htkeys" hidden>
+  <aside id="release" hidden>
+    <h2>HtPiano Web v0.1.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <small data-text="首个 Web 预览版"></small>
+    <ul>
+      <li data-text="用键盘、鼠标或触屏弹奏，左右手可分别选择三种采样音色。"></li>
+      <li data-text="查看实时和弦、音名和频率，按 F2 切换显示模式。"></li>
+      <li data-text="打开 PDF、图片或 MusicXML 乐谱，支持自动滚谱。"></li>
+      <li data-text="打开 .htkeys v1 或 v2 录制，保存为 v2。刷新前请先下载录制。"></li>
+    </ul>
+    <a href="https://github.com/herbertyeung/HtPiano/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer" data-text="音源与采样署名"></a>
+  </aside>
+  <footer>
+    <nav>
+      <div class="viewGroup">
+        <button id="mode" data-panel="display" data-tip="显示模式 (F2)"><b data-icon="view"></b><span id="modeName" data-text="普通"></span><b data-icon="down"></b></button>
+        <button data-panel="mapping" data-tip="电脑键位"><b data-icon="keyboard"></b><span data-text="键位"></span></button>
+      </div>
+      <div class="transport">
+        <button id="open" data-tip="打开 .htkeys"><b data-icon="folder"></b><span data-text="打开"></span></button>
+        <button id="record" data-tip="开始录制"><i></i><span data-text="录制"></span></button>
+        <button id="stop" data-icon="stop" data-tip="停止" disabled></button>
+        <button id="play" data-icon="play" data-tip="播放" disabled></button>
+        <button id="save" data-tip="保存 .htkeys"><b data-icon="save"></b><span data-text="保存"></span></button>
+      </div>
+      <div class="playGroup">
+        <div class="octave">
+          <button id="lower" data-icon="minus" data-tip="降低八度"></button>
+          <span><span data-text="八度"></span> <strong id="oct">4</strong></span>
+          <button id="higher" data-icon="plus" data-tip="升高八度"></button>
+        </div>
+        <button id="pedal" aria-pressed="false" data-tip="点击锁定延音，或按住空格"><b data-icon="pedal"></b><span data-text="延音"></span><kbd>Space</kbd></button>
+        <button data-panel="effects" data-tip="演奏光效"><b data-icon="sparkle"></b><span data-text="光效"></span></button>
+      </div>
+    </nav>
+    <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
+      HtPiano Web v0.1.0 · <span data-text="版本说明"></span>
+    </button>
+  </footer>
+  <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
+</body>
+</html>
