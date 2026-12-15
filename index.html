@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-DOkzOq_2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DNUlBV_D.css">
+  <script type="module" crossorigin src="./assets/index-BCz2QsgU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DNpa0D8-.css">
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -28,6 +28,7 @@
     <div class="tools">
       <button id="sheet" data-tip="打开乐谱" data-label="乐谱" aria-controls="score"><b data-icon="score"></b><span data-text="乐谱"></span></button>
       <button data-panel="background" data-icon="picture" data-tip="更换背景"></button>
+      <button id="metro" data-panel="metronome" data-icon="metro" data-tip="节拍器"></button>
       <button id="mute" data-icon="sound" data-tip="静音"></button>
       <input id="volume" type="range" value="80" data-label="音量">
       <span class="divide"></span>
@@ -44,6 +45,18 @@
     <button id="dismiss" data-icon="close" data-tip="收起试弹提示"></button>
     <div id="playing" hidden><strong></strong><span></span><small></small></div>
   </main>
+  <aside id="metronome" hidden>
+    <h2><span data-text="节拍器"></span><small>4/4</small><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="tempoRow">
+      <button id="slower" data-icon="minus" data-tip="减慢"></button>
+      <span><strong id="bpm">120</strong> BPM</span>
+      <button id="faster" data-icon="plus" data-tip="加快"></button>
+    </div>
+    <input type="range" id="tempo" data-label="速度" min="40" max="240" value="120">
+    <button id="toggleClick" data-text="开始节拍" aria-pressed="false"></button>
+    <small data-text="每小节第一拍为重拍。回放时静音，录制不包含节拍声。"></small>
+  </aside>
   <aside id="background" hidden>
     <h2><span data-text="演奏背景"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="scenes">
@@ -133,6 +146,12 @@
       <label id="numbered"><input id="degrees" type="checkbox"><span data-text="简谱"></span></label>
       <button data-close data-icon="close" data-tip="关闭"></button>
     </h2>
+    <div id="pitchHelp">
+      <span id="currentKey"></span>
+      <span><kbd>`</kbd> <span data-text="降半音"></span></span>
+      <span><kbd>&#92;</kbd> <span data-text="升半音"></span></span>
+      <span data-text="按住临时变调，点 ♭ 或 ♯ 只改下一个音。"></span>
+    </div>
     <div id="classic" hidden></div>
     <div id="board"></div>
   </aside>
@@ -143,9 +162,12 @@
   </section>
   <input id="file" type="file" accept=".htkeys" hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.1.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
-    <small data-text="首个 Web 预览版"></small>
+    <h2>HtPiano Web v0.2.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <small data-text="移调与临时升降音"></small>
     <ul>
+      <li data-text="选择 1=C 切换十二个调，电脑键位与琴键标记同步更新。"></li>
+      <li data-text="按住 ` 降半音，按住 &#92; 升半音。也可点 ♭ 或 ♯ 改变下一个音。"></li>
+      <li data-text="新增 4/4 节拍器，可调速度为 40–240 BPM。"></li>
       <li data-text="用键盘、鼠标或触屏弹奏，左右手可分别选择三种采样音色。"></li>
       <li data-text="查看实时和弦、音名和频率，按 F2 切换显示模式。"></li>
       <li data-text="打开 PDF、图片或 MusicXML 乐谱，支持自动滚谱。"></li>
@@ -166,6 +188,11 @@
         <button id="play" data-icon="play" data-tip="播放" disabled></button>
         <button id="save" data-tip="保存 .htkeys"><b data-icon="save"></b><span data-text="保存"></span></button>
       </div>
+      <div class="pitch">
+        <button id="flat" aria-pressed="false" data-label="临时降半音" data-tip="降半音（按住 ` 或点按一次）">♭</button>
+        <label><select id="tonic" data-label="整体移调" data-tip="整体移调"></select><b data-icon="down"></b></label>
+        <button id="sharp" aria-pressed="false" data-label="临时升半音" data-tip="升半音（按住 &#92; 或点按一次）">♯</button>
+      </div>
       <div class="playGroup">
         <div class="octave">
           <button id="lower" data-icon="minus" data-tip="降低八度"></button>
@@ -177,7 +204,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.1.0 · <span data-text="版本说明"></span>
+      HtPiano Web v0.2.0 · <span data-text="版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
