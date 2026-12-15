@@ -2,6 +2,16 @@
 
 [中文](#中文) · [English](#english) · [☕ 请我喝杯咖啡 / Buy Me a Coffee](https://buymeacoffee.com/herbertyang)
 
+## [HtPiano Web · 在线弹奏 / Play online](https://herbertyeung.github.io/HtPiano/)
+
+无需安装，用电脑键盘、鼠标或触屏就能弹琴。也可以打开 `.htkeys` 录制，边听回放边看琴键随节奏亮起。
+
+Play in your browser with a keyboard, mouse, or touchscreen. Open a `.htkeys` recording to hear the performance and watch the keys light up in time.
+
+[![HtPiano Web 演奏 C 大三和弦 / Playing a C major chord in HtPiano Web](docs/htpiano-web.png)](https://herbertyeung.github.io/HtPiano/)
+
+## Windows 桌面版 / Windows app
+
 ![HtPiano：电脑键盘与钢琴键盘 / Computer keys and piano keys](docs/keyboard.png)
 
 ## 中文
