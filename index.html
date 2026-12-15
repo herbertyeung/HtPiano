@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-DDn3rMPc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D6UuGBeF.css">
+  <script type="module" crossorigin src="./assets/index-BnqGqD_w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-G08EXSZO.css">
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -102,6 +102,10 @@
       <span id="hint" data-text="正在准备钢琴…"></span>
     </button>
     <button id="dismiss" data-icon="close" data-tip="收起试弹提示"></button>
+    <div id="hintActions">
+      <button id="hintOpen" disabled><b data-icon="folder"></b><span data-text="打开已保存的演奏"></span></button>
+      <button id="hintExample" disabled><b data-icon="play"></b><span></span></button>
+    </div>
     <div id="playing" hidden><strong></strong><span></span><small></small></div>
   </main>
   <aside id="metronome" hidden>
@@ -229,7 +233,7 @@
   </section>
   <input id="file" type="file" accept=".htkeys" hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.4.1<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.4.2<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
@@ -245,6 +249,7 @@
       <li data-text="用键盘、鼠标或触屏弹奏，左右手可分别选择三种采样音色。"></li>
       <li data-text="查看实时和弦、音名和频率，按 F2 切换显示模式。"></li>
       <li data-text="打开 PDF、图片或 MusicXML 乐谱，支持自动滚谱。"></li>
+      <li data-text="点「打开」旁的箭头，试听示例演奏。"></li>
       <li data-text="打开 .htkeys v1 或 v2 录制，保存为 v2。刷新前请先下载录制。"></li>
     </ul>
     <a href="https://github.com/herbertyeung/HtPiano/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer" data-text="音源与采样署名"></a>
@@ -256,7 +261,14 @@
         <button data-panel="mapping" data-tip="电脑键位"><b data-icon="keyboard"></b><span data-text="键位"></span></button>
       </div>
       <div class="transport">
-        <button id="open" data-tip="打开 .htkeys"><b data-icon="folder"></b><span data-text="打开"></span></button>
+        <div class="openGroup">
+          <button id="open" data-tip="打开 .htkeys" data-label="打开 .htkeys"><b data-icon="folder"></b><span data-text="打开"></span></button>
+          <button id="examples" popovertarget="exampleMenu" data-icon="down" data-tip="示例演奏" disabled></button>
+          <div id="exampleMenu" popover role="group" data-label="示例演奏">
+            <div class="exampleHeading"><span data-text="示例演奏"></span><span>.htkeys</span></div>
+            <button id="playExample"><b data-icon="play"></b><span id="exampleTitle"></span><span id="exampleTime"></span></button>
+          </div>
+        </div>
         <button id="record" data-label="录制" data-tip="开始录制"><i></i><span data-text="录制"></span></button>
         <button id="stop" data-icon="stop" data-tip="停止" disabled></button>
         <button id="play" data-icon="play" data-tip="播放" disabled></button>
@@ -278,7 +290,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.4.1 · <span data-text="关于与版本说明"></span>
+      HtPiano Web v0.4.2 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
