@@ -2,16 +2,28 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-Dsar5sY-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BPzw6DfB.css">
+  <script type="module" crossorigin src="./assets/index-CCGIPW11.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C-BsT86A.css">
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
   <div id="legend" aria-hidden="true"></div>
+  <span id="touchLoading" class="touchOnly" role="status" data-text="正在准备钢琴…"></span>
+  <div id="touchFrame" class="touchOnly"><div id="touchBed" data-label="触摸琴键"></div></div>
+  <canvas id="guide" hidden data-label="跟弹提示"></canvas>
+  <section id="navigator" class="touchOnly" data-label="音域导航">
+    <button id="rangePrev" data-icon="prev" data-tip="向左一个八度"></button>
+    <div id="mini" role="slider" tabindex="0" aria-valuemin="0" data-label="可见音域">
+      <div id="miniWindow"></div><div id="miniSecond" hidden></div>
+    </div>
+    <button id="rangeNext" data-icon="next" data-tip="向右一个八度"></button>
+    <button id="lockRange" data-icon="lock" aria-pressed="false" data-tip="锁定音域"></button>
+    <div id="miniCaptions"><span id="miniLow"></span><strong id="touchRange"></strong><span id="miniHigh"></span></div>
+  </section>
   <header>
     <a class="brand" href="https://github.com/herbertyeung/HtPiano" target="_blank" rel="noopener noreferrer"
        data-tip="在新标签页打开 HtPiano 的 GitHub 仓库" data-label="在新标签页打开 HtPiano 的 GitHub 仓库">
@@ -20,6 +32,9 @@
         <path d="M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z" fill="#89e3d0"/>
       </svg>HtPiano<small aria-hidden="true">GitHub ↗</small>
     </a>
+    <div id="touchActions" class="touchOnly">
+      <button id="menuButton" data-panel="touchMenu" data-icon="menu" data-tip="演奏设置"></button>
+    </div>
     <div class="voices">
       <label><i></i><small data-text="左手"></small><select id="left" data-label="左手音色"></select><b data-icon="down"></b></label>
       <span class="divide"></span>
@@ -37,6 +52,31 @@
       <button id="language" title="Switch to English" lang="en">EN</button>
     </div>
   </header>
+  <aside id="touchMenu" hidden>
+    <h2><span data-text="演奏设置"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <label><span data-text="双排键盘"></span><input id="twoRows" type="checkbox"></label>
+    <small id="rotateHint" data-text="双排演奏建议竖屏，琴键更宽。"></small>
+    <label><span data-text="琴键标记"></span><select id="touchLabels">
+      <option value="notes" data-text="音名"></option><option value="degrees" data-text="简谱"></option><option value="none" data-text="无标签"></option>
+    </select></label>
+    <div class="windowSize">
+      <span data-text="可见白键"></span>
+      <button id="zoomMore" data-tip="放大" data-icon="minus"></button>
+      <strong id="visibleKeys"></strong>
+      <button id="zoomLess" data-tip="缩小" data-icon="plus"></button>
+      <button id="resetWindow" data-text="自动调整"></button>
+    </div>
+    <small data-text="轻点或拖动迷你键盘切换音域，双指缩放。"></small>
+    <div class="practiceActions">
+      <button id="practiceFile" data-text="打开录制跟弹"></button>
+      <button id="practiceTake" data-text="练习当前录制" disabled></button>
+    </div>
+    <label><span data-text="跟弹时自动移动音域"></span><input id="followRange" type="checkbox"></label>
+    <small data-text="音符到金线时弹奏，左右箭头提示视窗外的音。"></small>
+    <div id="drawerControls"></div>
+    <label id="sessionOption" hidden><span data-text="媒体播放模式"></span><input id="sessionPlayback" type="checkbox"></label>
+    <small data-text="听不到声音？请检查手机静音、媒体音量和蓝牙输出。"></small>
+  </aside>
   <main>
     <button id="try" disabled data-tip="点一下，或同时按 Q、E、T">
       <span><kbd>Q</kbd><kbd>E</kbd><kbd>T</kbd></span>
@@ -102,6 +142,9 @@
   <div id="scoreMessage" role="status" hidden></div>
   <aside id="options" hidden>
     <h2><span data-text="视角与画质"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <label><span data-text="演奏布局"></span><select id="layoutChoice">
+      <option value="auto" data-text="自动调整"></option><option value="touch" data-text="触屏视窗"></option><option value="desktop" data-text="桌面布局"></option>
+    </select></label>
     <label><span data-text="俯视角度"></span><input id="angle" type="range" min="30" max="75" value="49"></label>
     <label><span data-text="镜头缩放"></span><input id="zoom" type="range" min="75" max="106" value="100"></label>
     <label><span data-text="透视"></span><input id="perspective" type="range" min="6" max="31" value="19"></label>
@@ -167,9 +210,11 @@
   </section>
   <input id="file" type="file" accept=".htkeys" hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.3.1<button data-close data-icon="close" data-tip="关闭"></button></h2>
-    <small data-text="鲲鹏巡游"></small>
+    <h2>HtPiano Web v0.4.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <small data-text="触屏演奏与鲲鹏巡游"></small>
     <ul>
+      <li data-text="琴键保持固定比例。拖动迷你键盘移动音域，双指缩放。"></li>
+      <li data-text="在演奏设置里切换双排键盘，或打开 .htkeys 跟弹。"></li>
       <li data-text="鲲鹏展开层叠羽翼，缓缓游过云海。演奏时更常出现，也可在背景菜单中召唤或关闭。"></li>
       <li data-text="选择 1=C 切换十二个调，电脑键位与琴键标记同步更新。"></li>
       <li data-text="按住 ` 降半音，按住 &#92; 升半音。也可点 ♭ 或 ♯ 改变下一个音。"></li>
@@ -189,7 +234,7 @@
       </div>
       <div class="transport">
         <button id="open" data-tip="打开 .htkeys"><b data-icon="folder"></b><span data-text="打开"></span></button>
-        <button id="record" data-tip="开始录制"><i></i><span data-text="录制"></span></button>
+        <button id="record" data-label="录制" data-tip="开始录制"><i></i><span data-text="录制"></span></button>
         <button id="stop" data-icon="stop" data-tip="停止" disabled></button>
         <button id="play" data-icon="play" data-tip="播放" disabled></button>
         <button id="save" data-tip="保存 .htkeys"><b data-icon="save"></b><span data-text="保存"></span></button>
@@ -205,12 +250,12 @@
           <span><span data-text="八度"></span> <strong id="oct">4</strong></span>
           <button id="higher" data-icon="plus" data-tip="升高八度"></button>
         </div>
-        <button id="pedal" aria-pressed="false" data-tip="点击锁定延音，或按住空格"><b data-icon="pedal"></b><span data-text="延音"></span><kbd>Space</kbd></button>
+        <button id="pedal" data-label="延音" aria-pressed="false" data-tip="点击锁定延音，或按住空格"><b data-icon="pedal"></b><span data-text="延音"></span><kbd>Space</kbd></button>
         <button data-panel="effects" data-tip="演奏光效"><b data-icon="sparkle"></b><span data-text="光效"></span></button>
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.3.1 · <span data-text="版本说明"></span>
+      HtPiano Web v0.4.0 · <span data-text="版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
