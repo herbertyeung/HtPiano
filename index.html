@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-CCGIPW11.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C-BsT86A.css">
+  <script type="module" crossorigin src="./assets/index-DDn3rMPc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D6UuGBeF.css">
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -25,13 +25,32 @@
     <div id="miniCaptions"><span id="miniLow"></span><strong id="touchRange"></strong><span id="miniHigh"></span></div>
   </section>
   <header>
-    <a class="brand" href="https://github.com/herbertyeung/HtPiano" target="_blank" rel="noopener noreferrer"
-       data-tip="在新标签页打开 HtPiano 的 GitHub 仓库" data-label="在新标签页打开 HtPiano 的 GitHub 仓库">
-      <svg viewBox="0 0 40 36" width="38" height="36" aria-hidden="true">
-        <path d="M3 12 34 2l3 3L3 15z" fill="#f8d38b"/>
-        <path d="M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z" fill="#89e3d0"/>
-      </svg>HtPiano<small aria-hidden="true">GitHub ↗</small>
-    </a>
+    <div class="identity">
+      <a class="brand" href="https://github.com/herbertyeung/HtPiano" target="_blank" rel="noopener noreferrer"
+         data-tip="在新标签页打开 HtPiano 的 GitHub 仓库" data-label="在新标签页打开 HtPiano 的 GitHub 仓库">
+        <svg viewBox="0 0 40 36" width="38" height="36" aria-hidden="true">
+          <path d="M3 12 34 2l3 3L3 15z" fill="#f8d38b"/>
+          <path d="M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z" fill="#89e3d0"/>
+        </svg>HtPiano<small aria-hidden="true">GitHub ↗</small>
+      </a>
+      <a id="coffee" class="support" href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer"
+         data-label="请我喝杯咖啡（在新标签页打开）" data-tip="请我喝杯咖啡（在新标签页打开）">
+        <svg aria-hidden="true" viewBox="0 0 26 30" width="24" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke-width="1.45">
+            <path class="steam" d="M8.5 11c2-2-2.1-3 .2-5.6"/>
+            <path class="steamCurl" d="M13 11c2.7-2.7-2.5-3.7.6-7.2"/>
+          </g>
+          <path class="steamNote" fill="currentColor" stroke="none" d="M14.6 2.2c.6 2.1 4 1.7 3.1 5-.6-1.4-1.9-1.6-2.5-2v4.1c0 2.4-4.8 3.1-4.8.8 0-1.3 1.9-2.4 3.4-2.1V2.5z"/>
+          <g class="cup" stroke-width="1.65">
+            <path d="M19 15h2a2.7 2.7 0 0 1 0 5.4h-2.7"/>
+            <path fill="currentColor" fill-opacity=".14" d="M3.5 14h15.8v3.4c0 4.1-3 6.6-6.3 6.6H9.8c-3.4 0-6.3-2.7-6.3-6.6z"/>
+            <path d="M6.6 17a4 4 0 0 0 1.3 3" stroke-width="1.3"/>
+          </g>
+          <path d="M2.3 26.4q9.1 1.4 18.2 0" stroke-width="1.6"/>
+        </svg>
+        <span data-text="请我喝杯咖啡"></span>
+      </a>
+    </div>
     <div id="touchActions" class="touchOnly">
       <button id="menuButton" data-panel="touchMenu" data-icon="menu" data-tip="演奏设置"></button>
     </div>
@@ -210,7 +229,11 @@
   </section>
   <input id="file" type="file" accept=".htkeys" hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.4.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.4.1<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <div class="support aboutSupport">
+      <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
+      <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
+    </div>
     <small data-text="触屏演奏与鲲鹏巡游"></small>
     <ul>
       <li data-text="琴键保持固定比例。拖动迷你键盘移动音域，双指缩放。"></li>
@@ -255,7 +278,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.4.0 · <span data-text="版本说明"></span>
+      HtPiano Web v0.4.1 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
