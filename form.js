@@ -37,8 +37,12 @@ const inputs=Array.from({length:5},(_,i)=>{
   label.innerHTML='<input type="radio" name="rating" value="'+(i+1)+'"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 Q19 3 19.6 4.5L23 12 31.5 13Q34 13.4 32 15.6L26 22 27.5 30Q28 33 25.5 31.7L18 27.7 10.5 31.7Q8 33 8.5 30L10 22 4 15.6Q2 13.4 4.5 13L13 12 16.4 4.5Q17 3 18 3Z"/><path class="facet" d="M18 5L18 19 6 14.5 14.4 13.5Z"/></svg>'
   stars.append(label)
   const input=label.firstElementChild
-  label.onpointerenter=e=>{if (e.pointerType==='mouse') paint(i+1)}
-  input.onchange=()=>{paint(i+1);celebrate(i+1)}
+  label.onpointerenter=e=>{
+    if (e.pointerType!=='mouse' || fields.disabled) return
+    paint(i+1)
+    celebrate(i+1,true)
+  }
+  input.onclick=()=>{paint(i+1);celebrate(i+1)}
   return input
 })
 function paint(score=Number(form.elements.rating.value)) {
@@ -50,11 +54,12 @@ function stopStars() {
   for (const star of inputs) star.nextElementSibling.getAnimations().forEach(a=>a.cancel())
   stars.querySelectorAll('.mote').forEach(el=>el.remove())
 }
-function celebrate(score) {
+function celebrate(score,preview=false) {
   stopStars()
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   for(let i=0;i<score;i++){
-    const delay=i*58
+    // Start at the pointer for hover, then ripple back across the lit stars.
+    const delay=preview ? (score-1-i)*48 : i*58
     const label=inputs[i].parentElement
     label.lastElementChild.animate([
       {transform:'scale(.74) rotate(-14deg)'},
@@ -87,7 +92,11 @@ function celebrate(score) {
       {delay:160,duration:750,easing:'ease-out'}).onfinish=()=>wave.remove()
   }
 }
-stars.onpointerleave=()=>paint()
+stars.onpointerleave=e=>{
+  if (e.pointerType!=='mouse') return
+  if (stars.querySelectorAll('.lit').length!==Number(form.elements.rating.value)) stopStars()
+  paint()
+}
 clearRating.onclick=()=>{
   stopStars()
   inputs.forEach(input=>input.checked=false)
