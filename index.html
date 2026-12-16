@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="/assets/index-Be5ZKpxr.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CAGJs7OC.css">
+  <script type="module" crossorigin src="/assets/index-jaUEzT6x.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Lzh1bLZw.css">
 <meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
   <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
   <link rel="stylesheet" href="./feedback.css">
@@ -165,6 +165,8 @@
       <select id="scrollSpeed" data-label="自动滚谱速度">
         <option value="10" data-text="慢速"></option><option value="22" selected data-text="中速"></option><option value="46" data-text="快速"></option>
       </select>
+      <button id="markNote" hidden aria-pressed="false" data-icon="mark" data-tip="标记当前音符"></button>
+      <label id="scoreAlpha" data-tip="曲谱不透明度"><input id="scoreOpacity" type="range" min="15" max="100" step="5" value="100" data-label="曲谱不透明度"><output id="opacityValue">100%</output></label>
       <button id="hideScore" data-icon="down" data-tip="收起乐谱"></button>
       <button id="closeScore" data-icon="close" data-tip="关闭乐谱"></button>
     </div>
@@ -182,6 +184,7 @@
     <label><span data-text="琴键标记"></span><input id="labels" type="checkbox" checked></label>
     <label><span data-text="画质"></span><select id="quality"><option value="0" data-text="自动调整"></option><option value=".75" data-text="节能"></option><option value="1" data-text="标准"></option><option value="1.5" data-text="精细"></option></select></label>
     <label><span data-text="渲染器"></span><select id="engine"><option value="gpu" data-text="WebGPU 优先"></option><option value="gl">WebGL 2</option></select></label>
+    <label><span data-text="回放时自动显示曲谱"></span><input id="autoScore" type="checkbox" checked></label>
     <label><span data-text="性能监控"></span><input id="monitorToggle" type="checkbox"></label>
     <button id="reset" data-text="恢复默认视角"></button>
     <button id="showHint" data-text="显示试弹提示"></button>
@@ -300,7 +303,7 @@
     <div class="lessonRow"><button id="compare" data-text="对照回放"></button><button id="focusLoop" data-text="慢练薄弱段"></button></div>
     <button class="go" id="retryLesson" data-text="重新挑战"></button>
   </dialog>
-  <input id="file" type="file" accept=".htkeys" hidden>
+  <input id="file" type="file" accept=".htkeys,.png,.jpg,.jpeg,.webp,.avif,.pdf,.xml,.musicxml,.mxl" multiple hidden>
   <aside id="release" hidden>
     <h2>HtPiano Web v0.4.4<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
@@ -311,6 +314,7 @@
     <ul>
       <li data-text="音符随琴键等比缩放，松键后继续上升，在靠近顶部时渐隐。"></li>
       <li data-text="鲲鹏会斜游、升降，也会游向远处。可在背景菜单中召唤或关闭。"></li>
+      <li data-text="录制时打开的乐谱会保存在本浏览器，再次打开演奏时自动显示。"></li>
       <li data-text="琴键保持固定比例。拖动迷你键盘移动音域，双指缩放。"></li>
       <li data-text="在演奏设置里切换双排键盘，或打开 .htkeys 跟弹。"></li>
 
