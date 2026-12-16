@@ -1,7 +1,7 @@
 const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4zM8 9h8M8 13h5"/></svg>'
 const endpoint=document.querySelector('meta[name="feedback-url"]')?.content
 const dialog = document.createElement('dialog')
-dialog.id='feedback'
+dialog.id='feedbackDialog'
 dialog.setAttribute('aria-labelledby','feedbackTitle')
 dialog.innerHTML=`<form>
   <h2><span id="feedbackTitle"></span><button type="button" class="dismiss">×</button></h2>

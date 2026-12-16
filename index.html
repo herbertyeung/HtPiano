@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="google,azure" lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BjhOcqsU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-G08EXSZO.css">
+  <script type="module" crossorigin src="/assets/index-iSOG91Ab.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B1pDPcct.css">
 <meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
   <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
   <link rel="stylesheet" href="./feedback.css">
@@ -54,6 +54,10 @@
         </svg>
         <span data-text="请我喝杯咖啡"></span>
       </a>
+    </div>
+    <div id="accountBar" hidden>
+      <span id="playLabel"></span>
+      <button id="account"></button>
     </div>
     <div id="touchActions" class="touchOnly">
       <button id="menuButton" data-panel="touchMenu" data-icon="menu" data-tip="演奏设置"></button>
@@ -233,8 +237,69 @@
   <section id="timeline" hidden data-label="录制进度">
     <span id="takeName" data-mirror role="status"></span>
     <input id="position" type="range" value="0" min="0" max="1" step="1" data-label="播放进度" hidden>
+    <span id="guestHint" hidden></span>
     <span id="elapsed"></span>
   </section>
+  <section id="lessonBar" hidden>
+    <button id="adjust" data-tip="练习设置">☰</button>
+    <strong id="feedback" role="status"></strong><span id="runningScore"></span>
+    <button id="restart" data-tip="重新开始">↻</button>
+  </section>
+  <dialog id="lessonDialog" aria-labelledby="lessonTitle">
+    <h2><span id="lessonTitle" data-text="我的练习"></span><button id="leaveLesson" data-icon="close" data-tip="关闭"></button></h2>
+    <div id="lessonSource"></div>
+    <div class="lessonRow">
+      <button id="importLesson" data-text="导入 .htkeys"></button>
+      <button id="sampleLesson" data-text="示例演奏"></button>
+      <button id="teach" data-text="录制示范"></button>
+    </div>
+    <div class="lessonRow" id="assignmentActions" hidden>
+      <button id="teacherTasks" data-text="布置任务"></button>
+      <button id="studentTasks" data-text="我的任务"></button>
+    </div>
+    <p id="taskInfo" hidden></p>
+    <form id="lessonSetup">
+      <div class="lessonRow" id="modes">
+        <button type="button" data-kind="watch" data-text="观看"></button>
+        <button type="button" data-kind="learn" data-text="学习"></button>
+        <button type="button" data-kind="challenge" data-text="挑战"></button>
+      </div>
+      <label><span data-text="速度"></span><select id="speed">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option>
+        <option value="1" selected>1×</option><option value="1.25">1.25×</option>
+      </select></label>
+      <label><span data-text="声部"></span><select id="part">
+        <option value="-1" data-text="双手"></option><option value="0" data-text="左手"></option><option value="1" data-text="右手"></option>
+      </select></label>
+      <div class="lessonRow">
+        <label>A (s)<input id="fromSec" type="number" min="0" step="any" required value="0"></label>
+        <label>B (s)<input id="toSec" type="number" min="0" step="any" required></label>
+      </div>
+      <label><span data-text="分段循环"></span><input type="checkbox" id="loopLesson"></label>
+      <label><span data-text="老师示范音"></span><input type="checkbox" id="demoTone"></label>
+      <label><span data-text="判定"></span><select id="difficulty">
+        <option value="easy" data-text="初级"></option><option value="normal" selected data-text="普通"></option><option value="hard" data-text="困难"></option>
+      </select></label>
+      <details><summary data-text="延迟校准（毫秒）"></summary>
+        <label><span data-text="输入延迟"></span><input type="number" min="-300" max="300" value="0" required id="inputMs"></label>
+        <label><span data-text="音频延迟"></span><input type="number" min="-300" max="300" value="0" required id="audioMs"></label>
+        <small data-text="偏晚填正数，偏早填负数。两项相加后从按键时间扣除。"></small>
+      </details>
+      <small id="lessonError" role="alert"></small>
+      <button class="go" id="beginLesson" data-text="开始练习"></button>
+    </form>
+  </dialog>
+  <dialog id="resultDialog" aria-labelledby="resultTitle">
+    <h2><span id="resultTitle" data-text="练习报告"></span><button id="dismissReport" data-icon="close" data-tip="关闭"></button></h2>
+    <strong id="total"></strong><span id="stars"></span>
+    <div id="syncStatus" role="status"></div>
+    <div id="trend"></div><div id="metrics"></div><div id="judgments"></div>
+    <canvas id="mistakes" width="820" height="56"></canvas>
+    <small data-text="红色为错音，白色为漏音，蓝色偏早，橙色偏晚。"></small>
+    <p id="advice"></p>
+    <div class="lessonRow"><button id="compare" data-text="对照回放"></button><button id="focusLoop" data-text="慢练薄弱段"></button></div>
+    <button class="go" id="retryLesson" data-text="重新挑战"></button>
+  </dialog>
   <input id="file" type="file" accept=".htkeys" hidden>
   <aside id="release" hidden>
     <h2>HtPiano Web v0.4.4<button data-close data-icon="close" data-tip="关闭"></button></h2>
@@ -263,6 +328,7 @@
   <footer>
     <nav>
       <div class="viewGroup">
+        <button id="lessons" data-text="我的练习" disabled></button>
         <button id="mode" data-panel="display" data-tip="显示模式 (F2)"><b data-icon="view"></b><span id="modeName" data-text="普通"></span><b data-icon="down"></b></button>
         <button data-panel="mapping" data-tip="电脑键位"><b data-icon="keyboard"></b><span data-text="键位"></span></button>
       </div>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HtPiano</title>
+<link rel="icon" href="data:,">
+<style>body{background:#070b15;color:#62e8c7;text-align:center;margin:20vh auto;font:18px system-ui}</style>
+<body>
+<p>HtPiano · Return to the piano / 请返回演奏页</p>
+<script>
+  const code = new URL(location.href).searchParams.get('code')
+  history.replaceState(null, '', location.pathname)
+  const key = sessionStorage.getItem('htpiano.flow')
+  sessionStorage.removeItem('htpiano.flow')
+  if (key) {
+    if ('BroadcastChannel' in window) {
+      const channel = new BroadcastChannel(key)
+      channel.postMessage({ code })
+      channel.close()
+    } else {
+      window.opener?.postMessage({ key, code }, location.origin)
+    }
+    setTimeout(() => window.close(), 200)
+  }
+</script>
+</body>
+</html>
