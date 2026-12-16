@@ -1,0 +1,1873 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+<work><work-title>Last Christmas</work-title></work>
+<identification><miscellaneous><miscellaneous-field name="htpiano-sha256">48671e8e6bd3b2872f44de534109afb55bf7e6292c534133f94d12c512c18cee</miscellaneous-field></miscellaneous></identification>
+<part-list><score-part id="P1"><part-name>Right</part-name></score-part><score-part id="P2"><part-name>Left</part-name></score-part></part-list>
+<part id="P1"><measure number="1">
+<attributes><divisions>8</divisions><key><fifths>2</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<sound tempo="111"/>
+<note id="ht-1-11611-49403"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-3-50507-63949"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-5-63348-88985"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-8-89295-102738"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-9-102486-115929"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="2">
+<sound tempo="111"/>
+<note id="ht-11-115721-129164"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-12-128445-141888"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-14-141626-155068"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-15-154231-167673"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-17-167077-192714"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-20-193192-218829"><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="3">
+<sound tempo="111"/>
+<note id="ht-22-219115-257281"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-26-258385-271827"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-28-271376-297013"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-31-296974-310417"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-33-310057-323499"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="4">
+<sound tempo="111"/>
+<note id="ht-35-322989-336431"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-37-336002-349444"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-39-348707-362150"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-41-361703-399924"><pitch><step>B</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-45-401140-414583"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-47-414031-427473"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="5">
+<sound tempo="111"/>
+<note id="ht-49-426868-465089"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-53-465867-504088"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-57-504618-518060"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-59-517671-531113"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="6">
+<sound tempo="111"/>
+<note id="ht-61-530784-544227"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-63-543653-557096"><pitch><step>G</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-65-556633-570076"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-67-569361-594998"><pitch><step>E</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-70-595535-608978"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-72-608654-622096"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-74-621350-634792"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="7">
+<sound tempo="111"/>
+<note id="ht-76-634599-648041"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-78-647520-659409"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-80-660513-673955"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-82-673337-698974"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-85-699196-712639"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-87-712164-725606"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-89-725168-737306"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="8">
+<sound tempo="109"/>
+<note id="ht-91-738410-789941"><pitch><step>A</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-96-791084-804770"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-98-804096-817782"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-100-817710-831396"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-101-830714-844400"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="9">
+<sound tempo="114"/>
+<note id="ht-104-844074-880847"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-103-843642-873882"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-109-881951-906947"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-108-881519-901467"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-113-907321-932317"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-112-906889-926837"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-116-932569-943578"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="10">
+<sound tempo="114"/>
+<note id="ht-119-945114-956561"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-118-944682-954656"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-121-957665-970786"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-123-970387-983509"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-126-983012-1020260"><pitch><step>D</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-125-982580-1012820"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-130-1020874-1033996"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-132-1033671-1046793"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="11">
+<sound tempo="114"/>
+<note id="ht-135-1046399-1057442"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-134-1045967-1055941"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-137-1058546-1071667"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-139-1071287-1084409"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-142-1084042-1133290"><pitch><step>D</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-141-1083610-1123930"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-147-1134561-1147682"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="12">
+<sound tempo="114"/>
+<note id="ht-150-1146908-1160030"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-148-1146476-1156450"><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-152-1159990-1173111"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-154-1172591-1185712"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-157-1184814-1246062"><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note id="ht-156-1184382-1234782"><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="13">
+<sound tempo="114"/>
+<note id="ht-164-1248487-1285735"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-163-1248055-1278295"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-169-1286147-1335395"><pitch><step>E</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-168-1285715-1326035"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-174-1336604-1347500"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="14">
+<sound tempo="114"/>
+<note id="ht-177-1349036-1362157"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-175-1348604-1358578"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-179-1362166-1375287"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-181-1374433-1387554"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-184-1386882-1424130"><pitch><step>E</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-182-1386450-1416690"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-189-1437523-1450645"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="15">
+<sound tempo="114"/>
+<note id="ht-192-1450335-1463456"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-191-1449903-1459877"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-194-1463117-1474378"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-196-1475482-1488603"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-199-1487963-1512959"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-198-1487531-1507479"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-202-1513503-1526625"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-205-1526195-1550249"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-204-1525763-1545711"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="16">
+<sound tempo="112"/>
+<note id="ht-209-1551353-1564712"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-208-1550921-1561094"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-212-1564068-1650996"><pitch><step>A</step><octave>3</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note id="ht-210-1563636-1635607"><chord/><pitch><step>E</step><octave>3</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="17">
+<sound tempo="114"/>
+<note id="ht-220-1654201-1691271"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-218-1653769-1684009"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-226-1692375-1717370"><pitch><step>E</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-225-1691943-1711891"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-231-1717399-1742394"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-230-1716967-1736914"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-234-1742871-1754122"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="18">
+<sound tempo="114"/>
+<note id="ht-238-1755658-1766934"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-236-1755226-1765199"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-240-1768038-1781160"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-242-1780795-1793917"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-245-1793447-1830695"><pitch><step>D</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-244-1793015-1823255"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-250-1831408-1844530"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-252-1843687-1856808"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="19">
+<sound tempo="114"/>
+<note id="ht-256-1856825-1867853"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-255-1856393-1866367"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-258-1868957-1882079"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-260-1882102-1895224"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-263-1894402-1943650"><pitch><step>D</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-262-1893970-1934290"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-269-1944963-1958084"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="20">
+<sound tempo="114"/>
+<note id="ht-273-1957695-1970817"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-271-1957263-1967237"><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-275-1970006-1983128"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-277-1982739-1995861"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-280-1995387-2056635"><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note id="ht-279-1994955-2045355"><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="21">
+<sound tempo="114"/>
+<note id="ht-289-2058679-2095927"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-287-2058247-2088487"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-294-2096377-2145625"><pitch><step>E</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-293-2095945-2136265"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-300-2147133-2158296"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="22">
+<sound tempo="114"/>
+<note id="ht-304-2159832-2172953"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-302-2159400-2169374"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-306-2172352-2185473"><pitch><step>G</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-308-2184765-2197886"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-311-2197527-2234775"><pitch><step>E</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-310-2197095-2227335"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-317-2248391-2261512"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="23">
+<sound tempo="114"/>
+<note id="ht-320-2260519-2273640"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-318-2260087-2270061"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-323-2273555-2285090"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-325-2286194-2299316"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-328-2298541-2323536"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-326-2298109-2318057"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-332-2324198-2337320"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-335-2336727-2360713"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-334-2336295-2356243"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="24">
+<sound tempo="112"/>
+<note id="ht-340-2361817-2375176"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-338-2361385-2371559"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-343-2374620-2461548"><pitch><step>A</step><octave>4</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note id="ht-342-2374188-2446159"><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="25">
+<sound tempo="114"/>
+<note><rest/><duration>8</duration><type>quarter</type></note>
+<note id="ht-352-2490288-2503409"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-355-2515411-2528533"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-356-2528118-2541240"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-359-2553275-2566397"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="26">
+<sound tempo="114"/>
+<note id="ht-361-2565855-2603103"><pitch><step>A</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-364-2604096-2627848"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-366-2628952-2636137"><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-367-2635248-2642433"><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-369-2641685-2666680"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="27">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-372-2679425-2691319"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-374-2692423-2703811"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-376-2704915-2716586"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-378-2717690-2730812"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-379-2730031-2743153"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-382-2755541-2768663"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="28">
+<sound tempo="114"/>
+<note id="ht-384-2768148-2779523"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-385-2780627-2793749"><pitch><step>B</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-388-2805918-2830913"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-390-2831093-2856088"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-393-2856680-2867840"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="29">
+<sound tempo="114"/>
+<note id="ht-395-2868944-2893939"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-397-2894274-2907396"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-399-2907186-2914371"><pitch><step>B</step><octave>3</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-400-2913478-2932537"><pitch><step>D</step><octave>4</octave></pitch><duration>6</duration><type>eighth</type><dot/></note>
+<note id="ht-402-2931976-2945098"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+</measure>
+<measure number="30">
+<sound tempo="114"/>
+<note id="ht-406-2969910-2981608"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-407-2982712-2994132"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-409-2995236-3008357"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-411-3007989-3015174"><pitch><step>B</step><octave>3</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-412-3014234-3033292"><pitch><step>D</step><octave>4</octave></pitch><duration>6</duration><type>eighth</type><dot/></note>
+<note id="ht-414-3033378-3046500"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+</measure>
+<measure number="31">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-418-3083701-3107737"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-421-3108841-3121962"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-423-3121991-3126839"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-424-3127943-3133118"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-425-3134222-3158279"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-428-3159383-3172505"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="32">
+<sound tempo="114"/>
+<note id="ht-430-3172284-3183725"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-431-3184829-3196535"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-433-3197639-3210760"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-435-3210381-3217565"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-436-3216588-3223773"><pitch><step>B</step><octave>3</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-438-3222751-3271999"><pitch><step>A</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+</measure>
+<measure number="33">
+<sound tempo="114"/>
+<note><rest/><duration>8</duration><type>quarter</type></note>
+<note id="ht-444-3298784-3311906"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-446-3311414-3324536"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-448-3323706-3348701"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-452-3361929-3375051"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="34">
+<sound tempo="114"/>
+<note id="ht-454-3374160-3387282"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-456-3387277-3400399"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-458-3399730-3412851"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-460-3412224-3425345"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-462-3424798-3437920"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-464-3437713-3462709"><pitch><step>D</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+</measure>
+<measure number="35">
+<sound tempo="114"/>
+<note id="ht-468-3475206-3500201"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-471-3500406-3513528"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-473-3513189-3526310"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-476-3538532-3551654"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-478-3551422-3562993"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-480-3564097-3575654"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="36">
+<sound tempo="114"/>
+<note id="ht-482-3576758-3589880"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-484-3589076-3602198"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-486-3601964-3615085"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-488-3614308-3627430"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-490-3626907-3651903"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-493-3652478-3677474"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="37">
+<sound tempo="114"/>
+<note id="ht-496-3677715-3690837"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-498-3690187-3703309"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-500-3702708-3715830"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-502-3715199-3728321"><pitch><step>G</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-505-3740881-3754002"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-507-3753494-3766616"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-509-3765837-3777604"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="38">
+<sound tempo="114"/>
+<note id="ht-511-3778708-3791829"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-513-3791060-3804182"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-515-3803648-3816770"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-517-3816473-3829594"><pitch><step>G</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-520-3841797-3854918"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-522-3854302-3867424"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-524-3867141-3878730"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="39">
+<sound tempo="114"/>
+<note id="ht-526-3879834-3904829"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-529-3904760-3917881"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-531-3917706-3942701"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-534-3942613-3955735"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-536-3955385-3968506"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-538-3968095-3981217"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="40">
+<sound tempo="112"/>
+<note id="ht-540-3980425-3993784"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-542-3993756-4007116"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-544-4006564-4019923"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-546-4019445-4057413"><pitch><step>E</step><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="41">
+<sound tempo="114"/>
+<note id="ht-553-4083848-4120653"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-551-4083416-4113656"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-558-4121757-4146753"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-557-4121325-4141273"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-563-4146922-4171917"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-562-4146490-4166438"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-566-4172294-4183469"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="42">
+<sound tempo="114"/>
+<note id="ht-570-4185005-4196435"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-568-4184573-4194547"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-572-4197539-4210661"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-574-4210222-4223343"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-577-4222469-4259717"><pitch><step>D</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-576-4222037-4252277"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-582-4260378-4273500"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-584-4273011-4286132"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="43">
+<sound tempo="114"/>
+<note id="ht-588-4285830-4297598"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-586-4285398-4295372"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-590-4298702-4311824"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-592-4311262-4324383"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-595-4323777-4373025"><pitch><step>D</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-594-4323345-4363665"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-601-4374291-4387413"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="44">
+<sound tempo="114"/>
+<note id="ht-605-4387180-4400302"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-604-4386748-4396722"><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-607-4399681-4412802"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-609-4412003-4425124"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-612-4424747-4485995"><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note id="ht-610-4424315-4474715"><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="45">
+<sound tempo="114"/>
+<note id="ht-621-4487831-4525079"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-619-4487399-4517639"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-626-4525818-4575066"><pitch><step>E</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-625-4525386-4565706"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-632-4576502-4587682"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="46">
+<sound tempo="114"/>
+<note id="ht-636-4589218-4602339"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-634-4588786-4598759"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-638-4601523-4614645"><pitch><step>G</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-640-4614307-4627429"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-643-4626917-4664165"><pitch><step>E</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-642-4626485-4656725"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-649-4677701-4690823"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="47">
+<sound tempo="114"/>
+<note id="ht-653-4689986-4703108"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-651-4689554-4699528"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-655-4702458-4714060"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-657-4715164-4728286"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-660-4727843-4752838"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-658-4727411-4747359"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-664-4753047-4766169"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-667-4765947-4789956"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-666-4765515-4785462"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="48">
+<sound tempo="111"/>
+<note id="ht-672-4791060-4804419"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-670-4790628-4800801"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-675-4803882-4890810"><pitch><step>A</step><octave>4</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note id="ht-674-4803450-4875421"><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="49">
+<sound tempo="114"/>
+<note id="ht-683-4894130-4931026"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-687-4932130-4945252"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-689-4944534-4969530"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-692-4969784-4982906"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-694-4982456-4995577"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="50">
+<sound tempo="114"/>
+<note id="ht-696-4995079-5008201"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-698-5008166-5021288"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-700-5020242-5033363"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-702-5033393-5046514"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-704-5045530-5070525"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-707-5071242-5096237"><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="51">
+<sound tempo="114"/>
+<note id="ht-710-5096351-5132846"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-714-5133950-5147072"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-716-5146574-5171569"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-719-5172161-5185283"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-721-5184736-5197858"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="52">
+<sound tempo="114"/>
+<note id="ht-723-5197075-5210196"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-725-5209961-5223082"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-727-5222426-5235548"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-729-5235097-5272345"><pitch><step>B</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-733-5273173-5286295"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-735-5285737-5298859"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="53">
+<sound tempo="114"/>
+<note id="ht-737-5298354-5335602"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-741-5336492-5373740"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-745-5374269-5387390"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-747-5387110-5400232"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="54">
+<sound tempo="114"/>
+<note id="ht-749-5399617-5412739"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-751-5411943-5425064"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-753-5424826-5437947"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-755-5437520-5462516"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-758-5462751-5475873"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-760-5474986-5488108"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-762-5487786-5500908"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="55">
+<sound tempo="114"/>
+<note id="ht-764-5500407-5513528"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-766-5513094-5524576"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-768-5525680-5538802"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-770-5538509-5563505"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-773-5563585-5576707"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-775-5576075-5589197"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-777-5589042-5600637"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="56">
+<sound tempo="112"/>
+<note id="ht-779-5601741-5651949"><pitch><step>A</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-784-5653380-5666739"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-786-5665897-5679256"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-788-5678895-5692254"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-789-5691923-5705282"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="57">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-791-5717242-5730363"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-793-5730027-5767275"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-796-5767527-5779443"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-798-5780547-5805542"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="58">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-801-5818503-5831624"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-803-5830786-5843908"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-805-5843348-5868343"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-807-5869075-5876260"><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-808-5875283-5880148"><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-810-5881252-5906247"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="59">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-813-5919238-5932359"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-815-5931933-5969181"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-818-5969621-5982742"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-820-5982527-5995648"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-822-5994881-6008003"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="60">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-824-6020584-6033706"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-826-6033246-6046367"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-828-6045946-6070942"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-830-6071144-6078329"><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-831-6077395-6082346"><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-833-6083450-6108445"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="61">
+<sound tempo="114"/>
+<note><rest/><duration>4</duration><type>eighth</type></note>
+<note id="ht-836-6121298-6132896"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-838-6134000-6147122"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-840-6146704-6159825"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-842-6159167-6170805"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-843-6171909-6185031"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-845-6184815-6208791"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="62">
+<sound tempo="114"/>
+<note id="ht-848-6209895-6221664"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-849-6222768-6234274"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-851-6235378-6248500"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-853-6247667-6254851"><pitch><step>B</step><octave>3</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-854-6254263-6273321"><pitch><step>D</step><octave>4</octave></pitch><duration>6</duration><type>eighth</type><dot/></note>
+<note id="ht-856-6273035-6286157"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+</measure>
+<measure number="63">
+<sound tempo="114"/>
+<note id="ht-860-6310808-6335803"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-863-6348747-6361869"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-865-6361594-6373214"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-866-6374318-6385734"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-868-6386838-6399960"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-870-6399393-6412515"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="64">
+<sound tempo="114"/>
+<note id="ht-872-6411741-6423676"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-873-6424780-6437902"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-875-6437522-6450644"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-877-6449691-6456876"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-878-6456088-6463273"><pitch><step>B</step><octave>3</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-880-6462452-6487448"><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-883-6500165-6513286"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="65">
+<sound tempo="114"/>
+<note id="ht-885-6513036-6538031"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-888-6538262-6551384"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-890-6550999-6562361"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-892-6563465-6576586"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-894-6576257-6589379"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-896-6588894-6600179"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-898-6601283-6614405"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="66">
+<sound tempo="114"/>
+<note id="ht-900-6614055-6627177"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-902-6627017-6640138"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-904-6639368-6652490"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-906-6651910-6676141"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-909-6677245-6702241"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-912-6702734-6715856"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="67">
+<sound tempo="114"/>
+<note id="ht-914-6714927-6739922"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-917-6740538-6753659"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-919-6753176-6764853"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-921-6765957-6779078"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-923-6778039-6791161"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-925-6790916-6802641"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-927-6803745-6816867"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="68">
+<sound tempo="114"/>
+<note id="ht-929-6815947-6853195"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-933-6854316-6879312"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-936-6879623-6904619"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-939-6904439-6917561"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="69">
+<sound tempo="114"/>
+<note id="ht-941-6917075-6978323"><pitch><step>E</step><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note id="ht-947-6980518-6992133"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-949-6993237-7018233"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="70">
+<sound tempo="114"/>
+<note id="ht-952-7018546-7055794"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-956-7056392-7093640"><pitch><step>D</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-960-7093861-7106983"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-962-7106577-7119698"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="71">
+<sound tempo="114"/>
+<note id="ht-964-7119315-7132437"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-966-7131843-7143431"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-968-7144535-7156082"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-970-7157186-7170308"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-972-7169919-7183040"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-974-7182677-7193956"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-976-7195060-7206963"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-978-7208067-7221189"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="72">
+<sound tempo="112"/>
+<note id="ht-980-7220570-7233929"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-982-7233401-7246760"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-984-7246275-7251650"><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-985-7252754-7260057"><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><type>16th</type></note>
+<note id="ht-987-7259317-7297285"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="73">
+<sound tempo="114"/>
+<note id="ht-994-7323769-7360454"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-993-7323337-7353577"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-999-7361558-7386553"><pitch><step>E</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-998-7361126-7381073"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1004-7386616-7411611"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1003-7386184-7406132"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1007-7412117-7422981"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="74">
+<sound tempo="114"/>
+<note id="ht-1011-7424517-7436053"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1008-7424085-7434059"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1013-7437157-7450279"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1015-7449691-7462813"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1018-7462266-7499514"><pitch><step>D</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1016-7461834-7492074"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1023-7500593-7513715"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1025-7512842-7525964"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="75">
+<sound tempo="114"/>
+<note id="ht-1029-7525693-7537225"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1027-7525261-7535235"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1031-7538329-7551451"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1033-7550980-7564102"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1036-7563639-7612887"><pitch><step>D</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1035-7563207-7603527"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1042-7613772-7626893"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="76">
+<sound tempo="114"/>
+<note id="ht-1046-7626638-7639760"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1043-7626206-7636180"><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1048-7639434-7652556"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1050-7651729-7664851"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1053-7664293-7725541"><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note id="ht-1052-7663861-7714261"><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="77">
+<sound tempo="114"/>
+<note id="ht-1061-7727430-7764678"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1059-7726998-7757238"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1067-7765837-7815085"><pitch><step>E</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1066-7765405-7805725"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1073-7816190-7827471"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="78">
+<sound tempo="114"/>
+<note id="ht-1077-7829007-7842129"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1075-7828575-7838549"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1079-7841114-7854236"><pitch><step>G</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1081-7854272-7867394"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1084-7866413-7903661"><pitch><step>E</step><octave>5</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1082-7865981-7896221"><chord/><pitch><step>B</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1090-7917190-7930312"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="79">
+<sound tempo="114"/>
+<note id="ht-1094-7930018-7943140"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1092-7929586-7939560"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1096-7942333-7953828"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1098-7954932-7968054"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1101-7967903-7992898"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1100-7967471-7987419"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1105-7992958-8006080"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1108-8005873-8029747"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1107-8005441-8025388"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="80">
+<sound tempo="112"/>
+<note id="ht-1113-8030851-8044210"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1111-8030419-8040592"><chord/><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1116-8043989-8130917"><pitch><step>A</step><octave>4</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note id="ht-1115-8043557-8115528"><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="81">
+<sound tempo="114"/>
+<note id="ht-1125-8133741-8170987"><pitch><step>E</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1124-8133309-8163549"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1131-8172091-8197086"><pitch><step>E</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1130-8171659-8191607"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1136-8196942-8221938"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1134-8196510-8216458"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1139-8222088-8233640"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="82">
+<sound tempo="114"/>
+<note id="ht-1143-8235176-8246288"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1141-8234744-8244718"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1145-8247392-8260514"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1147-8260379-8273501"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1150-8272925-8310173"><pitch><step>D</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1149-8272493-8302733"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1155-8310835-8323956"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1157-8323563-8336685"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="83">
+<sound tempo="114"/>
+<note id="ht-1161-8336196-8347399"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1159-8335764-8345738"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1163-8348503-8361624"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1165-8361084-8374206"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1168-8373806-8423054"><pitch><step>D</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1166-8373374-8413694"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1174-8424605-8437726"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="84">
+<sound tempo="114"/>
+<note id="ht-1177-8436888-8450009"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1175-8436456-8446430"><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1180-8449731-8462853"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1182-8462644-8475766"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1185-8474863-8536111"><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note id="ht-1184-8474431-8524831"><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>16</duration><tie type="start"/><type>half</type><notations><tied type="start"/></notations></note>
+<note><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="85">
+<sound tempo="114"/>
+<note id="ht-1194-8537989-8575237"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1191-8537557-8567797"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1199-8576075-8625323"><pitch><step>E</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1198-8575643-8615963"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1205-8626773-8637499"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="86">
+<sound tempo="114"/>
+<note id="ht-1209-8639035-8652156"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1206-8638603-8648576"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1211-8652105-8665227"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1213-8664431-8677552"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1216-8677121-8714369"><pitch><step>E</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1215-8676689-8706929"><chord/><pitch><step>B</step><octave>3</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1222-8727669-8740791"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="87">
+<sound tempo="114"/>
+<note id="ht-1226-8740459-8753581"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1224-8740027-8750001"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1228-8752854-8764548"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1230-8765652-8778774"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1233-8778145-8803140"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1232-8777713-8797661"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1237-8803249-8816371"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1240-8815781-8840255"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1238-8815349-8835296"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="88">
+<sound tempo="112"/>
+<note id="ht-1245-8841359-8854718"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1243-8840927-8851100"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1248-8854336-8941264"><pitch><step>A</step><octave>3</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note id="ht-1247-8853904-8925875"><chord/><pitch><step>E</step><octave>3</octave></pitch><duration>24</duration><tie type="start"/><type>half</type><dot/><notations><tied type="start"/></notations></note>
+<note><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<note><chord/><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="89">
+<sound tempo="111"/>
+<note id="ht-1256-8944302-8982259"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1259-8983363-8996805"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1261-8996239-9021876"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1263-9022145-9035588"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1264-9034917-9048359"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="90">
+<sound tempo="111"/>
+<note id="ht-1266-9048082-9061525"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1267-9061241-9074684"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1269-9073951-9087393"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1271-9086825-9100267"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1273-9099929-9125567"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1275-9125786-9151423"><pitch><step>A</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="91">
+<sound tempo="111"/>
+<note id="ht-1277-9152153-9189528"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1280-9190632-9204074"><pitch><step>E</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1282-9203809-9229447"><pitch><step>D</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1284-9230039-9243481"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1285-9242882-9256324"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="92">
+<sound tempo="111"/>
+<note id="ht-1287-9255560-9269003"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1288-9268828-9282270"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1290-9281924-9295367"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1292-9294509-9332730"><pitch><step>B</step><octave>4</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1295-9333753-9347195"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1296-9346564-9360007"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="93">
+<sound tempo="111"/>
+<note id="ht-1298-9359795-9398016"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1301-9398503-9436724"><pitch><step>E</step><octave>5</octave></pitch><duration>12</duration><type>quarter</type><dot/></note>
+<note id="ht-1304-9437571-9451013"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1305-9450132-9463574"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="94">
+<sound tempo="111"/>
+<note id="ht-1307-9463508-9476951"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1308-9476380-9489823"><pitch><step>G</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1310-9489426-9502869"><pitch><step>F</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1312-9502109-9527746"><pitch><step>E</step><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1314-9527923-9541366"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1316-9541036-9554479"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1317-9554028-9567471"><pitch><step>B</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="95">
+<sound tempo="106"/>
+<note id="ht-1319-9566856-9580908"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1320-9580647-9593170"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1322-9594274-9608326"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1324-9608080-9634936"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1326-9635066-9649118"><pitch><step>D</step><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1328-9648694-9662746"><pitch><step>C</step><alter>1</alter><octave>5</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1329-9662330-9675127"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="96">
+<sound tempo="88"/>
+<note id="ht-1331-9676231-9739830"><pitch><step>A</step><octave>4</octave></pitch><duration>16</duration><type>half</type></note>
+<note id="ht-1335-9741529-9758201"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1336-9757932-9774604"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1338-9774652-9791324"><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1339-9791145-9807817"><pitch><step>A</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="97">
+<sound tempo="88"/>
+<note id="ht-1347-9822834-9979506"><pitch><step>D</step><octave>5</octave></pitch><duration>32</duration><type>whole</type></note>
+<note id="ht-1346-9820530-9979506"><chord/><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>32</duration><type>whole</type></note>
+<note id="ht-1345-9818226-9979506"><chord/><pitch><step>D</step><octave>4</octave></pitch><duration>32</duration><type>whole</type></note>
+<note id="ht-1344-9815922-9979506"><chord/><pitch><step>A</step><octave>3</octave></pitch><duration>32</duration><type>whole</type></note>
+</measure></part>
+<part id="P2"><measure number="1">
+<attributes><divisions>8</divisions><key><fifths>2</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>F</sign><line>4</line></clef></attributes>
+<note id="ht-0-10916-53468"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-2-37060-58077"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-4-62921-83937"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-6-75886-96902"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-7-88800-109816"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="2">
+<note id="ht-10-114689-157241"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-13-140866-161882"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-16-166691-187707"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-18-179856-200873"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-19-192483-213500"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="3">
+<note id="ht-21-218651-261202"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-23-231451-252467"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-24-244564-265580"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-25-257377-278393"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-27-270655-291671"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-29-283300-304317"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-30-296480-317496"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-32-309445-321251"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="4">
+<note id="ht-34-322375-364927"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-36-335543-356559"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-38-348336-369352"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-40-361303-382319"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-42-374474-395490"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-43-387146-408162"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-44-400196-421213"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-46-413070-424876"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="5">
+<note id="ht-48-426272-468823"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-50-438991-460007"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-51-452002-473018"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-52-465063-486080"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-54-478116-499132"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-55-490850-511866"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-56-503991-525007"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-58-517069-528874"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="6">
+<note id="ht-60-529913-572465"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-62-542775-563791"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-64-556084-577100"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-66-568880-589896"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-68-581765-602782"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-69-594691-615708"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-71-607643-628659"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-73-620612-632417"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="7">
+<note id="ht-75-633691-676242"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-77-646775-667791"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-79-659697-680714"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-81-672755-693771"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-83-685612-706629"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-84-698656-719672"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-86-711504-732521"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-88-724701-736506"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="8">
+<note id="ht-90-737636-781038"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-92-750781-772218"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-93-764149-785586"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-94-777353-798790"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-95-790359-811796"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-97-803593-825030"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-99-817003-838440"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="9">
+<note id="ht-102-843432-884864"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-105-856020-876483"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-106-868492-888955"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-107-881355-901819"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-110-893797-914260"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-111-906623-927086"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-114-919298-939761"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-115-931749-943243"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="10">
+<note id="ht-117-944252-985683"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-120-956902-977365"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-122-969747-990210"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-124-982319-1002782"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-127-994949-1015412"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-128-1007699-1028162"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-129-1020237-1040700"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-131-1033036-1044531"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="11">
+<note id="ht-133-1045624-1087056"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-136-1058228-1078691"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-138-1070781-1091244"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-140-1083242-1103705"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-143-1096004-1116467"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-144-1108663-1129126"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-145-1121239-1141702"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-146-1133974-1145469"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="12">
+<note id="ht-149-1146496-1187927"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-151-1159245-1179709"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-153-1171764-1192227"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-155-1184258-1204721"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-158-1197186-1217649"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-159-1209790-1230253"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-160-1222371-1242835"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-161-1234969-1246464"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="13">
+<note id="ht-162-1247536-1288968"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-165-1260293-1280756"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-166-1272741-1293205"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-167-1285414-1305877"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-170-1298148-1318611"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-171-1310679-1331142"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-172-1323434-1343897"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-173-1336106-1347601"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="14">
+<note id="ht-176-1348608-1390040"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-178-1361271-1381735"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-180-1373745-1394208"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-183-1386518-1406981"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-185-1399207-1419671"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-186-1411719-1432182"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-187-1424259-1444722"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-188-1437088-1448583"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="15">
+<note id="ht-190-1449538-1490969"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-193-1462232-1482696"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-195-1474933-1495397"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-197-1487481-1507944"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-200-1500042-1520506"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-201-1512932-1533395"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-203-1525360-1545823"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-206-1538162-1549657"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="16">
+<note id="ht-207-1550882-1593142"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-211-1563751-1584624"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-213-1576489-1597362"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-214-1589248-1610121"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-215-1602392-1623264"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-216-1614996-1635868"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-217-1627876-1648748"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="17">
+<note id="ht-221-1654260-1672450"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-219-1653825-1695257"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-222-1666489-1686952"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-223-1679075-1699538"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-224-1691631-1712094"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-227-1704286-1724749"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-228-1704786-1722976"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-229-1716836-1737299"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-232-1729774-1750237"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-233-1742357-1753852"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="18">
+<note id="ht-237-1755313-1766257"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-235-1754693-1796124"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-239-1767361-1787824"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-241-1780122-1800585"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-243-1792643-1813106"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-246-1805456-1825919"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-247-1805839-1824028"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-248-1818164-1838627"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-249-1830795-1851258"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-251-1843206-1854701"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="19">
+<note id="ht-254-1856365-1874555"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-253-1856071-1897503"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-257-1868548-1889011"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-259-1881354-1901817"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-261-1893672-1914135"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-264-1906535-1926998"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-265-1906892-1925081"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-266-1919196-1939659"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-267-1931809-1952273"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-268-1944214-1955709"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="20">
+<note id="ht-272-1957418-1968477"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-270-1957118-1998549"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-274-1969581-1990044"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-276-1982116-2002579"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-278-1994697-2015160"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-281-2007493-2027956"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-282-2007944-2026134"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-283-2019999-2040463"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-284-2032637-2053100"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-285-2045224-2056719"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="21">
+<note id="ht-288-2058471-2076660"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-286-2058103-2099534"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-290-2070799-2091262"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-291-2083174-2103637"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-292-2095748-2116211"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-295-2108744-2129207"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-296-2108997-2127186"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-297-2121157-2141620"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-298-2133710-2154173"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-299-2146531-2158026"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="22">
+<note id="ht-303-2159523-2170470"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-301-2159177-2200608"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-305-2171574-2192037"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-307-2184525-2204989"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-309-2196885-2217348"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-312-2209773-2230236"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-313-2210050-2228239"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-314-2222189-2242652"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-315-2235016-2255479"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-316-2247513-2259008"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="23">
+<note id="ht-321-2260576-2278765"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-319-2260146-2301578"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-322-2272911-2293375"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-324-2285292-2305755"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-327-2298140-2318603"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-329-2310624-2331087"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-330-2311102-2329292"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-331-2323474-2343938"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-333-2335837-2356300"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-336-2348390-2359884"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="24">
+<note id="ht-339-2361628-2373009"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-337-2361279-2403540"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-341-2374113-2394986"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-344-2386824-2407696"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-345-2400035-2420908"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-346-2412751-2433623"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-347-2413165-2431719"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-348-2425442-2446314"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-349-2438385-2459258"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="25">
+<note id="ht-350-2464226-2505658"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-351-2489417-2509881"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-353-2502155-2522619"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-354-2514902-2535365"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-357-2540077-2560540"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-358-2552555-2564050"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="26">
+<note id="ht-360-2565149-2606580"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-362-2590676-2611140"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-363-2603379-2623842"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-365-2616010-2636473"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-368-2641284-2661747"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-370-2653619-2665114"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="27">
+<note id="ht-371-2666535-2707966"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-373-2691601-2712064"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-375-2704324-2724787"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-377-2716934-2737397"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-380-2742271-2762734"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-381-2754670-2766165"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="28">
+<note id="ht-383-2767407-2808839"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-386-2792676-2813139"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-387-2805385-2825848"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-389-2817887-2838350"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-391-2843226-2863689"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-392-2855845-2867340"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="29">
+<note id="ht-394-2868427-2909859"><pitch><step>E</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-396-2893894-2914357"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-398-2906268-2926731"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-401-2918880-2939343"><pitch><step>G</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-403-2944284-2964747"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-404-2956845-2968340"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="30">
+<note id="ht-405-2969582-3011014"><pitch><step>E</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-408-2994886-3015350"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-410-3007290-3027753"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-413-3019874-3040337"><pitch><step>G</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-415-3045180-3065643"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-416-3058057-3069552"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="31">
+<note id="ht-417-3070750-3112181"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-419-3095913-3116377"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-420-3108407-3128870"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-422-3120938-3141401"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-426-3146435-3166898"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-427-3159130-3170625"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="32">
+<note id="ht-429-3171468-3212899"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-432-3197080-3217544"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-434-3209454-3229917"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-437-3222202-3242665"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-439-3247428-3267891"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-440-3260093-3271588"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="33">
+<note id="ht-441-3272558-3313989"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-442-3285256-3305719"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-443-3297877-3318341"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-445-3310425-3330888"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-447-3323385-3343848"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-449-3335898-3356361"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-450-3348298-3368761"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-451-3361257-3372752"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="34">
+<note id="ht-453-3373775-3415207"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-455-3386467-3406930"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-457-3398975-3419439"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-459-3411523-3431987"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-461-3424220-3444683"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-463-3436765-3457228"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-465-3449411-3469874"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-466-3462126-3473621"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="35">
+<note id="ht-467-3474921-3516352"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-469-3487585-3508048"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-470-3499970-3520433"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-472-3512518-3532981"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-474-3525297-3545760"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-475-3538010-3558473"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-477-3550717-3571180"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-479-3563152-3574647"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="36">
+<note id="ht-481-3575841-3617272"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-483-3588466-3608929"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-485-3601302-3621766"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-487-3613755-3634218"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-489-3626377-3646840"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-491-3639183-3659647"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-492-3651455-3671918"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-494-3664435-3675930"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="37">
+<note id="ht-495-3676834-3718265"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-497-3689439-3709902"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-499-3702338-3722802"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-501-3714969-3735432"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-503-3727486-3747950"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-504-3739899-3760362"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-506-3752703-3773166"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-508-3765444-3776939"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="38">
+<note id="ht-510-3777798-3819230"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-512-3790689-3811152"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-514-3803395-3823859"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-516-3815796-3836259"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-518-3828601-3849065"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-519-3841001-3861464"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-521-3853795-3874258"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-523-3866241-3877736"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="39">
+<note id="ht-525-3878885-3920316"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-527-3891636-3912099"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-528-3904428-3924891"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-530-3916764-3937227"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-532-3929571-3950035"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-533-3942092-3962556"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-535-3954854-3975317"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-537-3967375-3978870"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="40">
+<note id="ht-539-3979965-4022225"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-541-3992967-4013840"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-543-4006005-4026877"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-545-4018528-4039401"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-547-4031570-4052442"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-548-4044599-4065471"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-549-4057178-4078050"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="41">
+<note id="ht-552-4083565-4101755"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-550-4083282-4124714"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-554-4095642-4116106"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-555-4108463-4128926"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-556-4121154-4141617"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-559-4133716-4154179"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-560-4134092-4152281"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-561-4146455-4166918"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-564-4158827-4179290"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-565-4171421-4182916"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="42">
+<note id="ht-569-4184618-4195640"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-567-4184164-4225595"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-571-4196744-4217207"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-573-4209528-4229991"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-575-4222003-4242466"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-578-4234574-4255037"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-579-4235144-4253334"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-580-4247217-4267680"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-581-4260044-4280507"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-583-4272705-4284200"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="43">
+<note id="ht-587-4285671-4303860"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-585-4285193-4326625"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-589-4297702-4318165"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-591-4310589-4331053"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-593-4323076-4343539"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-596-4335843-4356306"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-597-4336197-4354386"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-598-4348327-4368790"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-599-4361196-4381659"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-600-4373660-4385155"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="44">
+<note id="ht-603-4386723-4397674"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-602-4386358-4427790"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-606-4398778-4419241"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-608-4411726-4432190"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-611-4424329-4444793"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-613-4436802-4457265"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-614-4437250-4455439"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-615-4449295-4469758"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-616-4461960-4482423"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-617-4474622-4486117"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="45">
+<note id="ht-620-4487776-4505965"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-618-4487292-4528724"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-622-4499895-4520358"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-623-4512586-4533049"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-624-4525167-4545630"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-627-4537927-4558390"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-628-4538302-4556492"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-629-4550614-4571077"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-630-4563137-4583601"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-631-4575743-4587237"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="46">
+<note id="ht-635-4588828-4599877"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-633-4588264-4629696"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-637-4600981-4621445"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-639-4613792-4634255"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-641-4626196-4646659"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-644-4638866-4659329"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-645-4639355-4657544"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-646-4651635-4672098"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-647-4664256-4684719"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-648-4676633-4688128"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="47">
+<note id="ht-652-4689881-4708071"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-650-4689416-4730848"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-654-4702165-4722628"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-656-4714675-4735138"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-659-4727473-4747936"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-661-4739841-4760304"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-662-4740407-4758597"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-663-4752444-4772907"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-665-4765259-4785722"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-668-4777810-4789305"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="48">
+<note id="ht-671-4790934-4802281"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-669-4790370-4832630"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-673-4803385-4824257"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-676-4816078-4836951"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-677-4829213-4850086"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-678-4841867-4862740"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-679-4842471-4861024"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-680-4855112-4875984"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-681-4867803-4888676"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="49">
+<note id="ht-682-4893705-4935136"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-684-4906266-4926729"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-685-4918774-4939237"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-686-4931314-4951777"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-688-4944107-4964571"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-690-4956578-4977042"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-691-4969542-4990005"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-693-4982054-4993549"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="50">
+<note id="ht-695-4994736-5036168"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-697-5007409-5027872"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-699-5019776-5040239"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-701-5032535-5052998"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-703-5045238-5065701"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-705-5057706-5078170"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-706-5070367-5090830"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-708-5083200-5094695"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="51">
+<note id="ht-709-5095595-5137026"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-711-5108421-5128885"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-712-5121102-5141565"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-713-5133559-5154022"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-715-5146041-5166505"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-717-5158939-5179402"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-718-5171387-5191850"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-720-5184171-5195665"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="52">
+<note id="ht-722-5196794-5238226"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-724-5209495-5229958"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-726-5222118-5242581"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-728-5234561-5255024"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-730-5247113-5267576"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-731-5259731-5280194"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-732-5272455-5292918"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-734-5285256-5296751"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="53">
+<note id="ht-736-5297627-5339059"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-738-5310579-5331042"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-739-5323160-5343623"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-740-5335646-5356109"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-742-5348201-5368664"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-743-5361135-5381598"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-744-5373617-5394080"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-746-5386083-5397577"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="54">
+<note id="ht-748-5398727-5440159"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-750-5411358-5431821"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-752-5423953-5444417"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-754-5436860-5457323"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-756-5449275-5469738"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-757-5461887-5482350"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-759-5474509-5494972"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-761-5487335-5498830"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="55">
+<note id="ht-763-5499796-5541228"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-765-5512646-5533109"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-767-5525086-5545549"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-769-5537832-5558296"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-771-5550326-5570789"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-772-5563227-5583690"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-774-5575696-5596159"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-776-5588235-5599730"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="56">
+<note id="ht-778-5601123-5643383"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-780-5613656-5634528"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-781-5626571-5647443"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-782-5639566-5660438"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-783-5652444-5673316"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-785-5665186-5686058"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-787-5678173-5699045"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="57">
+<note id="ht-790-5704139-5745571"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-792-5729172-5749635"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-794-5742096-5762559"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-795-5754401-5774864"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-797-5779802-5800265"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-799-5792500-5803995"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="58">
+<note id="ht-800-5804958-5846390"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-802-5830461-5850924"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-804-5842848-5863311"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-806-5855712-5876175"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-809-5880967-5901430"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-811-5893377-5904872"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="59">
+<note id="ht-812-5906090-5947522"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-814-5931520-5951983"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-816-5944072-5964535"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-817-5956760-5977223"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-819-5981838-6002301"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-821-5994373-6005868"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="60">
+<note id="ht-823-6007177-6048609"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-825-6032477-6052940"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-827-6045038-6065501"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-829-6057647-6078110"><pitch><step>D</step><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-832-6082832-6103295"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-834-6095599-6107094"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="61">
+<note id="ht-835-6108094-6149526"><pitch><step>E</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-837-6133355-6153818"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-839-6146027-6166490"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-841-6158605-6179068"><pitch><step>G</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-844-6183848-6204311"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-846-6196520-6208015"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="62">
+<note id="ht-847-6209261-6250692"><pitch><step>E</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-850-6234724-6255187"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-852-6247092-6267555"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-855-6259678-6280141"><pitch><step>G</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-857-6285066-6305529"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-858-6297645-6309139"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="63">
+<note id="ht-859-6310174-6351605"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-861-6335582-6356045"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-862-6348131-6368594"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-864-6360699-6381162"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-867-6386176-6406639"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-869-6398672-6410167"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="64">
+<note id="ht-871-6411415-6452847"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-874-6436608-6457071"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-876-6449163-6469626"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-879-6461730-6482194"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-881-6487133-6507596"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-882-6499697-6511192"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="65">
+<note id="ht-884-6512460-6553891"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-886-6525032-6545495"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-887-6537752-6558215"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-889-6550302-6570765"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-891-6562951-6583414"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-893-6575590-6596053"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-895-6588184-6608647"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-897-6601023-6612518"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="66">
+<note id="ht-899-6613551-6654982"><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-901-6626253-6646716"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-903-6638580-6659043"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-905-6651214-6671677"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-907-6663883-6684346"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-908-6676669-6697132"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-910-6689230-6709693"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-911-6701982-6713477"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="67">
+<note id="ht-913-6714669-6756100"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-915-6726984-6747447"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-916-6739847-6760310"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-918-6752305-6772768"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-920-6765227-6785691"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-922-6777847-6798310"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-924-6790441-6810905"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-926-6802901-6814396"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="68">
+<note id="ht-928-6815555-6856987"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-930-6828127-6848590"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-931-6840961-6861424"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-932-6853372-6873835"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-934-6865950-6886413"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-935-6878908-6899371"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-937-6891321-6911784"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-938-6904065-6915560"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="69">
+<note id="ht-940-6916674-6958106"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-942-6929347-6949810"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-943-6941762-6962225"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-944-6954557-6975020"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-945-6967077-6987540"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-946-6979879-7000342"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-948-6992516-7012979"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-950-7005183-7016678"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="70">
+<note id="ht-951-7017699-7059131"><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-953-7030427-7050890"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-954-7042902-7063365"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-955-7055416-7075879"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-957-7068270-7088733"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-958-7080971-7101434"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-959-7093589-7114052"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-961-7106283-7117778"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="71">
+<note id="ht-963-7118626-7160057"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-965-7131269-7151732"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-967-7144132-7164595"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-969-7156646-7177109"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-971-7169166-7189629"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-973-7181946-7202409"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-975-7194580-7215044"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-977-7207280-7218775"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="72">
+<note id="ht-979-7219861-7262121"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-981-7232599-7253471"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-983-7245455-7266328"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-986-7258386-7279258"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-988-7271502-7292374"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-989-7284255-7305127"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-990-7297188-7318061"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="73">
+<note id="ht-992-7323313-7341502"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-991-7322839-7364270"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-995-7335587-7356050"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-996-7348015-7368478"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-997-7360889-7381352"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1000-7373502-7393965"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1001-7373839-7392028"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1002-7385942-7406405"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1005-7398860-7419323"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1006-7411314-7422808"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="74">
+<note id="ht-1010-7424365-7435329"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1009-7424099-7465531"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1012-7436433-7456896"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1014-7449165-7469628"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1017-7461865-7482328"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1019-7474355-7494818"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1020-7474892-7493081"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1021-7487105-7507568"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1022-7499630-7520093"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1024-7512212-7523707"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="75">
+<note id="ht-1028-7525418-7543607"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1026-7524901-7566332"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1030-7537691-7558154"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1032-7550327-7570790"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1034-7563021-7583484"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1037-7575519-7595983"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1038-7575944-7594134"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1039-7588239-7608702"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1040-7600585-7621049"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1041-7613592-7625086"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="76">
+<note id="ht-1045-7626471-7637472"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1044-7626218-7667650"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1047-7638576-7659040"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1049-7651132-7671596"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1051-7663745-7684208"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1054-7676708-7697171"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1055-7676997-7695186"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1056-7689252-7709716"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1057-7701964-7722427"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1058-7714585-7726080"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="77">
+<note id="ht-1062-7727523-7745713"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1060-7727182-7768614"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1063-7739824-7760288"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1064-7752423-7772886"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1065-7765044-7785507"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1068-7777689-7798152"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1069-7778050-7796239"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1070-7790212-7810675"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1071-7802949-7823412"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1072-7815596-7827090"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="78">
+<note id="ht-1076-7828576-7839752"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1074-7827961-7869393"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1078-7840856-7861319"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1080-7853387-7873851"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1083-7866157-7886620"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1085-7878795-7899258"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1086-7879102-7897292"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1087-7891349-7911812"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1088-7904046-7924509"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1089-7916563-7928057"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="79">
+<note id="ht-1093-7929628-7947818"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1091-7929158-7970589"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1095-7941659-7962123"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1097-7954578-7975041"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1099-7967059-7987522"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1102-7979810-8000273"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1103-7980155-7998344"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1104-7992179-8012642"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1106-8004912-8025376"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1109-8017528-8029023"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="80">
+<note id="ht-1112-8030681-8042066"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1110-8030397-8072657"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1114-8043170-8064042"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1117-8055920-8076793"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1118-8068934-8089807"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1119-8081674-8102546"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1120-8082218-8100771"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1121-8094715-8115588"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1122-8107428-8128300"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="81">
+<note id="ht-1126-8133755-8151944"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1123-8133304-8174735"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1127-8145798-8166262"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1128-8158515-8178978"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1129-8171385-8191849"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1132-8184008-8204471"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1133-8184281-8202471"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1135-8196644-8217107"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1137-8209014-8229477"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1138-8221887-8233382"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="82">
+<note id="ht-1142-8234807-8246086"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1140-8234218-8275650"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1144-8247190-8267653"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1146-8259469-8279932"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1148-8272390-8292854"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1151-8284849-8305312"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1152-8285334-8303523"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1153-8297505-8317968"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1154-8310175-8330638"><pitch><step>D</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1156-8322774-8334269"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="83">
+<note id="ht-1160-8335860-8354050"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1158-8335434-8376866"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1162-8348173-8368636"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1164-8360879-8381342"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1167-8373479-8393942"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1169-8385823-8406286"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1170-8386386-8404576"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1171-8398715-8419178"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1172-8411273-8431736"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1173-8423818-8435313"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="84">
+<note id="ht-1178-8436913-8448170"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1176-8436553-8477984"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1179-8449274-8469737"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1181-8461833-8482297"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1183-8474406-8494869"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1186-8487147-8507610"><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1187-8487439-8505628"><chord/><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1188-8499512-8519975"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1189-8512159-8532622"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1190-8524921-8536416"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="85">
+<note id="ht-1193-8537965-8556155"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1192-8537641-8579072"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1195-8550075-8570538"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1196-8562810-8583274"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1197-8575530-8595993"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1200-8588076-8608540"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1201-8588492-8606681"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1202-8600877-8621340"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1203-8613184-8633647"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1204-8625806-8637301"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="86">
+<note id="ht-1208-8639018-8650138"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1207-8638721-8680153"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1210-8651242-8671705"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1212-8663758-8684221"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1214-8676513-8696976"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1217-8689002-8709465"><pitch><step>B</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1218-8689544-8707734"><chord/><pitch><step>E</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1219-8701848-8722311"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1220-8714509-8734972"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1221-8727110-8738605"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="87">
+<note id="ht-1225-8740071-8758260"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1223-8739525-8780956"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1227-8752285-8772748"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1229-8764832-8785296"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1231-8777516-8797979"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1234-8790092-8810555"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1235-8790597-8808786"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1236-8802616-8823079"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1239-8815552-8836015"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1241-8828050-8839544"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+</measure>
+<measure number="88">
+<note id="ht-1244-8841123-8852642"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1242-8840605-8882865"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1246-8853746-8874618"><pitch><step>A</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1249-8866361-8887233"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1250-8879176-8900048"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1251-8892138-8913010"><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1252-8892660-8911213"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1253-8905115-8925987"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1254-8918140-8939012"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="89">
+<note id="ht-1255-8943787-8986338"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1257-8969633-8990649"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1258-8982558-9003574"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1260-8995647-9016663"><pitch><step>D</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1262-9021459-9042476"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="90">
+<note id="ht-1265-9047485-9090036"><pitch><step>D</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1268-9073530-9094547"><pitch><step>A</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1270-9086357-9107373"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1272-9099416-9120432"><pitch><step>D</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1274-9125395-9146411"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="91">
+<note id="ht-1276-9151197-9193748"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1278-9177430-9198446"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1279-9190376-9211392"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1281-9203373-9224389"><pitch><step>B</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1283-9229091-9250108"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="92">
+<note id="ht-1286-9255038-9297590"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1289-9281058-9302074"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1291-9293876-9314892"><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1293-9307133-9328149"><pitch><step>B</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1294-9333081-9354097"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="93">
+<note id="ht-1297-9358967-9401518"><pitch><step>E</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1299-9384907-9405923"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1300-9397830-9418846"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1302-9410890-9431907"><pitch><step>E</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1303-9436624-9457640"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="94">
+<note id="ht-1306-9462693-9505244"><pitch><step>E</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1309-9488520-9509537"><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1311-9501473-9522489"><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1313-9514459-9535475"><pitch><step>E</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1315-9540655-9561671"><pitch><step>B</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="95">
+<note id="ht-1318-9566572-9611251"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1321-9593776-9615843"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1323-9607370-9629437"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1325-9620779-9642847"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1327-9648331-9670398"><pitch><step>E</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="96">
+<note id="ht-1330-9675485-9729304"><pitch><step>A</step><octave>2</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1332-9708144-9734726"><pitch><step>E</step><octave>3</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1333-9724566-9751147"><pitch><step>C</step><alter>1</alter><octave>4</octave></pitch><duration>4</duration><type>eighth</type></note>
+<note id="ht-1334-9741225-9767806"><pitch><step>A</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+<note id="ht-1337-9773981-9800562"><pitch><step>E</step><octave>3</octave></pitch><duration>8</duration><type>quarter</type></note>
+</measure>
+<measure number="97">
+<note id="ht-1343-9813618-9979506"><pitch><step>F</step><alter>1</alter><octave>3</octave></pitch><duration>32</duration><type>whole</type></note>
+<note id="ht-1342-9811314-9979506"><chord/><pitch><step>D</step><octave>3</octave></pitch><duration>32</duration><type>whole</type></note>
+<note id="ht-1341-9809010-9979506"><chord/><pitch><step>A</step><octave>2</octave></pitch><duration>32</duration><type>whole</type></note>
+<note id="ht-1340-9806706-9979506"><chord/><pitch><step>D</step><octave>2</octave></pitch><duration>32</duration><type>whole</type></note>
+</measure></part>
+</score-partwise>
