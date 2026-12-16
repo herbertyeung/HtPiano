@@ -1,0 +1,7 @@
+Meta Nylon Guitar - Meta Creative Audio
+https://github.com/facebookincubator/Meta-open-sound/tree/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-nylon-guitar
+CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+
+HtPiano uses 44 first-position fingerstyle samples (Vel01Finger, E2 to B5).
+Adaptations include onset trimming, tuning, filtering, gain adjustment,
+24 kHz mono PCM16 conversion and short fades. Maximum length is four seconds.
