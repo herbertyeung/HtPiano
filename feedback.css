@@ -19,12 +19,12 @@ footer .feedbackOpen {position:absolute;right:2vw;bottom:6px}
 #feedbackDialog h2 {color:#f0f6ff;font-size:18px}
 #feedbackDialog .dismiss {font-size:23px}
 #feedbackDialog fieldset {border:0;margin:0;padding:0;min-width:0}
-#feedbackDialog legend {font-size:13px;margin:10px 0 6px}
+#feedbackDialog .categoryLabel {font-size:13px;margin:10px 0 6px}
 #feedbackDialog .kinds {display:flex;gap:4px;background:#081320;padding:4px;border-radius:10px}
 #feedbackDialog .kinds label {position:relative;flex:1 0 auto;cursor:pointer}
 #feedbackDialog .kinds input {position:absolute;opacity:0;width:1px}
 #feedbackDialog .kinds span {width:100%;padding:9px 2px;text-align:center;border-radius:7px;color:#c1d2e6;font-size:13px}
-#feedbackDialog input:checked+span {background:#18443f;color:var(--mint)}
+#feedbackDialog .kinds input:checked+span {background:#18443f;color:var(--mint)}
 #feedbackDialog input:focus-visible+span {outline:2px solid var(--mint)}
 #feedbackDialog fieldset>label {display:block;margin:16px 0 0;font-size:13px}
 #feedbackDialog :is(textarea,input[type=email]) {
@@ -37,3 +37,21 @@ footer .feedbackOpen {position:absolute;right:2vw;bottom:6px}
 #feedbackDialog .send:hover {background:#a0f5e4}
 #feedbackDialog p {color:var(--mint);line-height:1.6}
 @media(max-width:420px){#feedbackDialog {padding:12px 15px 18px} #feedbackDialog :is(textarea,input[type=email]) {font-size:16px}}
+#feedbackDialog .rating {margin:6px 0 12px}
+#feedbackDialog .ratingTitle {display:flex;align-items:center;gap:6px;height:28px;font-size:13px}
+#feedbackDialog output {margin-left:auto;color:#ffda93;font-variant-numeric:tabular-nums}
+#feedbackDialog .clearRating {min-width:28px;min-height:28px;color:#b3c6dd;font-size:18px}
+#feedbackDialog .stars {position:relative;display:flex;justify-content:center;gap:clamp(1px,1vw,10px);padding:5px 0 8px}
+#feedbackDialog .stars label {position:relative;width:clamp(46px,13vw,54px);height:48px;cursor:pointer;touch-action:manipulation}
+#feedbackDialog .stars input {position:absolute;width:100%;height:100%;opacity:0;margin:0}
+#feedbackDialog .stars svg {width:35px;height:35px;stroke:#7891ad;stroke-width:1.5;fill:#1c2b40;transition:fill .14s,stroke .14s;pointer-events:none}
+#feedbackDialog .stars .facet {stroke:none;fill:white;opacity:.1}
+#feedbackDialog .stars .lit svg {stroke:#ffe4a0;fill:#ffbf54;filter:drop-shadow(0 0 7px #ffac3f4d)}
+#feedbackDialog .lit .facet {opacity:.55}
+#feedbackDialog .stars input:focus-visible+svg {outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+#feedbackDialog .mote {position:absolute;pointer-events:none;opacity:0;color:#ffdf88;font-size:12px;line-height:1}
+#feedbackDialog .mote:nth-child(3n) {font-size:17px;color:#8fffe0}
+#feedbackDialog .mote:nth-child(4n) {color:#b7daff;font-size:9px}
+#feedbackDialog .wave {inset:3px 5%;border:1px solid #ffe3a0;border-radius:50%;box-shadow:0 0 12px #ffd2775c}
+@media(prefers-reduced-motion:reduce){#feedbackDialog .stars svg {transition:none}}
+@media(max-height:650px){#feedbackDialog textarea {height:86px} #feedbackDialog .stars {padding:0}}
