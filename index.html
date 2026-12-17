@@ -7,8 +7,8 @@
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
 
-  <script type="module" crossorigin src="/assets/index-take-metronome-v3.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DtmLp9e9.css">
+  <script type="module" crossorigin src="/assets/index-score-tempo-v1.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-score-tempo-v1.css">
 <meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
   <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
   <link rel="stylesheet" href="./feedback.css">
@@ -151,7 +151,7 @@
   <section id="score" data-label="乐谱" hidden>
     <div class="scoreBar">
       <button id="replace" data-icon="folder" data-tip="更换乐谱"></button>
-      <span id="scoreTitle" data-mirror></span>
+      <span id="scoreTitle" data-mirror></span><button id="scoreView" type="button" data-text="五线谱" hidden></button>
       <div id="pages">
         <button id="prev" data-icon="prev" data-tip="上一页 (F7)"></button>
         <span id="pageNumber"></span>
@@ -240,7 +240,15 @@
   </aside>
   <section id="timeline" hidden data-label="录制进度">
     <span id="takeName" data-mirror role="status"></span>
-    <div id="playbackMix" hidden>
+    <div id="playbackMix" hidden><div class="replaySpeed">
+        <button id="slowerReplay" type="button" data-label="降低播放速度">−</button>
+        <select id="replaySpeed" data-label="播放倍速">
+          <option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+          <option id="customReplaySpeed" value="custom" hidden disabled></option>
+        </select>
+        <button id="fasterReplay" type="button" data-label="提高播放速度">+</button>
+      </div>
       <label><span data-text="回放移调"></span><select id="playbackShift" data-label="回放移调"></select></label>
       <button id="restoreTake" data-text="恢复原版"></button>
     </div>
@@ -378,5 +386,6 @@
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
 
   <script type="module" src="/assets/shared-demo-lang-v1.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c60582cf9d114c16a8fd9ba1aee81c7e","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
