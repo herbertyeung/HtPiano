@@ -1,10 +1,10 @@
 const demoTitle = new URLSearchParams(location.search).get('demo')
-const titles = new Map([['resplendent-bloom', '热烈盛开 - 完整跟唱慢练版']])
-const title = titles.get(demoTitle)
+const filenames = new Map([['resplendent-bloom', 'Blossoming with Passion - Full Sing-Along']])
+const filename = filenames.get(demoTitle)
 
-if (title) showSharedDemo(title)
+if (filename) showSharedDemo(filename)
 
-function showSharedDemo(title) {
+function showSharedDemo(filename) {
   const panel = document.createElement('aside')
   panel.id = 'sharedDemo'
   panel.setAttribute('aria-label', '共享演奏')
@@ -44,7 +44,7 @@ function showSharedDemo(title) {
   }
 
   async function load(extension, type) {
-    const name = title + extension
+    const name = filename + extension
     const response = await fetch('/demos/' + encodeURIComponent(name), { signal: AbortSignal.timeout(15000) })
     if (!response.ok) throw Error('Demo resource unavailable')
     return new File([await response.blob()], name, { type })
