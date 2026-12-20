@@ -7,10 +7,12 @@
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
 
-  <script type="module" crossorigin src="/assets/index-score-tempo-v1.js"></script>
+  <script type="importmap">{"imports":{"/assets/index-score-tempo-v1.js":"/assets/index-pitch-045.js"}}</script>
+  <script type="module" crossorigin src="/assets/index-pitch-045.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-score-tempo-v1.css">
 <meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
   <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
+  <link rel="stylesheet" href="/assets/pitch-045.css">
   <link rel="stylesheet" href="./feedback.css">
   <script type="module" src="./form.js?v=6c05f5e"></script>
 </head>
@@ -231,8 +233,10 @@
     </h2>
     <div id="pitchHelp">
       <span id="currentKey"></span>
-      <span><kbd>`</kbd> <span data-text="降半音"></span></span>
-      <span><kbd>&#92;</kbd> <span data-text="升半音"></span></span>
+      <label><span data-text="降半音"></span> <select id="flatKey"></select></label>
+      <label><span data-text="升半音"></span> <select id="sharpKey"></select></label>
+      <button id="resetPitchKeys" data-text="恢复默认键位"></button>
+      <span id="pitchWarning" role="status" hidden data-text="设置仅本次有效"></span>
       <span data-text="按住临时变调，点 ♭ 或 ♯ 只改下一个音。"></span>
     </div>
     <div id="classic" hidden></div>
@@ -318,12 +322,12 @@
   </dialog>
   <input id="file" type="file" accept=".htkeys,.png,.jpg,.jpeg,.webp,.avif,.pdf,.xml,.musicxml,.mxl" multiple hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.4.4<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.4.5<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
     </div>
-    <small data-text="音符光效与鲲鹏巡游"></small>
+    <small data-text="自定义升降半音键"></small>
     <ul>
       <li data-text="音符随琴键等比缩放，松键后继续上升，在靠近顶部时渐隐。"></li>
       <li data-text="鲲鹏会斜游、升降，也会游向远处。可在背景菜单中召唤或关闭。"></li>
@@ -332,7 +336,7 @@
       <li data-text="在演奏设置里切换双排键盘，或打开 .htkeys 跟弹。"></li>
 
       <li data-text="选择 1=C 切换十二个调，电脑键位与琴键标记同步更新。"></li>
-      <li data-text="按住 ` 降半音，按住 &#92; 升半音。也可点 ♭ 或 ♯ 改变下一个音。"></li>
+      <li data-text="在「键位」中设置升降半音键，按住生效。也可点 ♭ 或 ♯ 改变下一个音。"></li>
       <li data-text="新增 4/4 节拍器，可调速度为 40–240 BPM。"></li>
       <li data-text="用键盘、鼠标或触屏弹奏，左右手可分别选择 4 种音色。"></li>
       <li data-text="查看实时和弦、音名和频率，按 F2 切换显示模式。"></li>
@@ -365,9 +369,9 @@
         <button id="save" data-tip="保存 .htkeys"><b data-icon="save"></b><span data-text="保存"></span></button>
       </div>
       <div class="pitch">
-        <button id="flat" aria-pressed="false" data-label="临时降半音" data-tip="降半音（按住 ` 或点按一次）">♭</button>
+        <button id="flat" aria-pressed="false" data-label="临时降半音" data-tip="降半音">♭</button>
         <label><select id="tonic" data-label="整体移调" data-tip="整体移调"></select><b data-icon="down"></b></label>
-        <button id="sharp" aria-pressed="false" data-label="临时升半音" data-tip="升半音（按住 &#92; 或点按一次）">♯</button>
+        <button id="sharp" aria-pressed="false" data-label="临时升半音" data-tip="升半音">♯</button>
       </div>
       <div class="playGroup">
         <div class="octave">
@@ -380,7 +384,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.4.4 · <span data-text="关于与版本说明"></span>
+      HtPiano Web v0.4.5 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>

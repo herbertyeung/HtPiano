@@ -1,0 +1,3 @@
+#pitchHelp select, #resetPitchKeys { border: 1px solid #ffffff30; border-radius: 6px; padding: 4px 7px; color: var(--mint); background: #ffffff08 }
+#pitchHelp select:hover, #resetPitchKeys:hover { border-color: var(--mint) }
+#pitchWarning { color: #ffcf85 }
