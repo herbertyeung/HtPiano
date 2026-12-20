@@ -7,8 +7,8 @@
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
 
-  <script type="importmap">{"imports":{"/assets/index-score-tempo-v1.js":"/assets/index-pitch-045.js"}}</script>
-  <script type="module" crossorigin src="/assets/index-pitch-045.js"></script>
+  <script type="importmap">{"imports":{"/assets/index-score-tempo-v1.js":"/assets/index-046.js"}}</script>
+  <script type="module" crossorigin src="/assets/index-046.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-score-tempo-v1.css">
 <meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
   <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
@@ -322,13 +322,15 @@
   </dialog>
   <input id="file" type="file" accept=".htkeys,.png,.jpg,.jpeg,.webp,.avif,.pdf,.xml,.musicxml,.mxl" multiple hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.4.5<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.4.6<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
     </div>
-    <small data-text="自定义升降半音键"></small>
+    <small data-text="双钢琴音色与五线谱跟随"></small>
     <ul>
+      <li data-text="新增钢琴 YC5 和钢琴 FE.G200，按音区与力度校准音量。"></li>
+      <li data-text="播放时切换简谱和五线谱，高亮与滚动会跟随当前小节。"></li>
       <li data-text="音符随琴键等比缩放，松键后继续上升，在靠近顶部时渐隐。"></li>
       <li data-text="鲲鹏会斜游、升降，也会游向远处。可在背景菜单中召唤或关闭。"></li>
       <li data-text="录制时打开的乐谱会保存在本浏览器，再次打开演奏时自动显示。"></li>
@@ -384,7 +386,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.4.5 · <span data-text="关于与版本说明"></span>
+      HtPiano Web v0.4.6 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>

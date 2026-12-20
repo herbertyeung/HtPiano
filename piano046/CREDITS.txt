@@ -1,0 +1,7 @@
+HtPiano Web 0.4.6
+YC5: Salamander Grand Piano v3 by Alexander Holm (CC BY 3.0).
+https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404
+https://creativecommons.org/licenses/by/3.0/
+16 velocity layers, 30 anchors. Trimmed and faded, 48 kHz stereo PCM16, FLAC encoded, calibrated by pitch and velocity.
+FE.G200: audio rendered using FinalEncore 1.5.0 G220 by Momomonga, 88 keys, 4 velocities.
+https://momomonga-audio.booth.pm/items/9305686
