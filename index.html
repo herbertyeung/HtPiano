@@ -7,14 +7,15 @@
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
 
-  <script type="importmap">{"imports":{"/assets/index-score-tempo-v1.js":"/assets/index-047.js"}}</script>
-  <script type="module" crossorigin src="/assets/index-047.js"></script>
+  <script type="importmap">{"imports":{"/assets/index-score-tempo-v1.js":"/assets/index-snow-260d5e8781.js"}}</script>
+  <script type="module" crossorigin src="/assets/index-snow-260d5e8781.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-score-tempo-v1.css">
 <meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
   <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
   <link rel="stylesheet" href="/assets/pitch-045.css">
   <link rel="stylesheet" href="./feedback.css">
   <script type="module" src="./form.js?v=6c05f5e"></script>
+  <link rel="stylesheet" href="/assets/snow-7440586db6.css">
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -117,6 +118,10 @@
       <button id="hintOpen" disabled><b data-icon="folder"></b><span data-text="打开已保存的演奏"></span></button>
       <button id="hintExample" disabled><b data-icon="play"></b><span></span></button>
     </div>
+    <button id="snowInvite" type="button">
+      <span aria-hidden="true">❄</span><strong data-text="圣诞快乐！"></strong>
+      <span data-text="体验新主题「圣诞雪夜」"></span><span aria-hidden="true">→</span>
+    </button>
     <div id="playing" hidden><strong></strong><span></span><small></small></div>
   </main>
   <aside id="metronome" hidden>
@@ -138,16 +143,17 @@
       <button data-scene="1" data-text="暮山"></button>
       <button data-scene="2" data-text="静夜"></button>
       <button data-scene="3" hidden data-text="我的图片"></button>
+      <button data-scene="4" data-text="圣诞雪夜"></button>
     </div>
     <button id="picture" data-text="选择本地图片"></button>
     <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" id="photo" hidden>
     <label><span data-text="背景亮度"></span><input id="light" type="range" min="0" max="130" value="100"></label>
     <small id="photoError" role="status"></small>
     <div class="visitor">
-      <label><span data-text="鲲鹏巡游"></span><input id="kunpeng" type="checkbox"></label>
+      <label><span id="visitorName" data-text="鲲鹏巡游"></span><input id="kunpeng" type="checkbox"></label>
       <button id="summon" data-text="召唤鲲鹏"></button>
     </div>
-    <small data-text="闲时偶尔游过，演奏时更常出现。"></small>
+    <small id="visitorHint" data-text="闲时偶尔游过，演奏时更常出现。"></small>
   </aside>
   <input id="scoreFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.avif,.xml,.musicxml,.mxl" multiple hidden>
   <section id="score" data-label="乐谱" hidden>

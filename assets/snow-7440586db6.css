@@ -1,0 +1,19 @@
+body:has([data-scene="4"][aria-pressed=true]) .tools {
+  background: #081426a8; border-radius: 14px; box-shadow: 0 0 12px #08142694;
+}
+.scenes [data-scene="4"] { background: radial-gradient(circle at 74% 20%,#fff7dc 6%,transparent 8%),linear-gradient(155deg,#087e83,#14294f 50%,#852438) }
+#snowInvite {
+  display: none; margin: 12px auto 0; padding: 5px 14px; gap: 8px; pointer-events: auto;
+  border: 1px solid #86dacf59; border-radius: 24px; color: #bcf6ed;
+  background: linear-gradient(110deg,#113839e6,#142743eb); font-size: 13px; white-space: nowrap;
+}
+#snowInvite strong { color: #ffe3a6; font-weight: 600 }
+#snowInvite span:first-child { font-size: 19px }
+#snowInvite:hover { border-color: var(--mint); color: white }
+body:not(.recording,.replaying,.practicing,.clean):not(:has([data-scene="4"][aria-pressed=true])) #try:enabled:not([hidden]) ~ #snowInvite { display: flex }
+@media (max-width: 450px), (max-height: 510px) {
+  #snowInvite { font-size: 12px; gap: 5px; padding: 3px 9px; margin-top: 3px }
+}
+@media (max-width: 350px) {
+  #snowInvite { flex-wrap: wrap; width: 220px; white-space: normal }
+}
