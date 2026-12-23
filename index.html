@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="./feedback.css">
   <script type="module" src="./form.js?v=6c05f5e"></script>
   <link rel="stylesheet" href="/assets/snow-7440586db6.css">
+  <link rel="stylesheet" href="/pianist.css">
+  <script type="module" src="/site.js"></script>
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -398,6 +400,11 @@
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
 
+  <button id="pianistOpen" aria-label="Pianist AI assistant" aria-controls="pianistPanel" aria-expanded="false">
+    <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11v3m5-7v11m6-15v17m6-13v9m5-6v3"/></svg>
+    Pianist
+  </button>
+  <iframe id="pianistPanel" title="Pianist AI assistant" hidden referrerpolicy="no-referrer"></iframe>
   <script type="module" src="/assets/shared-demo-rush-v1.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c60582cf9d114c16a8fd9ba1aee81c7e","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>

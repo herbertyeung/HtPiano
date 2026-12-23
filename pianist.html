@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: 'self' http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<title>Pianist · HtPiano</title>
+<link rel="stylesheet" href="/assistant.css">
+<script type="module" src="/assistant.js"></script>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke-opacity=".25"/><path d="M10 23v4m7-10v15m7-22v27m7-21v13m7-8v5"/></svg>
+  <div><strong>Pianist</strong><small id="provider">Otari · Qwen</small></div>
+  <button id="settings" aria-label="AI model settings" aria-controls="setup" title="AI model settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2.6"/><circle cx="15" cy="17" r="2.6"/></svg></button>
+  <button id="close" aria-label="Close assistant">×</button>
+</header>
+<section id="scroll">
+  <form id="setup" hidden>
+    <h2 data-zh="AI 模型设置">AI model settings</h2>
+    <label><span data-zh="API 密钥">API key</span><input id="api" type="password" data-agent-check="key" autocomplete="off" required placeholder="Otari API key"></label>
+    <label><span data-zh="模型">Model</span><input id="model" required value="alibaba/qwen3.8-flash"></label>
+    <label><span data-zh="服务地址">Provider URL</span><input id="router" type="url" required value="https://api.otari.ai/api/v1"></label>
+    <p data-zh="密钥仅用于当前页面。消息与工具返回的信息会发给所选模型服务，可能产生费用。">Your key stays in this tab. Messages and tool results go to your selected provider. Usage may incur charges.</p>
+    <div class="row"><button class="primary" data-agent-check="key-save" data-zh="保存并开始">Save and start</button><button id="forget" type="button" data-zh="清除设置">Clear setup</button></div>
+    <output id="setupError" role="alert"></output>
+  </form>
+  <div id="intro">
+    <h1 data-zh="今天想听什么？">What would you like to hear?</h1>
+    <p data-zh="选一首演奏，或向我咨询音色与和弦。">Pick a piece, explore instruments or ask about a chord.</p>
+    <button id="connect" aria-controls="setup" data-zh="设置 AI 模型">Set up AI model</button>
+    <div id="tracks"></div>
+  </div>
+  <div id="log" role="log" aria-live="polite"></div>
+  <p id="status" role="status"></p>
+</section>
+<footer>
+  <button id="peer" aria-controls="peerBox" aria-expanded="false" data-zh="加载外站 Agent">Load peer agent</button>
+  <div id="peerBox" hidden><label><span data-zh="外站网络地址 · 仅限下条消息">Peer network URL · next message only</span><input type="url" id="peerURL" placeholder="https://…/network" autocomplete="off"></label></div>
+  <form id="chat">
+    <textarea id="message" data-agent-check="input" rows="2" maxlength="2000" aria-label="Chat message" placeholder="Ask Pianist…" required></textarea>
+    <button id="send" class="primary" data-agent-check="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+  </form>
+</footer>
+<dialog id="review" aria-labelledby="proposal">
+  <small id="origin"></small><h2 id="proposal"></h2><p id="details"></p>
+  <details id="exact"><summary data-zh="查看操作参数">Action details</summary><small id="payload"></small></details>
+  <form method="dialog" class="row"><button value="no" autofocus data-zh="取消">Cancel</button><button id="yes" value="yes" class="primary">Confirm</button></form>
+</dialog>
+</body>
+</html>

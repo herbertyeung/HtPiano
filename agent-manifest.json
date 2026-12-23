@@ -1,0 +1,89 @@
+{
+  "brand": "HtPiano · Pianist",
+  "networks": [
+    {
+      "name": "htpiano",
+      "front_man": "pianist",
+      "hocon": "./htpiano.network.json",
+      "description": "Explore the HtPiano library, play a performance, change instruments and explain the notes on the piano.",
+      "sample_queries": [
+        "What can I listen to tonight?",
+        "Play a piece from the library after I choose it.",
+        "Which instruments can I use for my left hand?",
+        "Explain the chord on the piano.",
+        "Can you upload my private recording for me?"
+      ],
+      "tags": [
+        "agentified-website",
+        "piano"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No automatic connections. Visitors may approve one exact peer URL for a single request."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "htpiano",
+    "front_man": "pianist",
+    "available": false,
+    "reason": "This static site offers browser actions only."
+  },
+  "theme": {
+    "primary": "#185f67"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "htpiano",
+        "front_man": "pianist",
+        "aliases": [
+          "htpiano",
+          "pianist"
+        ],
+        "url": "htpiano"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_tracks",
+      "get_player_state",
+      "list_instruments",
+      "get_current_harmony",
+      "play_track",
+      "pause_playback",
+      "resume_playback",
+      "stop_playback",
+      "set_instrument",
+      "set_playback_speed",
+      "start_recording",
+      "stop_recording",
+      "summon_kunpeng"
+    ]
+  }
+}
