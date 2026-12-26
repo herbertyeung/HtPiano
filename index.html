@@ -1,23 +1,18 @@
 <!doctype html>
-<html data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="" lang="en">
+<html data-release="0.5.0" data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="google" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
+  <script type="module" src="/releases/0.5.0-7fc178fe0bd4/practice-player/player.js"></script>
+  <link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/practice-player/player.css">
 
-  <script type="importmap">{"imports":{"/assets/index-score-tempo-v1.js":"/assets/index-keys-4f6e64b38dac.js"}}</script>
-  <script type="module" crossorigin src="/assets/index-keys-4f6e64b38dac.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/keyboard-091ab847b1a8.css">
-<meta name="feedback-url" content="https://apgmvmhtruizwplscanj.supabase.co/rest/v1/rpc/ht_feedback_submit">
-  <meta name="feedback-key" content="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C">
-  <link rel="stylesheet" href="/assets/pitch-045.css">
-  <link rel="stylesheet" href="./feedback.css">
-  <script type="module" src="./form.js?v=6c05f5e"></script>
-  <link rel="stylesheet" href="/assets/snow-7440586db6.css">
-  <link rel="stylesheet" href="/pianist.css">
-  <script type="module" src="/site.js"></script>
+
+  <link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/pianist.css">
+  <script type="module" src="/releases/0.5.0-7fc178fe0bd4/panel-motion.js"></script>
+  <script type="module" src="/releases/0.5.0-7fc178fe0bd4/site.js"></script>
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -73,18 +68,28 @@
       <span class="divide"></span>
       <label><i></i><small data-text="右手"></small><select id="right" data-label="右手音色"></select><b data-icon="down"></b></label>
     </div>
-    <div class="tools">
+    <div id="destinations">
       <button id="sheet" data-tip="打开乐谱" data-label="乐谱" aria-controls="score"><b data-icon="score"></b><span data-text="乐谱"></span></button>
-      <button data-panel="background" data-icon="picture" data-tip="更换背景"></button>
-      <button id="metro" data-panel="metronome" data-icon="metro" data-tip="节拍器"></button>
-      <button id="mute" data-icon="sound" data-tip="静音"></button>
-      <input id="volume" type="range" value="80" data-label="音量">
-      <span class="divide"></span>
-      <button data-panel="options" data-icon="sliders" data-tip="视角与画质"></button>
+      <button id="lessons" data-label="我的练习" data-tip="我的练习" aria-controls="lessonDialog" disabled><b data-icon="mark"></b><span data-text="练习"></span></button>
+    </div>
+    <div class="tools">
+      <button id="soundButton" data-panel="sounds" data-icon="sound" data-tip="演奏与声音"></button>
+      <button id="settingsButton" data-panel="settingsMenu" data-icon="sliders" data-tip="设置"></button>
+      <button id="cleanView" data-icon="view" data-tip="纯净演奏"></button>
       <button id="full" data-icon="full" data-tip="全屏"></button>
       <button id="language" title="Switch to English" lang="en">EN</button>
     </div>
   </header>
+  <button id="exitClean" hidden><b data-icon="exit"></b><span data-text="退出纯净"></span></button>
+  <aside id="settingsMenu" hidden>
+    <h2><span data-text="设置"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <div id="settingsList"></div>
+  </aside>
+  <aside id="sounds" hidden>
+    <h2><span data-text="演奏与声音"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <div id="volumeRow"><button id="mute" data-icon="sound" data-tip="静音"></button><input id="volume" type="range" value="80" data-label="音量"><output for="volume" id="volumeLevel">80%</output></div>
+    <div id="voiceSettings"></div>
+  </aside>
   <aside id="touchMenu" hidden>
     <h2><span data-text="演奏设置"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
     <label><span data-text="双排键盘"></span><input id="twoRows" type="checkbox"></label>
@@ -126,18 +131,6 @@
     </button>
     <div id="playing" hidden><strong></strong><span></span><small></small></div>
   </main>
-  <aside id="metronome" hidden>
-    <h2><span data-text="节拍器"></span><small>4/4</small><button data-close data-icon="close" data-tip="关闭"></button></h2>
-    <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="tempoRow">
-      <button id="slower" data-icon="minus" data-tip="减慢"></button>
-      <span><strong id="bpm">120</strong> BPM</span>
-      <button id="faster" data-icon="plus" data-tip="加快"></button>
-    </div>
-    <input type="range" id="tempo" data-label="速度" min="40" max="240" value="120">
-    <button id="toggleClick" data-text="开始节拍" aria-pressed="false"></button>
-    <small data-text="每小节第一拍为重拍。回放时静音，录制不包含节拍声。"></small>
-  </aside>
   <aside id="background" hidden>
     <h2><span data-text="演奏背景"></span><button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="scenes">
@@ -235,17 +228,21 @@
     <label><span data-text="右手颜色"></span><input type="color" value="#62a9ff" id="blue"></label>
   </aside>
   <aside id="mapping" hidden>
-    <h2><span data-text="电脑键位"></span><small id="keyHint" data-text="Shift 重音 · 空格延音"></small>
+    <h2><span data-text="电脑键位"></span><small id="keyHint" data-text="空格延音 · 重音键："></small>
+      <label id="keyHintOption"><input id="showKeyHints" type="checkbox" checked aria-controls="legend"><span data-text="琴键上显示键位"></span></label>
       <label id="numbered"><input id="degrees" type="checkbox"><span data-text="简谱"></span></label>
       <button data-close data-icon="close" data-tip="关闭"></button>
     </h2>
     <div id="pitchHelp">
       <span id="currentKey"></span>
-      <label><span data-text="降半音"></span> <select id="flatKey"></select></label>
-      <label><span data-text="升半音"></span> <select id="sharpKey"></select></label>
+      <label><span data-text="左手 ♭"></span> <select id="leftFlatKey"></select></label>
+      <label><span data-text="左手 ♯"></span> <select id="leftSharpKey"></select></label>
+      <label><span data-text="右手 ♭"></span> <select id="flatKey"></select></label>
+      <label><span data-text="右手 ♯"></span> <select id="sharpKey"></select></label>
+      <label><span data-text="重音键"></span> <select id="accentKey"></select></label>
       <button id="resetPitchKeys" data-text="恢复默认键位"></button>
       <span id="pitchWarning" role="status" hidden data-text="设置仅本次有效"></span>
-      <span data-text="按住临时变调，点 ♭ 或 ♯ 只改下一个音。"></span>
+      <span data-text="按住快捷键控制各手升降音。点 ♭ 或 ♯ 只改下一个右手音。"></span>
     </div>
     <div id="classic" hidden></div>
     <div id="board"></div>
@@ -275,6 +272,7 @@
   </section>
   <dialog id="lessonDialog" aria-labelledby="lessonTitle">
     <h2><span id="lessonTitle" data-text="我的练习"></span><button id="leaveLesson" data-icon="close" data-tip="关闭"></button></h2>
+    <div id="lessonContent">
     <div id="lessonSource"></div>
     <div class="lessonRow">
       <button id="importLesson" data-text="导入 .htkeys"></button>
@@ -288,10 +286,13 @@
     <p id="taskInfo" hidden></p>
     <form id="lessonSetup">
       <div class="lessonRow" id="modes">
+        <button type="button" data-kind="learn" data-text="逐音学"></button>
+        <button type="button" data-kind="follow" data-text="跟弹"></button>
+        <button type="button" data-kind="challenge" data-text="测评"></button>
+        <button type="button" data-kind="duet" data-text="合奏"></button>
         <button type="button" data-kind="watch" data-text="观看"></button>
-        <button type="button" data-kind="learn" data-text="学习"></button>
-        <button type="button" data-kind="challenge" data-text="挑战"></button>
       </div>
+      <small id="duetHelp" hidden data-text="选择你弹的手，钢琴演奏另一声部。"></small>
       <label><span data-text="速度"></span><select id="speed">
         <option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option>
         <option value="1" selected>1×</option><option value="1.25">1.25×</option>
@@ -313,9 +314,10 @@
         <label><span data-text="音频延迟"></span><input type="number" min="-300" max="300" value="0" required id="audioMs"></label>
         <small data-text="偏晚填正数，偏早填负数。两项相加后从按键时间扣除。"></small>
       </details>
-      <small id="lessonError" role="alert"></small>
-      <button class="go" id="beginLesson" data-text="开始练习"></button>
     </form>
+    </div>
+    <small id="lessonError" role="alert"></small>
+    <button class="go" id="beginLesson" type="submit" form="lessonSetup" data-text="开始练习"></button>
   </dialog>
   <dialog id="resultDialog" aria-labelledby="resultTitle">
     <h2><span id="resultTitle" data-text="练习报告"></span><button id="dismissReport" data-icon="close" data-tip="关闭"></button></h2>
@@ -330,11 +332,17 @@
   </dialog>
   <input id="file" type="file" accept=".htkeys,.png,.jpg,.jpeg,.webp,.avif,.pdf,.xml,.musicxml,.mxl" multiple hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.4.7<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.5.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
     </div>
+    <small data-text="Pianist 与个人曲库"></small>
+    <ul>
+      <li data-text="游客可自由弹琴，每次可录制 1 分钟并保存到本机。"></li>
+      <li data-text="使用 Google 登录后可录制更长的演奏、使用私人曲库和 Pianist AI。"></li>
+      <li data-text="Pianist 支持流式对话、乐谱练习、分段演奏和可调面板。模型密钥由你提供，不随账户同步。"></li>
+    </ul>
     <small data-text="更快开始弹奏"></small>
     <ul>
       <li data-text="预载弹奏所需的起音，按需加载延音和录音中的其他力度，保留无损音质。"></li>
@@ -346,9 +354,9 @@
       <li data-text="琴键保持固定比例。拖动迷你键盘移动音域，双指缩放。"></li>
       <li data-text="在演奏设置里切换双排键盘，或打开 .htkeys 跟弹。"></li>
 
-      <li data-text="选择 1=C 切换十二个调，电脑键位与琴键标记同步更新。"></li>
-      <li data-text="在「键位」中设置升降半音键，按住生效。也可点 ♭ 或 ♯ 改变下一个音。"></li>
-      <li data-text="新增 4/4 节拍器，可调速度为 40–240 BPM。"></li>
+      <li data-text="调性作用于小键盘和方向键，左手和六个编辑键保持原调。"></li>
+      <li data-text="在「键位」中设置升降半音键，按住生效。也可点 ♭ 或 ♯ 改变下一个右手音。"></li>
+      <li data-text="点击节拍器图标开关节拍，点击 BPM 调整速度（40–240）和拍号（1/4–12/4）。"></li>
       <li data-text="用键盘、鼠标或触屏弹奏，左右手可分别选择 4 种音色。"></li>
       <li data-text="查看实时和弦、音名和频率，按 F2 切换显示模式。"></li>
       <li data-text="打开 PDF、图片或 MusicXML 乐谱，支持自动滚谱。"></li>
@@ -360,9 +368,27 @@
   <footer>
     <nav>
       <div class="viewGroup">
-        <button id="lessons" data-text="我的练习" disabled></button>
-        <button id="mode" data-panel="display" data-tip="显示模式 (F2)"><b data-icon="view"></b><span id="modeName" data-text="普通"></span><b data-icon="down"></b></button>
-        <button data-panel="mapping" data-tip="电脑键位"><b data-icon="keyboard"></b><span data-text="键位"></span></button>
+        <button id="keyLayout" data-panel="mapping" data-tip="电脑键位" data-label="电脑键位"><b data-icon="keyboard"></b><span data-text="键位"></span></button>
+        <div id="metronome" role="group" data-label="节拍器">
+          <button id="metro" aria-pressed="false" data-label="节拍器" data-tip="开始节拍">
+            <b data-icon="metro"></b><span id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button id="tempoButton" popovertarget="tempoControls" aria-controls="tempoControls" aria-expanded="false" data-tip="调节速度与拍号">
+            <strong id="bpm">120</strong><span>BPM</span><b data-icon="down"></b>
+          </button>
+          <div id="tempoControls" popover role="group" data-label="节拍器">
+            <div class="tempoHeader">
+              <strong data-text="节拍器"></strong>
+              <label><span data-text="拍号"></span><select id="meter"></select></label>
+            </div>
+            <div class="tempoRow">
+              <button id="slower" data-icon="minus" data-tip="减慢"></button>
+              <span><output id="tempoValue" for="tempo">120</output> BPM</span>
+              <button id="faster" data-icon="plus" data-tip="加快"></button>
+            </div>
+            <input type="range" id="tempo" data-label="速度" min="40" max="240" value="120">
+          </div>
+        </div>
       </div>
       <div class="transport">
         <div class="openGroup">
@@ -381,13 +407,13 @@
       </div>
       <div class="pitch">
         <button id="flat" aria-pressed="false" data-label="临时降半音" data-tip="降半音">♭</button>
-        <label><select id="tonic" data-label="整体移调" data-tip="整体移调"></select><b data-icon="down"></b></label>
+        <label><select id="tonic" data-label="右手移调" data-tip="右手移调"></select><b data-icon="down"></b></label>
         <button id="sharp" aria-pressed="false" data-label="临时升半音" data-tip="升半音">♯</button>
       </div>
       <div class="playGroup">
         <div class="octave">
           <button id="lower" data-icon="minus" data-tip="降低八度"></button>
-          <span><span data-text="八度"></span> <strong id="oct">4</strong></span>
+          <div class="octaveReadout"><span><span data-text="八度"></span> <strong id="oct">4</strong></span><small id="num1Pitch" aria-live="polite">N1 = C4</small></div>
           <button id="higher" data-icon="plus" data-tip="升高八度"></button>
         </div>
         <button id="pedal" data-label="延音" aria-pressed="false" data-tip="点击锁定延音，或按住空格"><b data-icon="pedal"></b><span data-text="延音"></span><kbd>Space</kbd></button>
@@ -395,7 +421,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.4.7 · <span data-text="关于与版本说明"></span>
+      HtPiano Web v0.5.0 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
@@ -404,6 +430,7 @@
     <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11v3m5-7v11m6-15v17m6-13v9m5-6v3"/></svg>
     Pianist
   </button>
+  <div id="pianistGrip" role="separator" tabindex="0" aria-controls="pianistPanel"></div>
   <iframe id="pianistPanel" title="Pianist AI assistant" hidden referrerpolicy="no-referrer"></iframe>
   <script type="module" src="/assets/shared-demo-rush-v1.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c60582cf9d114c16a8fd9ba1aee81c7e","r":1,"spa":2}' crossorigin="anonymous"></script>

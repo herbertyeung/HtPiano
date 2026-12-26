@@ -5,9 +5,11 @@
       "name": "htpiano",
       "front_man": "pianist",
       "hocon": "./htpiano.network.json",
-      "description": "Explore the HtPiano library, play a performance, change instruments and explain the notes on the piano.",
+      "description": "Compose and improvise, perform scores, practice a passage or play a duet on the HtPiano browser piano.",
       "sample_queries": [
-        "What can I listen to tonight?",
+        "Help me practice the first eight seconds with my right hand.",
+        "What should I work on after my last challenge?",
+        "Improvise a short, gentle piano piece with both hands.",
         "Play a piece from the library after I choose it.",
         "Which instruments can I use for my left hand?",
         "Explain the chord on the piano.",
@@ -68,7 +70,7 @@
   },
   "actions": {
     "version": 1,
-    "module": "./site-actions.js",
+    "module": "./releases/0.5.0-7fc178fe0bd4/site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "list_tracks",
@@ -76,6 +78,14 @@
       "list_instruments",
       "get_current_harmony",
       "play_track",
+      "play_score",
+      "get_scores",
+      "play_edition",
+      "perform_part",
+      "edit_expression",
+      "study_score",
+      "get_study_result",
+      "get_score_analysis",
       "pause_playback",
       "resume_playback",
       "stop_playback",
@@ -83,7 +93,11 @@
       "set_playback_speed",
       "start_recording",
       "stop_recording",
-      "summon_kunpeng"
+      "summon_kunpeng",
+      "prepare_practice",
+      "get_practice_report",
+      "practice_weak_section",
+      "retry_practice"
     ]
   }
 }

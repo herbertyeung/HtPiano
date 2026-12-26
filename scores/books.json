@@ -1,0 +1,14 @@
+[
+  {
+    "id":"golden-1928",
+    "title":"The Golden Book of Favorite Songs, 20th edition (revised)",
+    "year":1928,
+    "source":"https://archive.org/details/the-golden-book-of-favorite-songs",
+    "file":"The Golden Book of Favorite Songs_text.pdf",
+    "sha256":"e1003a737fe364d6bf3d5dbeb5c2400f3bb7466167c9decb4f28b93f63f15e05",
+    "contents":2,
+    "offset":2,
+    "first":3,
+    "last":128
+  }
+]

@@ -4,49 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: 'self' http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https: 'self' http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <title>Pianist · HtPiano</title>
-<link rel="stylesheet" href="/assistant.css">
-<script type="module" src="/assistant.js"></script>
+<link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/assistant.css">
+<link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/preferences.css">
+<link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/answer.css">
+<script type="module" src="/releases/0.5.0-7fc178fe0bd4/panel-motion.js"></script>
+<script type="module" src="/releases/0.5.0-7fc178fe0bd4/pianist-entry.js"></script>
 </head>
-<body>
+<body hidden>
+<div id="mini" hidden>
+  <button id="expand" data-zh="展开 Pianist">Open Pianist</button>
+  <button id="miniStop" data-zh="停止">Stop</button>
+</div>
 <header>
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke-opacity=".25"/><path d="M10 23v4m7-10v15m7-22v27m7-21v13m7-8v5"/></svg>
-  <div><strong>Pianist</strong><small id="provider">Otari · Qwen</small></div>
+  <button id="back" hidden aria-label="Back to chat" title="Back to chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+  <div><strong id="panelTitle">Pianist</strong><button id="provider" aria-controls="setup" title="Model and connection">Set up model</button></div>
+  <button id="panelMode" hidden></button>
+  <button id="history" hidden aria-label="Chat history" aria-controls="conversations" title="Chat history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.8 9a9 9 0 1 1 .5 7M12 7v5l3 2"/></svg></button>
+  <button id="newChat" hidden aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7.5 12h9M12 7.5v9"/></svg></button>
   <button id="settings" aria-label="AI model settings" aria-controls="setup" title="AI model settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2.6"/><circle cx="15" cy="17" r="2.6"/></svg></button>
-  <button id="close" aria-label="Close assistant">×</button>
+  <button id="close" aria-label="Close assistant" title="Close assistant">×</button>
 </header>
+<small id="historyNotice" role="alert"></small>
 <section id="scroll">
-  <form id="setup" hidden>
-    <h2 data-zh="AI 模型设置">AI model settings</h2>
-    <label><span data-zh="API 密钥">API key</span><input id="api" type="password" data-agent-check="key" autocomplete="off" required placeholder="Otari API key"></label>
-    <label><span data-zh="模型">Model</span><input id="model" required value="alibaba/qwen3.8-flash"></label>
-    <label><span data-zh="服务地址">Provider URL</span><input id="router" type="url" required value="https://api.otari.ai/api/v1"></label>
-    <p data-zh="密钥仅用于当前页面。消息与工具返回的信息会发给所选模型服务，可能产生费用。">Your key stays in this tab. Messages and tool results go to your selected provider. Usage may incur charges.</p>
-    <div class="row"><button class="primary" data-agent-check="key-save" data-zh="保存并开始">Save and start</button><button id="forget" type="button" data-zh="清除设置">Clear setup</button></div>
+  <section id="conversations" data-pane hidden>
+    <div id="historyList"></div>
+    <small data-zh="原创曲谱和每段对话最近 60 条消息保存在本机。">Original scores and the last 60 messages per chat are stored on this device.</small>
+  </section>
+  <section id="tools" data-pane hidden>
+    <button id="openWorkshop" data-zh="乐谱与练习">Score &amp; practice</button>
+    <button id="importScore" data-zh="导入本地乐谱">Import local score</button>
+    <button id="useTake" data-zh="使用当前演奏">Use local take</button>
+    <button id="beginner" data-zh="零基础 · 找中央 C">Start · Middle C</button>
+    <button id="peer" aria-controls="peerBox" aria-expanded="false" data-zh="连接外站 Agent">Load peer agent</button>
+  </section>
+  <section id="exports" data-pane hidden>
+    <strong id="exportName"></strong>
+    <button id="exportKeys"><span data-zh="HtPiano 演奏文件">HtPiano performance</span><small data-zh=".htkeys · 用于回放和练习">.htkeys · Playback and practice</small></button>
+    <button id="exportNotes"><span data-zh="音符数据">Note data</span><small data-zh=".json · 用于编辑">.json · For editing</small></button>
+    <output id="exportStatus" role="status"></output>
+  </section>
+  <form id="setup" data-pane hidden>
+    <details id="connection" open>
+      <summary><span data-zh="模型与连接">Model &amp; connection</span><small id="connectionName"></small></summary>
+      <label><span data-zh="服务商">Provider</span><select id="service"></select></label>
+      <label><span data-zh="服务地址">Provider URL</span><input id="router" type="url" required value="https://api.otari.ai/api/v1" autocomplete="off"></label>
+      <label><span data-zh="API 密钥">API key</span><input id="api" type="password" data-agent-check="key" autocomplete="off" required placeholder="API key"></label>
+      <div id="modelPicker">
+        <label for="model" data-zh="模型">Model</label>
+        <div class="modelControls">
+          <div class="modelField">
+            <input id="model" required value="alibaba/qwen3.8-flash" maxlength="120" autocomplete="off" spellcheck="false"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="knownModels">
+            <button id="modelToggle" type="button" aria-controls="knownModels" aria-expanded="false" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+            </button>
+          </div>
+          <button id="testModel" type="button" hidden data-zh="测试模型">Test model</button>
+        </div>
+        <div id="modelPopup" hidden>
+          <div class="modelTools">
+            <small id="modelListInfo" role="status"></small>
+            <button id="refreshModels" type="button">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16.5 8a6.7 6.7 0 1 0-.4 5M16.5 3v5h-5"/></svg>
+              <span data-zh="刷新">Refresh</span>
+            </button>
+          </div>
+          <div id="knownModels" role="listbox"></div>
+        </div>
+        <output id="modelStatus" role="status"></output>
+      </div>
+      <p data-zh="刷新只获取模型列表。测试会向所选服务发送一条简短消息，可能产生少量费用。">Refresh only lists models. Testing sends one short message to the provider and may incur a small charge.</p>
+      <div class="row"><button class="primary" data-agent-check="key-save" data-zh="应用到本页">Apply to this page</button></div>
+    </details>
     <output id="setupError" role="alert"></output>
+    <small id="capabilities"></small>
+    <div id="foldOption" hidden>
+      <h2 data-zh="演奏时的面板">During playback</h2>
+      <label><input type="checkbox" id="foldPanel" checked><span data-zh="自动收起悬浮面板（即时生效）">Auto-collapse the floating panel</span></label>
+      <small data-zh="停靠时可边弹边聊。窄屏上自动让出琴键。">Chat while docked. On small screens the keys take priority.</small>
+    </div>
+    <h2 id="privacyTitle" data-zh="隐私与存储">Privacy &amp; storage</h2>
+    <p data-zh="请求直接发给你选择的模型服务商。只有点击“保存到账户”才会同步地址和模型，不含密钥、对话或乐谱。两项都取消后仅应用到本页，已有记录可在下方清除。">Requests go directly to the selected provider. Only Save to account syncs the URL and model, never your key, chats or scores. Uncheck both for this page only. Clear previous records below.</p>
+    <div id="sync" hidden></div>
+    <button id="forget" type="button" data-zh="清除本页密钥">Clear page key</button>
   </form>
+  <section id="currentSheet" hidden aria-labelledby="sheetHeading">
+    <div class="row"><strong id="sheetHeading" data-zh="当前乐谱">Current sheet</strong><small id="sheetPage"></small></div>
+    <div class="row">
+      <select id="sheetArea" aria-label="Recognition area"><option value="page" data-zh="当前整页">Full page</option><option value="view" data-zh="可见区域">Visible area</option></select>
+      <button id="sheetRead" data-zh="识别乐谱">Read sheet</button>
+    </div>
+    <small id="sheetInfo" role="status"></small>
+    <div id="sheetControls" hidden>
+      <div class="row">
+        <select id="sheetHand" aria-label="Hand"><option value="both" data-zh="双手">Both hands</option><option value="right" data-zh="右手">Right</option><option value="left" data-zh="左手">Left</option></select>
+        <select id="sheetSpeed" aria-label="Speed"><option>1×</option><option>0.75×</option><option>0.5×</option><option>0.25×</option></select>
+        <select id="sheetFrom" aria-label="Start measure"></select>
+      </div>
+      <div class="row"><button id="sheetPlay" data-zh="示范演奏">Play</button><button id="sheetLearn" data-zh="教我弹">Teach me</button></div>
+    </div>
+  </section>
+  <section id="workshop" data-pane hidden>
+    <small id="workSummary"></small>
+    <select id="workScores" hidden aria-label="Open score"></select>
+    <input id="workFile" type="file" accept=".htkeys,.musicxml,.xml,.json" hidden>
+    <output id="workStatus" role="status"></output>
+    <div class="row"><button id="workWeak" hidden data-zh="慢练弱段">Weak loop</button>
+      <button id="workRetry" hidden data-zh="原条件复测">Retest</button></div>
+    <div id="workPlan" hidden>
+      <fieldset id="workHand"><legend data-zh="声部">Part</legend>
+        <button value="both" aria-pressed="true" data-zh="双手">Both</button>
+        <button value="left" aria-pressed="false" data-zh="左手">Left</button>
+        <button value="right" aria-pressed="false" data-zh="右手">Right</button>
+      </fieldset>
+      <fieldset id="workSpeed"><legend data-zh="速度">Speed</legend>
+        <button value="0.25" aria-pressed="false">0.25×</button><button value="0.5" aria-pressed="false">0.5×</button>
+        <button value="0.75" aria-pressed="false">0.75×</button><button value="1" aria-pressed="true">1×</button>
+        <button value="1.25" aria-pressed="false">1.25×</button><button value="1.5" aria-pressed="false">1.5×</button>
+      </fieldset>
+      <fieldset id="workMode"><legend data-zh="练习模式">Practice mode</legend>
+        <button id="workLearn" value="learn" aria-pressed="true" data-zh="逐音学">Learn</button>
+        <button id="workFollow" value="follow" aria-pressed="false" data-zh="跟弹">Follow</button>
+        <button id="workChallenge" value="challenge" aria-pressed="false" data-zh="测评">Challenge</button>
+        <button id="workDuet" value="duet" aria-pressed="false" data-zh="合奏">Duet</button>
+      </fieldset>
+      <small id="modeHelp"></small>
+      <label id="difficulty" hidden><span data-zh="难度">Level</span>
+        <select id="workLevel"><option value="easy" data-zh="入门">Easy</option><option value="normal" data-zh="普通">Normal</option><option value="hard" data-zh="进阶">Hard</option></select>
+      </label>
+      <details id="workRange">
+        <summary><span data-zh="分段与循环">Range &amp; loop</span><span id="rangeInfo"></span></summary>
+        <div class="fields">
+          <label><span data-zh="起点（秒）">From (s)</span><input id="workFrom" type="number" min="0" value="0" step="0.1"></label>
+          <label><span data-zh="结束（秒）">End (s)</span><input id="workTo" type="number" min="0" value="0" step="0.1"></label>
+        </div>
+        <small data-zh="结束填 0 代表弹到曲末。">End 0 = to the end.</small>
+        <label><input id="workLoop" type="checkbox"><span data-zh="循环演奏、逐音学或跟弹">Loop playback, Learn or Follow</span></label>
+      </details>
+      <div class="row primaryActions">
+        <button id="workPlay" data-zh="示范弹奏">Play</button>
+        <button id="workStop" hidden data-zh="停止">Stop</button>
+        <button id="workStartPractice" class="primary"></button>
+      </div>
+      <button id="workAnalyze" data-zh="乐谱分析">Analyze score</button>
+    </div>
+    <details id="workEdit">
+      <summary data-zh="编辑与导出">Edit &amp; export</summary>
+      <small data-zh="原创随对话保存在本机。导入的曲谱和录制请另行导出。">Originals stay with this chat. Export imported scores and recordings separately.</small>
+      <div class="fields">
+        <label><span data-zh="音符序号">Note #</span><input id="workIndex" type="number" min="1" value="1"></label>
+        <label><span data-zh="音高 MIDI">MIDI pitch</span><input id="workMidi" type="number" min="36" max="95"></label>
+        <label><span data-zh="起音 ms">Start ms</span><input id="workStart" type="number" min="0"></label>
+        <label><span data-zh="时值 ms">Length ms</span><input id="workLength" type="number" min="40"></label>
+        <label><span data-zh="力度">Velocity</span><input id="workVelocity" type="number" min="1" max="127"></label>
+        <label><span data-zh="声部">Hand</span><select id="workSide"><option value="left" data-zh="左手">Left</option><option value="right" data-zh="右手">Right</option></select></label>
+      </div>
+      <div class="row">
+        <button id="workChange" data-needs-score data-zh="修改音符">Update note</button>
+        <button id="workUndo" disabled data-zh="撤销">Undo</button>
+        <button id="workJson" data-needs-score data-zh="保存 JSON">Save JSON</button>
+        <button id="workExport" data-needs-score data-zh="导出 htkeys">Export htkeys</button>
+      </div>
+    </details>
+    <div class="row sources">
+      <button id="workImport" data-zh="导入乐谱">Import score</button>
+      <button id="workTake" data-zh="使用当前演奏">Use local take</button>
+      <button id="workClear" data-needs-score data-zh="移除乐谱">Remove score</button>
+    </div>
+    <small data-zh="本地读取 MusicXML、htkeys 或 JSON，不上传。">Local MusicXML, htkeys or JSON. No upload.</small>
+    <button id="workBegin" data-zh="零基础 · 找中央 C">Start · Middle C</button>
+    <div id="workDiscard" hidden class="inlineChoice">
+      <p data-zh="移除当前乐谱及其在本对话中的本地副本？请先导出想保留的作品。">Remove this score and its saved copy from this chat? Export it first if needed.</p>
+      <button value="no" data-zh="取消">Cancel</button><button value="yes" data-zh="放弃">Discard</button>
+    </div>
+  </section>
   <div id="intro">
-    <h1 data-zh="今天想听什么？">What would you like to hear?</h1>
-    <p data-zh="选一首演奏，或向我咨询音色与和弦。">Pick a piece, explore instruments or ask about a chord.</p>
+    <h1 data-zh="今天想做什么？">Where shall we start?</h1>
+    <div id="starters">
+      <button id="improvise" data-zh="即兴演奏">Improvise</button>
+      <button id="compose" data-zh="帮我创作">Compose</button>
+      <button id="coach" data-zh="教我弹琴">Teach me</button>
+    </div>
+    <p data-zh="演奏和创作会先填入提示词，确认后再发送。查阅公版歌集会把目录和谱页发送给所选视觉模型，可能产生费用。">Preview the prompt before sending. Reading public-domain books sends pages to your vision model. Charges may apply.</p>
     <button id="connect" aria-controls="setup" data-zh="设置 AI 模型">Set up AI model</button>
+    <div id="practiceLinks" hidden></div>
     <div id="tracks"></div>
   </div>
   <div id="log" role="log" aria-live="polite"></div>
+  <section id="activeScore" hidden aria-labelledby="cardName">
+    <div class="scoreCard">
+      <div class="row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>
+        <div><strong id="cardName"></strong><small id="cardInfo"></small></div>
+        <button id="cardMore" title="Score options" aria-label="Score options">•••</button>
+      </div>
+      <div class="row cardActions">
+        <button id="cardPlay" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg><span data-zh="弹奏">Play</span></button>
+        <span id="cardPlaying" hidden role="status" data-zh="主钢琴演奏中">Playing on piano</span>
+        <button id="cardPractice" data-zh="练习">Practice</button>
+        <button id="cardExport" data-zh="导出">Export</button>
+      </div>
+    </div>
+    <div id="quickActions" class="row quickActions">
+      <button id="cardRight" data-zh="只弹右手">Right hand only</button>
+      <button id="cardLearn" data-zh="教我弹">Teach me</button>
+      <button id="cardDuet" data-zh="和我合奏">Duet with me</button>
+    </div>
+    <output id="cardStatus" role="status"></output>
+  </section>
+  <section id="review" class="inlineChoice" hidden aria-labelledby="proposal" aria-live="polite">
+    <small id="origin"></small><h2 id="proposal"></h2><p id="details"></p>
+    <img id="sheetPreview" hidden alt="Selected sheet area">
+    <details id="exact"><summary data-zh="查看操作参数">Action details</summary><small id="payload"></small></details>
+    <div class="row"><button type="button" value="no" data-zh="取消">Cancel</button><button type="button" id="yes" value="yes" class="primary">Confirm</button></div>
+  </section>
   <p id="status" role="status"></p>
 </section>
 <footer>
-  <button id="peer" aria-controls="peerBox" aria-expanded="false" data-zh="加载外站 Agent">Load peer agent</button>
-  <div id="peerBox" hidden><label><span data-zh="外站网络地址 · 仅限下条消息">Peer network URL · next message only</span><input type="url" id="peerURL" placeholder="https://…/network" autocomplete="off"></label></div>
+  <button id="cancelLive" hidden data-zh="停止创作与演奏">Stop composing and playing</button>
+  <button id="lastReport" hidden data-zh="返回练习报告">Back to practice report</button>
+  <div id="peerBox" hidden><label><span data-zh="外站网络地址 · 仅限下条消息">Peer network URL · next message only</span><input type="url" id="peerURL" placeholder="https://…/network" autocomplete="off"></label><button id="closePeer" data-zh="取消连接">Cancel peer</button></div>
   <form id="chat">
-    <textarea id="message" data-agent-check="input" rows="2" maxlength="2000" aria-label="Chat message" placeholder="Ask Pianist…" required></textarea>
+    <button id="add" type="button" hidden aria-label="Quick actions" title="Quick actions" aria-controls="tools">＋</button>
+    <textarea id="message" data-agent-check="input" rows="1" maxlength="2000" aria-label="Chat message" placeholder="Ask Pianist…" required></textarea>
     <button id="send" class="primary" data-agent-check="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
   </form>
 </footer>
-<dialog id="review" aria-labelledby="proposal">
-  <small id="origin"></small><h2 id="proposal"></h2><p id="details"></p>
-  <details id="exact"><summary data-zh="查看操作参数">Action details</summary><small id="payload"></small></details>
-  <form method="dialog" class="row"><button value="no" autofocus data-zh="取消">Cancel</button><button id="yes" value="yes" class="primary">Confirm</button></form>
-</dialog>
 </body>
 </html>
