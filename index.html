@@ -1,18 +1,18 @@
 <!doctype html>
-<html data-release="0.5.0" data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="google" lang="en">
+<html data-release="0.5.0" data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="google,email" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" src="/releases/0.5.0-7fc178fe0bd4/practice-player/player.js"></script>
-  <link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/practice-player/player.css">
+  <script type="module" src="/releases/0.5.0-1f56a3ffd32c/practice-player/player.js"></script>
+  <link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/practice-player/player.css">
 
 
-  <link rel="stylesheet" href="/releases/0.5.0-7fc178fe0bd4/pianist.css">
-  <script type="module" src="/releases/0.5.0-7fc178fe0bd4/panel-motion.js"></script>
-  <script type="module" src="/releases/0.5.0-7fc178fe0bd4/site.js"></script>
+  <link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/pianist.css">
+  <script type="module" src="/releases/0.5.0-1f56a3ffd32c/panel-motion.js"></script>
+  <script type="module" src="/releases/0.5.0-1f56a3ffd32c/site.js"></script>
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -337,11 +337,11 @@
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
     </div>
-    <small data-text="Pianist 与个人曲库"></small>
+    <small data-text="AI 钢琴助手与个人曲库"></small>
     <ul>
       <li data-text="游客可自由弹琴，每次可录制 1 分钟并保存到本机。"></li>
-      <li data-text="使用 Google 登录后可录制更长的演奏、使用私人曲库和 Pianist AI。"></li>
-      <li data-text="Pianist 支持流式对话、乐谱练习、分段演奏和可调面板。模型密钥由你提供，不随账户同步。"></li>
+      <li data-text="登录后可录制更长的演奏、使用私人曲库和 AI 钢琴助手。"></li>
+      <li data-text="AI 钢琴助手支持流式对话、乐谱练习、分段演奏和可调面板。模型密钥由你提供，不随账户同步。"></li>
     </ul>
     <small data-text="更快开始弹奏"></small>
     <ul>
@@ -426,12 +426,12 @@
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
 
-  <button id="pianistOpen" aria-label="Pianist AI assistant" aria-controls="pianistPanel" aria-expanded="false">
+  <button id="pianistOpen" aria-label="AI Pianist" data-label="AI 钢琴助手" aria-controls="pianistPanel" aria-expanded="false">
     <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11v3m5-7v11m6-15v17m6-13v9m5-6v3"/></svg>
-    Pianist
+    <span data-text="AI 钢琴助手">AI Pianist</span>
   </button>
   <div id="pianistGrip" role="separator" tabindex="0" aria-controls="pianistPanel"></div>
-  <iframe id="pianistPanel" title="Pianist AI assistant" hidden referrerpolicy="no-referrer"></iframe>
+  <iframe id="pianistPanel" title="AI Pianist" data-tip="AI 钢琴助手" hidden referrerpolicy="no-referrer"></iframe>
   <script type="module" src="/assets/shared-demo-rush-v1.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c60582cf9d114c16a8fd9ba1aee81c7e","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
