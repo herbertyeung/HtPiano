@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https: 'self' http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <title data-zh="AI 钢琴助手 · HtPiano">AI Pianist · HtPiano</title>
-<link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/assistant.css">
-<link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/preferences.css">
-<link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/answer.css">
-<script type="module" src="/releases/0.5.0-18cb9f280bfb/panel-motion.js"></script>
-<script type="module" src="/releases/0.5.0-18cb9f280bfb/pianist-entry.js"></script>
+<link rel="stylesheet" href="/releases/0.5.0-fc34ab62c8b5/assistant.css">
+<link rel="stylesheet" href="/releases/0.5.0-fc34ab62c8b5/preferences.css">
+<link rel="stylesheet" href="/releases/0.5.0-fc34ab62c8b5/answer.css">
+<script type="module" src="/releases/0.5.0-fc34ab62c8b5/panel-motion.js"></script>
+<script type="module" src="/releases/0.5.0-fc34ab62c8b5/pianist-entry.js"></script>
 </head>
 <body hidden>
 <div id="mini" hidden>
@@ -111,6 +111,7 @@
   <section id="workshop" data-pane hidden>
     <small id="workSummary"></small>
     <select id="workScores" hidden aria-label="Open score"></select>
+    <small id="workSource" class="scoreSource" hidden></small>
     <input id="workFile" type="file" accept=".htkeys,.musicxml,.xml,.json" hidden>
     <output id="workStatus" role="status"></output>
     <div class="row"><button id="workWeak" hidden data-zh="慢练弱段">Weak loop</button>
@@ -202,6 +203,7 @@
         <div><strong id="cardName"></strong><small id="cardInfo"></small></div>
         <button id="cardMore" title="Score options" aria-label="Score options">•••</button>
       </div>
+      <small id="cardSource" class="scoreSource" hidden></small>
       <div class="row cardActions">
         <button id="cardPlay" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg><span data-zh="弹奏">Play</span></button>
         <span id="cardPlaying" hidden role="status" data-zh="主钢琴演奏中">Playing on piano</span>
