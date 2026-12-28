@@ -70,7 +70,7 @@
   },
   "actions": {
     "version": 1,
-    "module": "./releases/0.5.0-1f56a3ffd32c/site-actions.js",
+    "module": "./releases/0.5.0-18cb9f280bfb/site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "list_tracks",

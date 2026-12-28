@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https: 'self' http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <title data-zh="AI 钢琴助手 · HtPiano">AI Pianist · HtPiano</title>
-<link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/assistant.css">
-<link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/preferences.css">
-<link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/answer.css">
-<script type="module" src="/releases/0.5.0-1f56a3ffd32c/panel-motion.js"></script>
-<script type="module" src="/releases/0.5.0-1f56a3ffd32c/pianist-entry.js"></script>
+<link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/assistant.css">
+<link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/preferences.css">
+<link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/answer.css">
+<script type="module" src="/releases/0.5.0-18cb9f280bfb/panel-motion.js"></script>
+<script type="module" src="/releases/0.5.0-18cb9f280bfb/pianist-entry.js"></script>
 </head>
 <body hidden>
 <div id="mini" hidden>
@@ -87,7 +87,8 @@
       <small data-zh="停靠时可边弹边聊。窄屏上自动让出琴键。">Chat while docked. On small screens the keys take priority.</small>
     </div>
     <h2 id="privacyTitle" data-zh="隐私与存储">Privacy &amp; storage</h2>
-    <p data-zh="请求直接发给你选择的模型服务商。只有点击“保存到账户”才会同步地址和模型，不含密钥、对话或乐谱。两项都取消后仅应用到本页，已有记录可在下方清除。">Requests go directly to the selected provider. Only Save to account syncs the URL and model, never your key, chats or scores. Uncheck both for this page only. Clear previous records below.</p>
+    <p id="guestPrivacy" data-zh="游客可以直接使用自己的密钥。请求发给你选择的模型服务商，可能产生费用。刷新页面或登录后，访客密钥和对话会清除。">Use your own key without signing in. Requests go to your chosen provider and may incur charges. Reloading or signing in clears your guest key and chats.</p>
+    <p id="memberPrivacy" hidden data-zh="请求直接发给你选择的模型服务商。只有点击“保存到账户”才会同步地址和模型，不含密钥、对话或乐谱。两项都取消后仅应用到本页，已有记录可在下方清除。">Requests go directly to the selected provider. Only Save to account syncs the URL and model, never your key, chats or scores. Uncheck both for this page only. Clear previous records below.</p>
     <div id="sync" hidden></div>
     <button id="forget" type="button" data-zh="清除本页密钥">Clear page key</button>
   </form>

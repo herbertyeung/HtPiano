@@ -6,13 +6,11 @@
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" src="/releases/0.5.0-1f56a3ffd32c/practice-player/player.js"></script>
-  <link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/practice-player/player.css">
-
-
-  <link rel="stylesheet" href="/releases/0.5.0-1f56a3ffd32c/pianist.css">
-  <script type="module" src="/releases/0.5.0-1f56a3ffd32c/panel-motion.js"></script>
-  <script type="module" src="/releases/0.5.0-1f56a3ffd32c/site.js"></script>
+  <script type="module" src="/releases/0.5.0-18cb9f280bfb/practice-player/player.js"></script>
+  <link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/practice-player/player.css">
+  <link rel="stylesheet" href="/releases/0.5.0-18cb9f280bfb/pianist.css">
+  <script type="module" src="/releases/0.5.0-18cb9f280bfb/panel-motion.js"></script>
+  <script type="module" src="/releases/0.5.0-18cb9f280bfb/site.js"></script>
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -340,7 +338,7 @@
     <small data-text="AI 钢琴助手与个人曲库"></small>
     <ul>
       <li data-text="游客可自由弹琴，每次可录制 1 分钟并保存到本机。"></li>
-      <li data-text="登录后可录制更长的演奏、使用私人曲库和 AI 钢琴助手。"></li>
+      <li data-text="登录后可录制更长的演奏、使用私人曲库和同步 AI 偏好。"></li>
       <li data-text="AI 钢琴助手支持流式对话、乐谱练习、分段演奏和可调面板。模型密钥由你提供，不随账户同步。"></li>
     </ul>
     <small data-text="更快开始弹奏"></small>
@@ -426,7 +424,7 @@
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
 
-  <button id="pianistOpen" aria-label="AI Pianist" data-label="AI 钢琴助手" aria-controls="pianistPanel" aria-expanded="false">
+  <button id="pianistOpen" aria-label="AI Pianist chat" data-label="AI 钢琴助手对话" data-tip="AI 钢琴助手对话" aria-controls="pianistPanel" aria-expanded="false">
     <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11v3m5-7v11m6-15v17m6-13v9m5-6v3"/></svg>
     <span data-text="AI 钢琴助手">AI Pianist</span>
   </button>
