@@ -1,16 +1,16 @@
 <!doctype html>
-<html data-release="0.5.0" data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="google,email" lang="en">
+<html data-release="0.5.1" data-project="https://apgmvmhtruizwplscanj.supabase.co" data-publishable="sb_publishable_hSuPb8keozluFoUcSrbD1g_7KYfgS4C" data-providers="google,email" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b15">
   <title data-text="HtPiano · 演奏"></title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M3 12 34 2l3 3L3 15z' fill='%23f8d38b'/%3E%3Cpath d='M4 18h6v14H4zm9-1h6v11h-6zm9-2h6v17h-6zm9-2h6v13h-6z' fill='%2389e3d0'/%3E%3C/svg%3E">
-  <script type="module" src="/releases/0.5.0-e20277309de2/practice-player/player.js"></script>
-  <link rel="stylesheet" href="/releases/0.5.0-e20277309de2/practice-player/player.css">
-  <link rel="stylesheet" href="/releases/0.5.0-e20277309de2/pianist.css">
-  <script type="module" src="/releases/0.5.0-e20277309de2/panel-motion.js"></script>
-  <script type="module" src="/releases/0.5.0-e20277309de2/site.js"></script>
+  <script type="module" src="/releases/0.5.1-a917cc7d5c18/practice-player/player.js"></script>
+  <link rel="stylesheet" href="/releases/0.5.1-a917cc7d5c18/practice-player/player.css">
+  <link rel="stylesheet" href="/releases/0.5.1-a917cc7d5c18/pianist.css">
+  <script type="module" src="/releases/0.5.1-a917cc7d5c18/panel-motion.js"></script>
+  <script type="module" src="/releases/0.5.1-a917cc7d5c18/site.js"></script>
 </head>
 <body>
   <canvas id="piano" data-label="钢琴，可点击或滑动弹奏"></canvas>
@@ -330,11 +330,18 @@
   </dialog>
   <input id="file" type="file" accept=".htkeys,.png,.jpg,.jpeg,.webp,.avif,.pdf,.xml,.musicxml,.mxl" multiple hidden>
   <aside id="release" hidden>
-    <h2>HtPiano Web v0.5.0<button data-close data-icon="close" data-tip="关闭"></button></h2>
+    <h2>HtPiano Web v0.5.1<button data-close data-icon="close" data-tip="关闭"></button></h2>
     <div class="support aboutSupport">
       <p data-text="谢谢你来弹琴。你的支持能帮我继续改进 HtPiano。"></p>
       <a href="https://buymeacoffee.com/herbertyang" target="_blank" rel="noopener noreferrer" data-label="请我喝杯咖啡（在新标签页打开）"><span data-text="请我喝杯咖啡"></span> ↗</a>
     </div>
+    <small data-text="真琴模式 · 麦克风识别优化"></small>
+    <ul id="micReleaseNotes">
+      <li data-text="和弦中的中低音、轻弹的音符和休止后的第一个音更容易被识别。"></li>
+      <li data-text="更好地区分钢琴泛音和实际弹下的八度音，减少琴键误亮。"></li>
+      <li data-text="识别灵敏度会随环境底噪自动调整，减少说话、翻页和敲击声引起的误触。"></li>
+      <li data-text="录制结束后，浏览器会在本机重新分析原声，复核音高和起音时间。"></li>
+    </ul>
     <small data-text="AI 钢琴助手与个人曲库"></small>
     <ul>
       <li data-text="游客可自由弹琴，每次可录制 1 分钟并保存到本机。"></li>
@@ -419,7 +426,7 @@
       </div>
     </nav>
     <button id="version" data-panel="release" aria-controls="release" aria-expanded="false">
-      HtPiano Web v0.5.0 · <span data-text="关于与版本说明"></span>
+      HtPiano Web v0.5.1 · <span data-text="关于与版本说明"></span>
     </button>
   </footer>
   <div role="alert" id="error" hidden><span></span><button id="retry" data-text="重试"></button><button id="fallback" data-text="切换 WebGL 2"></button></div>
