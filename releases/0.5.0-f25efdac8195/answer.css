@@ -1,0 +1,36 @@
+/* Shared by Pianist, Listening Room and Teacher Studio. */
+:is(#log,#messages) .ns-rich{
+  color:#e3eefa;font-size:14px;line-height:1.65;white-space:normal;overflow-wrap:anywhere
+}
+#messages>div,:is(#log,#messages) [aria-busy=true]>.ns-rich+.ns-rich{margin-block:12px}
+:is(#log,#messages) .ns-rich :where(p,li){
+  color:inherit;font:inherit;white-space:pre-wrap;margin:0
+}
+.ns-rich :is(h2,h3,h4,h5,h6){color:#f5fbff;font-size:16px;line-height:1.35;margin:0}
+.ns-rich strong{font-size:inherit;color:#f5fbff;font-weight:700;letter-spacing:normal}
+.ns-rich :is(ul,ol){padding-inline-start:1.45em;margin:0}
+.ns-rich li::marker,.ns-rich a{color:var(--mint)}
+:is(#log,#messages) .ns-rich li+li{margin-top:.35em}
+:is(#log,#messages) .ns-rich>*+*{margin-top:.85em}
+.ns-rich code{font:.93em/1.55 Consolas,monospace;background:#051323;color:#aff3dc;padding:2px 4px;border-radius:4px}
+.ns-rich pre,.ns-rich .ns-table-scroll{max-width:100%;overflow-x:auto;margin:0}
+.ns-rich pre{padding:10px;background:#051323;border-radius:8px}
+.ns-rich pre code{padding:0}
+.ns-rich table{border-collapse:collapse;width:100%;font-size:13px}
+.ns-rich :is(th,td){border:1px solid var(--line);padding:5px 8px;text-align:start;overflow-wrap:normal}
+.ns-rich th{background:#85e5cc12}
+.ns-rich hr{border:0;border-top:1px solid var(--line)}
+
+.jumpAnchor{position:relative;flex:none;height:0;z-index:2}
+#jumpLatest{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  display:grid;place-items:center;width:38px;height:38px;padding:0;
+  border:1px solid #85e5cc88;border-radius:50%;background:#14334a;color:var(--mint);
+  font:22px/1 system-ui;box-shadow:0 3px 12px #0006;cursor:pointer
+}
+#jumpLatest:is(:hover,:focus-visible){background:var(--mint);color:#092229}
+body:has(#setup:not([hidden])) #scroll+.jumpAnchor{display:none}
+@media(pointer:coarse){#jumpLatest{width:44px;height:44px}}
+@media(max-height:240px){
+  body:has(#panelMode:not([hidden])) .jumpAnchor{position:fixed;inset:auto 0 0}
+}
