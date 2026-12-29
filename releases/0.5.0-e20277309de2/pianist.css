@@ -1,0 +1,62 @@
+#pianistOpen{color:var(--mint)}
+#pianistOpen svg{width:20px;height:20px}
+#pianistPanel{z-index:25;border:1px solid #88dccc55;background:#0c2135;color-scheme:dark}
+#coachReport:not(:empty),#coachSetup:not([hidden]),.coachConsent,#coachStrip:not([hidden]){background:#132a3a;border:1px solid #74d4be47;border-radius:13px;color:#deefff;padding:12px;font:14px/1.45 system-ui}
+#coachReport:not(:empty),#coachSetup{margin:10px 0}
+#coachReport strong,.coachConsent strong{display:block;color:#90efcf;font-size:15px}
+#coachReport p{margin:5px 0}
+#coachReport button,.coachConsent button,#coachStrip button{color:#91e7d2;border:1px solid #75dbbd61;padding:7px 10px;margin:6px 6px 0 0;border-radius:9px;cursor:pointer;background:#0c1e33}
+.coachConsent{width:min(380px,92vw);max-height:87dvh;overflow:auto}
+.coachConsent::backdrop{background:#04111fc9}
+.coachConsent pre{overflow:auto;max-height:35dvh;font-size:12px}
+#coachStrip:not([hidden]){position:fixed;top:74px;left:12px;z-index:28;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:90vw;padding:4px 10px;font-size:12px}
+#coachStrip button{margin:0}
+#coachReport:empty,#coachStrip[hidden],#coachSetup[hidden]{display:none}
+@media(max-width:365px),(max-height:550px){#pianistOpen{left:auto;right:10px;top:calc(106px + env(safe-area-inset-top))}}
+
+/* The iframe stays connected when another tool occupies the rail. */
+body:is(.clean,:has(.railPanel:not([hidden]),#lessonDialog[open])) :is(#pianistPanel,#pianistGrip){visibility:hidden}
+#pianistGrip{display:none}
+@media(min-width:820px) and (min-height:551px){
+  body:not(.touch):has(#pianistPanel.floating:not([hidden],.mini)){
+    --float-size:min(var(--float-height,100dvh),var(--strike) - var(--bar-top) - 32px);
+    --float-width:min(394px,42vw);
+  }
+  body:not(.touch) #pianistPanel.floating:not(.mini){width:var(--float-width);height:var(--float-size)}
+  body:not(.touch):has(#pianistPanel.floating:not([hidden],.mini)) main:not(:has(#playing:not([hidden]))){
+    left:min(50%,calc(100% - var(--float-width) - 236px))
+  }
+  body:not(.touch):has(#pianistPanel:not([hidden],.mini)) #pianistGrip{
+    display:grid;place-items:center;position:fixed;z-index:26;touch-action:none;
+    right:calc(var(--rail) + 6px);top:var(--bar-top);
+    width:14px;height:var(--panel-height);cursor:ew-resize;
+  }
+  #pianistGrip::after{content:"";background:#86b4c3;border-radius:4px;width:4px;height:44px}
+  #pianistGrip:is(:hover,:focus-visible,:active)::after{background:#85e5cc}
+  body:not(.touch):has(#pianistPanel.floating:not([hidden])) #pianistGrip{
+    top:calc(var(--bar-top) + var(--float-size) - 2px);right:24px;
+    height:14px;width:calc(var(--float-width) - 24px);cursor:ns-resize;
+  }
+  #pianistGrip[aria-orientation=horizontal]::after{width:44px;height:4px}
+}
+body:not(.touch):has(#pianistPanel.floating.mini) #pianistGrip{display:none}
+body #pianistPanel.mini{
+  position:fixed;inset:calc(var(--touch-head,var(--bar-top)) + 4px) auto auto 50%;transform:translateX(-50%);
+  width:min(230px,90vw);height:42px;border-radius:22px
+}
+/* The folded player needs its own slot, not the sheet's toolbar. */
+body:has(#pianistPanel.mini:not([hidden])) {--score-offset:50px}
+body:not(.touch):has(#pianistPanel.mini:not([hidden])) #score{
+  top:calc(var(--bar-top) + var(--score-offset));
+  height:calc(var(--strike) - var(--bar-top) - var(--score-offset) - 10px)
+}
+@media(max-height:550px) and (min-width:480px){
+  body:not(.touch):has(#score:not([hidden])) #pianistPanel.mini{left:auto;right:12px;transform:none}
+  body:not(.touch):has(#pianistPanel.mini:not([hidden])) #score{
+    top:var(--bar-top);left:12px;transform:none;width:calc(100vw - 266px);
+    height:calc(var(--strike) - var(--bar-top) - 10px)
+  }
+}
+@media(max-height:540px){
+  .touch:not(:has(#score:not([hidden]))):has(#pianistPanel.mini:not([hidden])){--touch-air:90px}
+}
